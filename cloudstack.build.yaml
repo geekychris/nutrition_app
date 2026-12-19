@@ -1,0 +1,5 @@
+# The Jenkinsfile (agent label 'macos') is authoritative for pr-check; verify runs the
+# same script, so it only works on a Mac with Xcode.
+stack: swift-apple-app
+commands:
+  verify: bash scripts/ci-xcode.sh
