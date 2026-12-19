@@ -1,6 +1,7 @@
 # cloud-stack build file. An Xcode app: SDLC runs are placed on the macOS
-# execution host (m1, Xcode and simulators) so baseline/verify can build.
-# The Jenkins pr-check set-up (Jenkinsfile on the macos agent, commands) is
-# added by the set-up ticket on top of this.
+# execution host (m1, Xcode and simulators). The Jenkinsfile (agent label 'macos')
+# is authoritative for pr-check; verify runs the same script, so it needs a Mac with Xcode.
 stack: swift-apple-app
 host: m1
+commands:
+  verify: bash scripts/ci-xcode.sh
