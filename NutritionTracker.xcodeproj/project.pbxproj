@@ -29,6 +29,11 @@
 		AA0000010000000000000009 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000009 /* SummaryView.swift */; };
 		AA000001000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000A /* Assets.xcassets */; };
 		AA000001000000000000000B /* NutritionDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000B /* NutritionDatabase.swift */; };
+		TT0000010000000000000001 /* NutritionTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT0000020000000000000001 /* NutritionTrackerTests.swift */; };
+		TT0000010000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000002 /* Models.swift */; };
+		TT0000010000000000000003 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000003 /* DataManager.swift */; };
+		TT0000010000000000000004 /* NutritionDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000B /* NutritionDatabase.swift */; };
+		TT0000010000000000000005 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A2D29C2EAC4D6600E7B748 /* SettingsManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,10 +62,19 @@
 		BB000001000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB000001000000000000000B /* NutritionDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionDatabase.swift; sourceTree = "<group>"; };
 		CC0000010000000000000001 /* NutritionTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutritionTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		TT0000020000000000000001 /* NutritionTrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionTrackerTests.swift; sourceTree = "<group>"; };
+		TT0000020000000000000002 /* NutritionTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NutritionTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		DD0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TT0000030000000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -88,6 +102,7 @@
 				FF0000010000000000000001 /* NutritionTracker */,
 				GG0000010000000000000001 /* Products */,
 				835882ED2EADFD5B000FE45E /* dataset */,
+				TT0000040000000000000001 /* NutritionTrackerTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -121,8 +136,17 @@
 			isa = PBXGroup;
 			children = (
 				CC0000010000000000000001 /* NutritionTracker.app */,
+				TT0000020000000000000002 /* NutritionTrackerTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		TT0000040000000000000001 /* NutritionTrackerTests */ = {
+			isa = PBXGroup;
+			children = (
+				TT0000020000000000000001 /* NutritionTrackerTests.swift */,
+			);
+			path = NutritionTrackerTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -145,6 +169,22 @@
 			productReference = CC0000010000000000000001 /* NutritionTracker.app */;
 			productType = "com.apple.product-type.application";
 		};
+		TT0000050000000000000001 /* NutritionTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TT0000070000000000000003 /* Build configuration list for PBXNativeTarget "NutritionTrackerTests" */;
+			buildPhases = (
+				TT0000060000000000000001 /* Sources */,
+				TT0000030000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NutritionTrackerTests;
+			productName = NutritionTrackerTests;
+			productReference = TT0000020000000000000002 /* NutritionTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -156,6 +196,9 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					HH0000010000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					TT0000050000000000000001 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -174,6 +217,7 @@
 			projectRoot = "";
 			targets = (
 				HH0000010000000000000001 /* NutritionTracker */,
+				TT0000050000000000000001 /* NutritionTrackerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -215,6 +259,18 @@
 				83A2D2A12EAC517900E7B748 /* ImagePicker.swift in Sources */,
 				83A2D29F2EAC4D6600E7B748 /* SettingsView.swift in Sources */,
 				AA000001000000000000000B /* NutritionDatabase.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TT0000060000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				TT0000010000000000000001 /* NutritionTrackerTests.swift in Sources */,
+				TT0000010000000000000002 /* Models.swift in Sources */,
+				TT0000010000000000000003 /* DataManager.swift in Sources */,
+				TT0000010000000000000004 /* NutritionDatabase.swift in Sources */,
+				TT0000010000000000000005 /* SettingsManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -410,6 +466,34 @@
 			};
 			name = Release;
 		};
+		TT0000070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitorro.NutritionTrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		TT0000070000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitorro.NutritionTrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -427,6 +511,15 @@
 			buildConfigurations = (
 				NN0000010000000000000001 /* Debug */,
 				OO0000010000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TT0000070000000000000003 /* Build configuration list for PBXNativeTarget "NutritionTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				TT0000070000000000000001 /* Debug */,
+				TT0000070000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
