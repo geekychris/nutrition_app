@@ -1,0 +1,52 @@
+{
+  "id": "low-sunlight",
+  "name": "Low sunlight",
+  "seed": 106,
+  "days": 90,
+  "missingShare": 0,
+  "endDate": null,
+  "timeZone": null,
+  "travel": [],
+  "habits": {
+    "bedtime": "23:00",
+    "bedtimeSDMinutes": 20,
+    "sleepMinutes": 440,
+    "sleepSDMinutes": 30,
+    "sleepQuality": 3.0,
+    "sleepQualitySD": 0.5,
+    "mealTimes": [
+      "08:00",
+      "12:30",
+      "19:00"
+    ],
+    "drinks": [
+      {
+        "kind": "coffee",
+        "time": "08:00",
+        "probability": 0.9
+      },
+      {
+        "kind": "coffee",
+        "time": "16:00",
+        "probability": 0.45
+      }
+    ],
+    "weekendDrinks": null,
+    "weekendBedtime": null,
+    "activeProbability": 0.4,
+    "lowSunlightProbability": 0.4,
+    "stressfulEveryNthWeek": 0
+  },
+  "effects": [
+    {
+      "factor": "lowSunlight",
+      "outcome": "sleepMinutes",
+      "delta": -40,
+      "noise": 10
+    }
+  ],
+  "expectation": {
+    "kind": "findEffects",
+    "text": "Less daylight goes with shorter sleep"
+  }
+}

@@ -67,6 +67,16 @@ struct SettingsView: View {
                         .font(.caption)
                 }
                 
+                #if DEBUG
+                Section {
+                    NavigationLink("Scenario Lab") {
+                        ScenarioLabView()
+                    }
+                } header: {
+                    Text("Developer")
+                }
+                #endif
+                
                 Section {
                     HStack {
                         Text("Version")

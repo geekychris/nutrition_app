@@ -48,6 +48,43 @@
 		TT000001000000000000000B /* TodayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT0000020000000000000004 /* TodayTests.swift */; };
 		AA0000010000000000000012 /* QuickAddLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000012 /* QuickAddLabel.swift */; };
 		TT000001000000000000000C /* QuickAddLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000012 /* QuickAddLabel.swift */; };
+		5A0000000000000000000001 /* Scenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000001 /* Scenario.swift */; };
+		5B0000000000000000000001 /* Scenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000001 /* Scenario.swift */; };
+		5A0000000000000000000002 /* ScenarioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000002 /* ScenarioGenerator.swift */; };
+		5B0000000000000000000002 /* ScenarioGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000002 /* ScenarioGenerator.swift */; };
+		5A0000000000000000000003 /* ScenarioLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000003 /* ScenarioLoader.swift */; };
+		5B0000000000000000000003 /* ScenarioLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000003 /* ScenarioLoader.swift */; };
+		5A0000000000000000000004 /* ScenarioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000004 /* ScenarioSession.swift */; };
+		5B0000000000000000000004 /* ScenarioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000004 /* ScenarioSession.swift */; };
+		5A0000000000000000000005 /* ScenarioRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000005 /* ScenarioRootView.swift */; };
+		5A0000000000000000000006 /* ScenarioLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000006 /* ScenarioLabView.swift */; };
+		5A0000000000000000000065 /* active-days.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000065 /* active-days.scenario.json */; };
+		5B0000000000000000000065 /* active-days.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000065 /* active-days.scenario.json */; };
+		5A0000000000000000000066 /* confounded.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000066 /* confounded.scenario.json */; };
+		5B0000000000000000000066 /* confounded.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000066 /* confounded.scenario.json */; };
+		5A0000000000000000000067 /* evening-alcohol.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000067 /* evening-alcohol.scenario.json */; };
+		5B0000000000000000000067 /* evening-alcohol.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000067 /* evening-alcohol.scenario.json */; };
+		5A0000000000000000000068 /* late-caffeine-mild.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000068 /* late-caffeine-mild.scenario.json */; };
+		5B0000000000000000000068 /* late-caffeine-mild.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000068 /* late-caffeine-mild.scenario.json */; };
+		5A0000000000000000000069 /* late-caffeine.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000069 /* late-caffeine.scenario.json */; };
+		5B0000000000000000000069 /* late-caffeine.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000069 /* late-caffeine.scenario.json */; };
+		5A000000000000000000006A /* low-sunlight.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006A /* low-sunlight.scenario.json */; };
+		5B000000000000000000006A /* low-sunlight.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006A /* low-sunlight.scenario.json */; };
+		5A000000000000000000006B /* new-user.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006B /* new-user.scenario.json */; };
+		5B000000000000000000006B /* new-user.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006B /* new-user.scenario.json */; };
+		5A000000000000000000006C /* nothing-going-on.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006C /* nothing-going-on.scenario.json */; };
+		5B000000000000000000006C /* nothing-going-on.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006C /* nothing-going-on.scenario.json */; };
+		5A000000000000000000006D /* shift-worker.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006D /* shift-worker.scenario.json */; };
+		5B000000000000000000006D /* shift-worker.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006D /* shift-worker.scenario.json */; };
+		5A000000000000000000006E /* sparse-logger.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006E /* sparse-logger.scenario.json */; };
+		5B000000000000000000006E /* sparse-logger.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006E /* sparse-logger.scenario.json */; };
+		5A000000000000000000006F /* stressful-weeks.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006F /* stressful-weeks.scenario.json */; };
+		5B000000000000000000006F /* stressful-weeks.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C000000000000000000006F /* stressful-weeks.scenario.json */; };
+		5A0000000000000000000070 /* traveller.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000070 /* traveller.scenario.json */; };
+		5B0000000000000000000070 /* traveller.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000070 /* traveller.scenario.json */; };
+		5A0000000000000000000071 /* two-causes.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000071 /* two-causes.scenario.json */; };
+		5B0000000000000000000071 /* two-causes.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000071 /* two-causes.scenario.json */; };
+		5B0000000000000000000007 /* ScenarioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000007 /* ScenarioTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -87,6 +124,26 @@
 		BB0000010000000000000011 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		BB0000010000000000000012 /* QuickAddLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddLabel.swift; sourceTree = "<group>"; };
 		TT0000020000000000000004 /* TodayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayTests.swift; sourceTree = "<group>"; };
+		5C0000000000000000000001 /* Scenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scenario.swift; sourceTree = "<group>"; };
+		5C0000000000000000000002 /* ScenarioGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioGenerator.swift; sourceTree = "<group>"; };
+		5C0000000000000000000003 /* ScenarioLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioLoader.swift; sourceTree = "<group>"; };
+		5C0000000000000000000004 /* ScenarioSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioSession.swift; sourceTree = "<group>"; };
+		5C0000000000000000000005 /* ScenarioRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioRootView.swift; sourceTree = "<group>"; };
+		5C0000000000000000000006 /* ScenarioLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioLabView.swift; sourceTree = "<group>"; };
+		5C0000000000000000000065 /* active-days.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "active-days.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000066 /* confounded.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "confounded.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000067 /* evening-alcohol.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "evening-alcohol.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000068 /* late-caffeine-mild.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "late-caffeine-mild.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000069 /* late-caffeine.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "late-caffeine.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006A /* low-sunlight.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "low-sunlight.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006B /* new-user.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "new-user.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006C /* nothing-going-on.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "nothing-going-on.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006D /* shift-worker.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "shift-worker.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006E /* sparse-logger.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "sparse-logger.scenario.json"; sourceTree = "<group>"; };
+		5C000000000000000000006F /* stressful-weeks.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "stressful-weeks.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000070 /* traveller.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "traveller.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000071 /* two-causes.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "two-causes.scenario.json"; sourceTree = "<group>"; };
+		5C0000000000000000000007 /* ScenarioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -157,6 +214,7 @@
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
+				5D0000000000000000000001 /* ScenarioLab */,
 				BB000001000000000000000A /* Assets.xcassets */,
 			);
 			path = NutritionTracker;
@@ -177,8 +235,43 @@
 				TT0000020000000000000001 /* NutritionTrackerTests.swift */,
 				TT0000020000000000000003 /* WellbeingTests.swift */,
 				TT0000020000000000000004 /* TodayTests.swift */,
+				5C0000000000000000000007 /* ScenarioTests.swift */,
 			);
 			path = NutritionTrackerTests;
+			sourceTree = "<group>";
+		};
+		5D0000000000000000000001 /* ScenarioLab */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000001 /* Scenario.swift */,
+				5C0000000000000000000002 /* ScenarioGenerator.swift */,
+				5C0000000000000000000003 /* ScenarioLoader.swift */,
+				5C0000000000000000000004 /* ScenarioSession.swift */,
+				5C0000000000000000000005 /* ScenarioRootView.swift */,
+				5C0000000000000000000006 /* ScenarioLabView.swift */,
+				5D0000000000000000000002 /* Scenarios */,
+			);
+			path = ScenarioLab;
+			sourceTree = "<group>";
+		};
+		5D0000000000000000000002 /* Scenarios */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000065 /* active-days.scenario.json */,
+				5C0000000000000000000066 /* confounded.scenario.json */,
+				5C0000000000000000000067 /* evening-alcohol.scenario.json */,
+				5C0000000000000000000068 /* late-caffeine-mild.scenario.json */,
+				5C0000000000000000000069 /* late-caffeine.scenario.json */,
+				5C000000000000000000006A /* low-sunlight.scenario.json */,
+				5C000000000000000000006B /* new-user.scenario.json */,
+				5C000000000000000000006C /* nothing-going-on.scenario.json */,
+				5C000000000000000000006D /* shift-worker.scenario.json */,
+				5C000000000000000000006E /* sparse-logger.scenario.json */,
+				5C000000000000000000006F /* stressful-weeks.scenario.json */,
+				5C0000000000000000000070 /* traveller.scenario.json */,
+				5C0000000000000000000071 /* two-causes.scenario.json */,
+			);
+			path = Scenarios;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -207,6 +300,7 @@
 			buildPhases = (
 				TT0000060000000000000001 /* Sources */,
 				TT0000030000000000000001 /* Frameworks */,
+				5D0000000000000000000003 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -265,6 +359,39 @@
 				835882F02EADFD5B000FE45E /* FOOD-DATA-GROUP3.csv in Resources */,
 				835882F12EADFD5B000FE45E /* FOOD-DATA-GROUP4.csv in Resources */,
 				835882F22EADFD5B000FE45E /* FOOD-DATA-GROUP5.csv in Resources */,
+				5A0000000000000000000065 /* active-days.scenario.json in Resources */,
+				5A0000000000000000000066 /* confounded.scenario.json in Resources */,
+				5A0000000000000000000067 /* evening-alcohol.scenario.json in Resources */,
+				5A0000000000000000000068 /* late-caffeine-mild.scenario.json in Resources */,
+				5A0000000000000000000069 /* late-caffeine.scenario.json in Resources */,
+				5A000000000000000000006A /* low-sunlight.scenario.json in Resources */,
+				5A000000000000000000006B /* new-user.scenario.json in Resources */,
+				5A000000000000000000006C /* nothing-going-on.scenario.json in Resources */,
+				5A000000000000000000006D /* shift-worker.scenario.json in Resources */,
+				5A000000000000000000006E /* sparse-logger.scenario.json in Resources */,
+				5A000000000000000000006F /* stressful-weeks.scenario.json in Resources */,
+				5A0000000000000000000070 /* traveller.scenario.json in Resources */,
+				5A0000000000000000000071 /* two-causes.scenario.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5D0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B0000000000000000000065 /* active-days.scenario.json in Resources */,
+				5B0000000000000000000066 /* confounded.scenario.json in Resources */,
+				5B0000000000000000000067 /* evening-alcohol.scenario.json in Resources */,
+				5B0000000000000000000068 /* late-caffeine-mild.scenario.json in Resources */,
+				5B0000000000000000000069 /* late-caffeine.scenario.json in Resources */,
+				5B000000000000000000006A /* low-sunlight.scenario.json in Resources */,
+				5B000000000000000000006B /* new-user.scenario.json in Resources */,
+				5B000000000000000000006C /* nothing-going-on.scenario.json in Resources */,
+				5B000000000000000000006D /* shift-worker.scenario.json in Resources */,
+				5B000000000000000000006E /* sparse-logger.scenario.json in Resources */,
+				5B000000000000000000006F /* stressful-weeks.scenario.json in Resources */,
+				5B0000000000000000000070 /* traveller.scenario.json in Resources */,
+				5B0000000000000000000071 /* two-causes.scenario.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,6 +425,12 @@
 				AA0000010000000000000010 /* WellbeingRegistry.swift in Sources */,
 				AA0000010000000000000011 /* TodayView.swift in Sources */,
 				AA0000010000000000000012 /* QuickAddLabel.swift in Sources */,
+				5A0000000000000000000001 /* Scenario.swift in Sources */,
+				5A0000000000000000000002 /* ScenarioGenerator.swift in Sources */,
+				5A0000000000000000000003 /* ScenarioLoader.swift in Sources */,
+				5A0000000000000000000004 /* ScenarioSession.swift in Sources */,
+				5A0000000000000000000005 /* ScenarioRootView.swift in Sources */,
+				5A0000000000000000000006 /* ScenarioLabView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -317,6 +450,11 @@
 				TT000001000000000000000A /* TodayViewModel.swift in Sources */,
 				TT000001000000000000000B /* TodayTests.swift in Sources */,
 				TT000001000000000000000C /* QuickAddLabel.swift in Sources */,
+				5B0000000000000000000001 /* Scenario.swift in Sources */,
+				5B0000000000000000000002 /* ScenarioGenerator.swift in Sources */,
+				5B0000000000000000000003 /* ScenarioLoader.swift in Sources */,
+				5B0000000000000000000004 /* ScenarioSession.swift in Sources */,
+				5B0000000000000000000007 /* ScenarioTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -480,6 +618,7 @@
 		QQ0000010000000000000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.scenario.json";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = NutritionTracker/NutritionTracker.entitlements;

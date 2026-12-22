@@ -16,6 +16,13 @@ struct NutritionTrackerApp: App {
     }
     
     var body: some Scene {
+        #if DEBUG
+        // The Scenario Lab can swap the container, so the root view applies it.
+        WindowGroup {
+            ScenarioRootView(realContainer: modelContainer)
+                .environmentObject(syncMonitor)
+        }
+        #else
         WindowGroup {
             ContentView()
                 .environmentObject(syncMonitor)
@@ -27,5 +34,6 @@ struct NutritionTrackerApp: App {
                 }
         }
         .modelContainer(modelContainer)
+        #endif
     }
 }
