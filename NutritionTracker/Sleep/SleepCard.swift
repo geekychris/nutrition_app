@@ -47,15 +47,27 @@ struct SleepCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(WellbeingKind.sleep.title)
                             .font(.headline)
-                        Text(SleepRules.cardText(sleep))
+                        if let manual = context.replaces as? SleepEntry {
+                            Text(SleepRules.replaceText(sleep, replacing: manual))
+                            if !sleep.sourceName.isEmpty {
+                                Text("From \(sleep.sourceName)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } else {
+                            Text(SleepRules.cardText(sleep))
+                        }
                     }
                 }
                 .accessibilityElement(children: .combine)
 
-                Text("How well did you sleep?")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                SleepQualityPicker(selection: sleep.quality, onPick: context.confirmWithQuality)
+                // A rating tap confirms, which must not replace a night unasked.
+                if context.replaces == nil {
+                    Text("How well did you sleep?")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    SleepQualityPicker(selection: sleep.quality, onPick: context.confirmWithQuality)
+                }
             }
         }
     }

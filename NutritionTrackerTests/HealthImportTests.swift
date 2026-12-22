@@ -406,6 +406,189 @@ final class HealthImporterTests: XCTestCase {
         XCTAssertEqual(manual.map(\.status), [.confirmed])
     }
 
+    // MARK: NUTRA-22: replacing a usual-times night
+
+    private let health = [sleep(at(9, 23, 42), at(10, 6, 51))]
+
+    private func todayModel() -> TodayViewModel {
+        let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.sleep],
+                                   offers: [.sleep: SleepRules.offer], calendar: utc,
+                                   now: { [unowned self] in self.now })
+        model.reload(context: container.mainContext)
+        return model
+    }
+
+    private func oneTap(quality: Int? = nil) throws {
+        let model = todayModel()
+        model.accept(try XCTUnwrap(model.offers.first), quality: quality)
+    }
+
+    private func importHealth(_ samples: [SleepSample]? = nil) async {
+        fake.data = HealthSamples(sleep: samples ?? health)
+        _ = await connected()
+    }
+
+    /// The nights the user sees or is asked about.
+    private func live() throws -> [SleepEntry] {
+        try nights().filter { $0.status != .dismissed }
+    }
+
+    func testAcceptingReplacementKeepsQualityRating() async throws {
+        try oneTap(quality: 4)
+        await importHealth()
+        let model = todayModel()
+        let item = try XCTUnwrap(model.suggestions.first)
+        XCTAssertEqual(model.replaced(by: item)?.start, at(9, 23))
+
+        model.confirm(item)
+
+        XCTAssertEqual(try live().map(\.start), [at(9, 23, 42)])
+        XCTAssertEqual(try live().map(\.status), [.confirmed])
+        XCTAssertEqual(try live().map(\.quality), [4])
+        XCTAssertEqual(model.confirmed.count, 1)
+        XCTAssertTrue(model.suggestions.isEmpty)
+        await importHealth()
+        XCTAssertEqual(try live().map(\.start), [at(9, 23, 42)])
+        XCTAssertEqual(try nights().count, 2)
+    }
+
+    func testDismissingReplacementKeepsManualNight() async throws {
+        try oneTap(quality: 2)
+        await importHealth()
+        let model = todayModel()
+        model.dismiss(try XCTUnwrap(model.suggestions.first))
+        await importHealth()
+
+        XCTAssertEqual(try live().map(\.start), [at(9, 23)])
+        XCTAssertEqual(try live().map(\.quality), [2])
+        XCTAssertEqual(try nights().count, 2)
+        XCTAssertTrue(todayModel().suggestions.isEmpty)
+    }
+
+    func testHandEditedNightIsNeverReplaced() async throws {
+        try oneTap()
+        let night = try XCTUnwrap(nights().first)
+        try SleepRules.save(editing: night, start: at(9, 23, 15), end: night.end, quality: nil, note: "",
+                            context: container.mainContext, calendar: utc)
+        await importHealth()
+
+        XCTAssertEqual(try nights().map(\.start), [at(9, 23, 15)])
+        XCTAssertEqual(try nights().map(\.status), [.confirmed])
+    }
+
+    func testRatingAOneTapNightDoesNotCountAsAHandEdit() async throws {
+        try oneTap()
+        let night = try XCTUnwrap(nights().first)
+        try SleepRules.save(editing: night, start: night.start, end: night.end, quality: 5, note: "ok",
+                            context: container.mainContext, calendar: utc)
+        await importHealth()
+
+        let model = todayModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+        XCTAssertEqual(try live().map(\.quality), [5])
+        XCTAssertEqual(try live().map(\.note), ["ok"])
+    }
+
+    /// Stored before the app recorded how a night was entered: ask, never replace.
+    func testNightFromBeforeTheFlagIsOfferedAsReplacement() async throws {
+        let old = SleepEntry(start: at(9, 23), end: at(10, 7), asleepMinutes: 480)
+        old.fromUsualTimes = nil
+        container.mainContext.insert(old)
+        try container.mainContext.save()
+        await importHealth()
+
+        XCTAssertEqual(try live().map(\.status).sorted { $0.rawValue < $1.rawValue }, [.confirmed, .suggested])
+        XCTAssertNotNil(todayModel().suggestions.first.flatMap { todayModel().replaced(by: $0) })
+    }
+
+    func testOldOneTapNightGetsASuggestionNotASecondNight() async throws {
+        now = at(5, 12)
+        try oneTap()
+        now = at(10, 12)
+        // Older than yesterday, and it does not overlap the usual times at all.
+        await importHealth([sleep(at(5, 8), at(5, 14))])
+
+        XCTAssertEqual(try live().map(\.status), [.confirmed, .suggested])
+    }
+
+    func testNapDoesNotOfferToReplaceTheNight() async throws {
+        try oneTap()
+        await importHealth([sleep(at(9, 14), at(9, 14, 40)), sleep(at(9, 23), at(10, 1))])
+
+        XCTAssertEqual(try nights().filter { $0.source == .manual }.count, 1)
+        XCTAssertTrue(todayModel().suggestions.isEmpty)
+    }
+
+    func testConfirmAllLeavesReplacementsAlone() async throws {
+        try oneTap()
+        fake.data = HealthSamples(sleep: health, workouts: [workout(at(10, 8), at(10, 9))])
+        _ = await connected()
+        let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults),
+                                   registeredKinds: [.sleep, .activity], calendar: utc,
+                                   now: { [unowned self] in self.now })
+        model.reload(context: container.mainContext)
+        XCTAssertFalse(model.showsConfirmAll)
+
+        model.confirmAll()
+
+        XCTAssertEqual(try live().map(\.status), [.confirmed, .suggested])
+    }
+
+    func testFailedReplaceChangesNothing() async throws {
+        struct SaveFailed: Error {}
+        try oneTap(quality: 4)
+        await importHealth()
+        let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.sleep],
+                                   calendar: utc, now: { [unowned self] in self.now },
+                                   save: { _ in throw SaveFailed() })
+        model.reload(context: container.mainContext)
+
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+
+        XCTAssertNotNil(model.errorMessage)
+        XCTAssertEqual(try live().map(\.status), [.confirmed, .suggested])
+        XCTAssertEqual(try live().map(\.quality), [4, nil])
+    }
+
+    /// Import first, manual entry second.
+    func testManualNightAfterSuggestedImportLeavesOneNight() async throws {
+        await importHealth()
+        try SleepRules.save(editing: nil, start: at(9, 23), end: at(10, 7), quality: 3, note: "",
+                            context: container.mainContext, calendar: utc)
+        let model = todayModel()
+        let item = try XCTUnwrap(model.suggestions.first)
+        XCTAssertNotNil(model.replaced(by: item))
+
+        model.confirm(item)
+
+        XCTAssertEqual(try live().map(\.start), [at(9, 23, 42)])
+        XCTAssertEqual(try live().map(\.quality), [3])
+    }
+
+    func testManualNightAfterConfirmedImportLeavesOneNight() async throws {
+        await importHealth()
+        let model = todayModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first), quality: 4)
+
+        try SleepRules.save(editing: nil, start: at(9, 22), end: at(10, 7), quality: nil, note: "",
+                            context: container.mainContext, calendar: utc)
+        await importHealth()
+
+        XCTAssertEqual(try live().map(\.start), [at(9, 22)])
+        XCTAssertEqual(try live().map(\.quality), [4])
+    }
+
+    func testManualNapKeepsTheImportedNight() async throws {
+        await importHealth()
+        let model = todayModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+
+        try SleepRules.save(editing: nil, start: at(10, 10), end: at(10, 11), quality: nil, note: "",
+                            context: container.mainContext, calendar: utc)
+
+        XCTAssertEqual(try live().map(\.status), [.confirmed, .confirmed])
+    }
+
     func testDisjointSegmentFromSecondSourceInLaterImportAddsNothing() async throws {
         fake.data = HealthSamples(sleep: [sleep(at(9, 23), at(10, 1))])
         let importer = await connected()

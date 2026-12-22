@@ -189,7 +189,8 @@ struct TodayView: View {
         return VStack(alignment: .leading, spacing: 12) {
             if let card = registry[item.kind]?.card {
                 card(WellbeingCardContext(entry: item.entry,
-                                          confirmWithQuality: { model.confirm(item, quality: $0) }))
+                                          confirmWithQuality: { model.confirm(item, quality: $0) },
+                                          replaces: model.replaced(by: item)))
             } else {
                 entryContent(item)
                     .accessibilityElement(children: .combine)
@@ -205,6 +206,20 @@ struct TodayView: View {
 
     @ViewBuilder
     private func cardButtons(_ item: WellbeingItem, name: String, isOffer: Bool) -> some View {
+        if model.replaced(by: item) != nil {
+            Button("Replace") { model.confirm(item) }
+                .buttonStyle(.borderedProminent)
+                .accessibilityLabel("Replace with \(name)")
+            Button("Keep mine") { model.dismiss(item) }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Keep my night, dismiss \(name)")
+        } else {
+            confirmButtons(item, name: name, isOffer: isOffer)
+        }
+    }
+
+    @ViewBuilder
+    private func confirmButtons(_ item: WellbeingItem, name: String, isOffer: Bool) -> some View {
         Button("Confirm") {
             if isOffer {
                 model.accept(item)

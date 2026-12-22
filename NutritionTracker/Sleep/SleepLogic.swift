@@ -50,6 +50,49 @@ enum SleepRules {
         entry.asleepMinutes >= InsightDays.minimumMainSleep || entry.source == .manual
     }
 
+    /// Long enough to be the day's main sleep rather than a nap.
+    static func isMainSleep(_ entry: SleepEntry) -> Bool {
+        entry.asleepMinutes >= InsightDays.minimumMainSleep
+    }
+
+    // MARK: - One night per day
+
+    /// The manual night that accepting `entry`, an imported suggestion, would replace.
+    static func replaceable(by entry: SleepEntry, among others: [SleepEntry],
+                            calendar: Calendar) -> SleepEntry? {
+        guard entry.source == .appleHealth, entry.status == .suggested, isMainSleep(entry) else { return nil }
+        return others.first {
+            $0.source == .manual && $0.status == .confirmed && isMainSleep($0)
+                && $0.day(in: calendar) == entry.day(in: calendar)
+        }
+    }
+
+    /// Makes `kept` the only night in place of `old`, which stays stored as dismissed.
+    /// The user's rating and note carry over. Does not save; returns how to undo.
+    static func supersede(_ old: [SleepEntry], with kept: SleepEntry) -> () -> Void {
+        let previous = (quality: kept.quality, note: kept.note)
+        let statuses = old.map(\.statusRaw)
+        for entry in old {
+            if kept.quality == nil { kept.quality = entry.quality }
+            if kept.note.isEmpty { kept.note = entry.note }
+            entry.status = .dismissed
+        }
+        return {
+            kept.quality = previous.quality
+            kept.note = previous.note
+            for (entry, raw) in zip(old, statuses) { entry.statusRaw = raw }
+        }
+    }
+
+    /// The confirmed imported nights that a night entered by hand takes over from.
+    /// Suggestions are left: their card asks which one to keep.
+    private static func imports(replacedBy entry: SleepEntry, context: ModelContext,
+                                calendar: Calendar) throws -> [SleepEntry] {
+        guard entry.source == .manual, isMainSleep(entry) else { return [] }
+        return try WellbeingStore(context: context, calendar: calendar).sleep(on: entry.day(in: calendar))
+            .filter { $0.source == .appleHealth && $0.status == .confirmed && isMainSleep($0) }
+    }
+
     /// The confirmed night of each wake-up day, the longest one if there are several.
     static func nightsByWakeDay(_ entries: [SleepEntry], calendar: Calendar) -> [Date: SleepEntry] {
         longestByWakeDay(entries.filter { $0.status == .confirmed && isNight($0) }, calendar: calendar)
@@ -148,7 +191,8 @@ enum SleepRules {
         let (start, end) = interval(for: times, wakeDay: day, calendar: store.calendar)
         guard end <= now else { return nil }
         return SleepEntry(start: start, end: end,
-                          asleepMinutes: elapsedMinutes(start: start, end: end))
+                          asleepMinutes: elapsedMinutes(start: start, end: end),
+                          fromUsualTimes: true)
     }
 
     /// Stores the editor's values; validate them first. If saving fails nothing is
@@ -162,10 +206,13 @@ enum SleepRules {
             let entry = SleepEntry(start: start, end: end,
                                    asleepMinutes: elapsedMinutes(start: start, end: end),
                                    quality: quality, note: note)
+            let old = try imports(replacedBy: entry, context: context, calendar: calendar)
             context.insert(entry)
+            let undo = supersede(old, with: entry)
             do {
                 try persist(context)
             } catch {
+                undo()
                 context.delete(entry)
                 throw error
             }
@@ -173,7 +220,8 @@ enum SleepRules {
         }
 
         let previous = (start: entry.start, end: entry.end, asleep: entry.asleepMinutes,
-                        quality: entry.quality, note: entry.note, status: entry.statusRaw)
+                        quality: entry.quality, note: entry.note, status: entry.statusRaw,
+                        fromUsualTimes: entry.fromUsualTimes)
         let sameStart = calendar.isDate(start, equalTo: entry.start, toGranularity: .minute)
         let sameEnd = calendar.isDate(end, equalTo: entry.end, toGranularity: .minute)
         if !sameStart { entry.start = start }
@@ -181,24 +229,43 @@ enum SleepRules {
         // An imported night keeps its measured asleep time unless its times change.
         if !sameStart || !sameEnd {
             entry.asleepMinutes = elapsedMinutes(start: entry.start, end: entry.end)
+            entry.fromUsualTimes = false
         }
         entry.quality = quality
         entry.note = note
         entry.status = .confirmed
+        var undo = {}
         do {
+            // A night whose times stay as they were takes over from nothing new.
+            if !sameStart || !sameEnd {
+                undo = supersede(try imports(replacedBy: entry, context: context, calendar: calendar),
+                                 with: entry)
+            }
             try persist(context)
         } catch {
+            undo()
             entry.start = previous.start
             entry.end = previous.end
             entry.asleepMinutes = previous.asleep
             entry.quality = previous.quality
             entry.note = previous.note
             entry.statusRaw = previous.status
+            entry.fromUsualTimes = previous.fromUsualTimes
             throw error
         }
     }
 
     // MARK: - Text
+
+    /// The question on a card offering an imported night in place of a manual one.
+    static func replaceText(_ entry: SleepEntry, replacing manual: SleepEntry, locale: Locale = .current,
+                            timeZone: TimeZone = .current) -> String {
+        let style = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: timeZone)
+        func range(_ night: SleepEntry) -> String {
+            "\(night.start.formatted(style)) to \(night.end.formatted(style))"
+        }
+        return "Health has \(range(entry)). Replace? You have \(range(manual))."
+    }
 
     static func cardText(_ entry: SleepEntry, locale: Locale = .current,
                          timeZone: TimeZone = .current) -> String {

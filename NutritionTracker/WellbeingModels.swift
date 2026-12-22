@@ -72,10 +72,14 @@ final class SleepEntry: WellbeingEntry {
     var asleepMinutes: Int = 0
     var quality: Int?  // 1-5
     var note: String = ""
+    /// True for a night stored from the usual-times card and not retimed since; false
+    /// for one entered by hand. Nil on nights saved before this was recorded.
+    var fromUsualTimes: Bool?
 
     init(start: Date, end: Date, asleepMinutes: Int, quality: Int? = nil, note: String = "",
          source: WellbeingSource = .manual, sourceName: String = "", externalID: String = "",
-         status: EntryStatus = .confirmed) {
+         status: EntryStatus = .confirmed, fromUsualTimes: Bool = false) {
+        self.fromUsualTimes = fromUsualTimes
         self.start = start
         self.end = end
         self.asleepMinutes = asleepMinutes
