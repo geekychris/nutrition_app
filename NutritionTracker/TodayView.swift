@@ -11,7 +11,8 @@ struct TodayView: View {
     @ObservedObject private var settings = SettingsManager.shared
     @StateObject private var model = TodayViewModel(
         registeredKinds: WellbeingRegistry.standard.registeredKinds,
-        offers: WellbeingRegistry.standard.offers)
+        offers: WellbeingRegistry.standard.offers,
+        dayCards: WellbeingRegistry.standard.dayCards)
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
 
@@ -58,15 +59,19 @@ struct TodayView: View {
                     }
                 }
 
+                ForEach(model.dayCards) { item in
+                    registry[item.kind]?.dayCard?(dayCardContext(item))
+                }
+
                 if !model.quickAddKinds.isEmpty {
                     Section("Quick add") {
                         quickAddRow
                     }
                 }
 
-                if !model.confirmed.isEmpty || model.mealTotal != nil {
+                if !loggedRows.isEmpty || model.mealTotal != nil {
                     Section("Day so far") {
-                        ForEach(model.confirmed) { item in
+                        ForEach(loggedRows) { item in
                             confirmedRow(item)
                         }
                         if let total = model.mealTotal {
@@ -232,6 +237,18 @@ struct TodayView: View {
         }
     }
 
+    // MARK: - Day cards
+
+    private func dayCardContext(_ item: WellbeingDayCardItem) -> WellbeingDayCardContext {
+        WellbeingDayCardContext(
+            day: model.day,
+            content: item.card,
+            items: model.items(of: item.kind),
+            perform: { model.perform($0) },
+            edit: { editor = EditorSheet(kind: item.kind, request: $0) },
+            delete: { model.delete($0) })
+    }
+
     // MARK: - Quick add
 
     private var quickAddRow: some View {
@@ -254,6 +271,11 @@ struct TodayView: View {
     }
 
     // MARK: - Day so far
+
+    /// The day's one sunlight value is shown in its own card instead.
+    private var loggedRows: [WellbeingItem] {
+        model.confirmed.filter { $0.kind != .sunlight }
+    }
 
     private func confirmedRow(_ item: WellbeingItem) -> some View {
         Group {
