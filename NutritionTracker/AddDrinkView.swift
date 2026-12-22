@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AddDrinkView: View {
     @Binding var drinks: [Drink]
+    let mealTime: Date
     @Environment(\.dismiss) var dismiss
     @ObservedObject var settings = SettingsManager.shared
     
@@ -11,8 +12,16 @@ struct AddDrinkView: View {
     @State private var protein = ""
     @State private var calories = ""
     @State private var isAlcoholic = false
+    @State private var caffeine = "" // Blank means unknown
+    @State private var time: Date
     @State private var showingSuggestions = false
     @State private var searchResults: [DrinkTemplate] = []
+    
+    init(drinks: Binding<[Drink]>, mealTime: Date) {
+        _drinks = drinks
+        self.mealTime = mealTime
+        _time = State(initialValue: mealTime)
+    }
     
     var body: some View {
         NavigationView {
@@ -62,6 +71,7 @@ struct AddDrinkView: View {
                         Text(settings.measurementUnit.volumeUnit)
                             .foregroundColor(.secondary)
                     }
+                    DatePicker("Time", selection: $time, displayedComponents: [.date, .hourAndMinute])
                     Toggle("Alcoholic", isOn: $isAlcoholic)
                 }
                 
@@ -71,6 +81,8 @@ struct AddDrinkView: View {
                     TextField("Protein (g)", text: $protein)
                         .keyboardType(.decimalPad)
                     TextField("Calories (kcal)", text: $calories)
+                        .keyboardType(.decimalPad)
+                    TextField("Caffeine (mg, optional)", text: $caffeine)
                         .keyboardType(.decimalPad)
                 }
                 
@@ -100,7 +112,8 @@ struct AddDrinkView: View {
         (volumeMl ?? 0) > 0 &&
         Double(carbs) != nil &&
         Double(protein) != nil &&
-        Double(calories) != nil
+        Double(calories) != nil &&
+        Drink.parseCaffeine(caffeine).valid
     }
     
     private func selectDrink(_ template: DrinkTemplate) {
@@ -123,6 +136,7 @@ struct AddDrinkView: View {
             carbs = String(format: "%.1f", template.nutritionPer100ml.carbohydrates * ratio)
             protein = String(format: "%.1f", template.nutritionPer100ml.protein * ratio)
             calories = String(format: "%.0f", template.nutritionPer100ml.calories * ratio)
+            caffeine = template.caffeineMg(forVolumeMl: volumeVal).map { String(format: "%.0f", $0) } ?? ""
         }
     }
     
@@ -142,7 +156,9 @@ struct AddDrinkView: View {
                 protein: proteinVal,
                 calories: caloriesVal
             ),
-            isAlcoholic: isAlcoholic
+            isAlcoholic: isAlcoholic,
+            timestamp: time,
+            caffeineMg: Drink.parseCaffeine(caffeine).mg
         )
         
         drinks.append(drink)

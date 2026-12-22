@@ -24,6 +24,57 @@ class DataManager: ObservableObject {
         try? modelContext.save()
     }
     
+    /// Copies a meal and its items, all timed `now`.
+    func cloneMeal(_ meal: Meal, at now: Date = Date()) {
+        // Create copies of all foods
+        let clonedFoods = (meal.foods ?? []).map { originalFood in
+            FoodItem(
+                name: originalFood.name,
+                weight: originalFood.weight,
+                nutrition: originalFood.nutrition,
+                timestamp: now
+            )
+        }
+        
+        // Create copies of all drinks
+        let clonedDrinks = (meal.drinks ?? []).map { originalDrink in
+            Drink(
+                name: originalDrink.name,
+                volume: originalDrink.volume,
+                nutrition: originalDrink.nutrition,
+                isAlcoholic: originalDrink.isAlcoholic,
+                timestamp: now,
+                caffeineMg: originalDrink.caffeineMg
+            )
+        }
+        
+        let clonedMeal = Meal(
+            name: meal.name,
+            foods: [],
+            drinks: [],
+            timestamp: now,
+            photoData: meal.photoData
+        )
+        
+        // Insert meal first
+        modelContext.insert(clonedMeal)
+        
+        // Then insert and link foods and drinks
+        for food in clonedFoods {
+            modelContext.insert(food)
+            food.meal = clonedMeal
+        }
+        for drink in clonedDrinks {
+            modelContext.insert(drink)
+            drink.meal = clonedMeal
+        }
+        
+        clonedMeal.foods = clonedFoods
+        clonedMeal.drinks = clonedDrinks
+        
+        try? modelContext.save()
+    }
+    
     func getDailySummaries(meals: [Meal]) -> [DailySummary] {
         let calendar = Calendar.current
         let grouped = Dictionary(grouping: meals) { meal in
