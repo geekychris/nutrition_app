@@ -15,6 +15,17 @@ struct WellbeingCardContext {
     let confirmWithQuality: (Int) -> Void
 }
 
+/// What a plugin's card for the shown day is given.
+struct WellbeingDayCardContext {
+    let day: Date
+    let content: WellbeingDayCard
+    /// This kind's entries on `day`, of every status.
+    let items: [WellbeingItem]
+    let perform: (WellbeingAction) -> Void
+    let edit: (WellbeingEditorRequest) -> Void
+    let delete: (WellbeingItem) -> Void
+}
+
 /// What one kind of entry plugs into the Today screen.
 ///
 /// To plug in a kind, append one `WellbeingPlugin` to `WellbeingRegistry.standard`;
@@ -36,17 +47,23 @@ struct WellbeingCardContext {
 /// `offer` returns an entry that is not inserted, for a day without one. It is
 /// shown as a card with Confirm and "Adjust" (which opens the editor with
 /// `.add(day:)`), never Dismiss, and nothing is stored until it is accepted.
+///
+/// `dayCard` is a card shown for the day whether or not it has entries, for logging
+/// in one tap. It returns the list's sections itself, or nothing. Its changes go
+/// through `perform`. `dayCardData` loads what it needs besides the day's entries.
 struct WellbeingPlugin {
     let kind: WellbeingKind
     var card: ((WellbeingCardContext) -> AnyView)? = nil
     var offer: WellbeingOfferProvider? = nil
+    var dayCardData: WellbeingDayCardProvider? = nil
+    var dayCard: ((WellbeingDayCardContext) -> AnyView)? = nil
     let editor: (WellbeingEditorRequest) -> AnyView
 }
 
 struct WellbeingRegistry {
     let plugins: [WellbeingPlugin]
 
-    static let standard = WellbeingRegistry(plugins: [.sleep])
+    static let standard = WellbeingRegistry(plugins: [.sleep, .activity, .sunlight])
 
     subscript(kind: WellbeingKind) -> WellbeingPlugin? {
         plugins.first { $0.kind == kind }
@@ -55,6 +72,15 @@ struct WellbeingRegistry {
     var offers: [WellbeingKind: WellbeingOfferProvider] {
         Dictionary(uniqueKeysWithValues: plugins.compactMap { plugin in
             plugin.offer.map { (plugin.kind, $0) }
+        })
+    }
+
+    /// One for every plugin with a day card.
+    var dayCards: [WellbeingKind: WellbeingDayCardProvider] {
+        Dictionary(uniqueKeysWithValues: plugins.compactMap { plugin in
+            guard plugin.dayCard != nil else { return nil }
+            let provider: WellbeingDayCardProvider = plugin.dayCardData ?? { _, _, _ in .entries }
+            return (plugin.kind, provider)
         })
     }
 

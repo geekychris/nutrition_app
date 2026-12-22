@@ -32,8 +32,11 @@ The app opens on the **Today** tab. The other tabs are Meals, Summary and Settin
 
 The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is mandatory.
 
-- **Suggestions**: entries the app already knows about appear as cards. Tap **Confirm** to accept one, or **Dismiss** to hide it. With two or more, **Confirm all** accepts everything shown. **Edit** and the **Quick add** buttons appear for kinds that have an editor (none yet).
+- **Suggestions**: entries the app already knows about appear as cards. Tap **Confirm** to accept one, or **Dismiss** to hide it. With two or more, **Confirm all** accepts everything shown. **Edit** and the **Quick add** buttons appear for kinds that have an editor: Sleep, Activity and Sunlight. Imported workouts and daylight from Apple Health appear here too.
 - **Day so far**: your confirmed entries and the day's meal totals. Swipe an entry to delete it; tap it to edit it when an editor is available. Meals are edited on the Meals tab.
+- **Activity**: once you have logged or confirmed an activity, chips show the three you do most often with their usual length, such as **Walk 30 min**. One tap logs it. On today it is taken to have just ended; on a past day it is put at your usual time, or noon. If Apple Health is already suggesting the same workout for that time, the tap confirms that one instead of adding a second.
+- **Adding or changing an activity**: tap **Activity** under Quick add, or tap an activity under Day so far. Choose the kind (walk, run, cycle, strength, swim, yoga or other), start, duration, an optional intensity from 1 to 3, and a note.
+- **Sunlight**: one value per day. If Apple Health has a daylight total it is shown (after you confirm it, if it is still a suggestion). Otherwise tap **None**, **About 15 min**, **About 30 min** or **1 hour or more**. Tapping another replaces it. You can also tap the value to edit it, which replaces an imported total too, or swipe to delete it. A day with nothing chosen is "Not logged", not zero.
 - **Other days**: use the arrows at the top to go back and forward, up to today.
 - **Deleting imported entries**: an entry that came from another source is hidden rather than removed, so it is not suggested again. Entries without an external source are removed for good.
 - **Turning kinds off**: under **Settings > Well-being** you can switch off Sleep, Activity, Sunlight, Stress or Body. Kinds that are off are hidden; your entries are kept.
@@ -110,7 +113,7 @@ In the **Meals tab**, you'll see:
 
 ### Viewing Summaries
 
-The **Summary tab** has two views:
+The **Summary tab** has two views of your meals, **Daily** and **Weekly**, plus **Sleep**, **Activity** and **Sunlight** (each shown while that kind is turned on):
 
 #### Daily View
 
@@ -131,6 +134,18 @@ The **Summary tab** has two views:
   - Total protein (g)
   - Total calories
 
+#### Sleep View
+
+Duration and quality over 7 or 30 days, with weekly averages.
+
+#### Activity View
+
+Active minutes per week for the last 8 weeks, by kind. Only confirmed activities count, and weeks without any are left out.
+
+#### Sunlight View
+
+Daily time in daylight over 7 or 30 days, with the average of the days that have a value. A day without one shows "—" and does not count as zero.
+
 Switch between views using the segmented control at the top.
 
 ### Insights
@@ -141,7 +156,7 @@ A pattern needs at least 14 usable days, at least 5 on each side, and a differen
 
 On the **Today** tab, **What was different about this day?** compares a day with your typical day (the middle value of the 28 days before) and lists up to three differences. While the day is still going, only what is already more or later than usual is listed (and stress). For a day with a recorded night there is also **What was different before this night?**
 
-Sleep, activity, sunlight and stress can only be used once they are recorded; this version has no screens for entering them yet.
+Sleep, activity, sunlight and stress can only be used once they are recorded; this version has no screen for entering stress yet.
 
 ## Tips & Best Practices
 
