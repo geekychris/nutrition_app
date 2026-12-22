@@ -132,6 +132,24 @@
 		9B0000000000000000000006 /* SunlightLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000006 /* SunlightLogic.swift */; };
 		9B0000000000000000000011 /* ActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000011 /* ActivityTests.swift */; };
 		9B0000000000000000000012 /* SunlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000012 /* SunlightTests.swift */; };
+		4A0000000000000000000001 /* AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000001 /* AITypes.swift */; };
+		4A0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
+		4A0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
+		4A0000000000000000000004 /* SummaryCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000004 /* SummaryCheck.swift */; };
+		4A0000000000000000000005 /* FoundationModelsAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000005 /* FoundationModelsAI.swift */; };
+		4A0000000000000000000006 /* QuickEntryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000006 /* QuickEntryMapper.swift */; };
+		4A0000000000000000000007 /* QuickEntryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000007 /* QuickEntryModel.swift */; };
+		4A0000000000000000000008 /* QuickEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000008 /* QuickEntryView.swift */; };
+		4B0000000000000000000001 /* AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000001 /* AITypes.swift */; };
+		4B0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
+		4B0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
+		4B0000000000000000000004 /* SummaryCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000004 /* SummaryCheck.swift */; };
+		4B0000000000000000000005 /* FoundationModelsAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000005 /* FoundationModelsAI.swift */; };
+		4B0000000000000000000006 /* QuickEntryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000006 /* QuickEntryMapper.swift */; };
+		4B0000000000000000000007 /* QuickEntryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000007 /* QuickEntryModel.swift */; };
+		4B0000000000000000000009 /* FakeWellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000009 /* FakeWellbeingAI.swift */; };
+		4B0000000000000000000010 /* WellbeingAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000010 /* WellbeingAITests.swift */; };
+		4B0000000000000000000011 /* QuickEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000011 /* QuickEntryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -225,6 +243,17 @@
 		9C0000000000000000000010 /* SunlightHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightHistoryView.swift; sourceTree = "<group>"; };
 		9C0000000000000000000011 /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
 		9C0000000000000000000012 /* SunlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightTests.swift; sourceTree = "<group>"; };
+		4C0000000000000000000001 /* AITypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITypes.swift; sourceTree = "<group>"; };
+		4C0000000000000000000002 /* WellbeingAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingAI.swift; sourceTree = "<group>"; };
+		4C0000000000000000000003 /* TemplateAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateAI.swift; sourceTree = "<group>"; };
+		4C0000000000000000000004 /* SummaryCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCheck.swift; sourceTree = "<group>"; };
+		4C0000000000000000000005 /* FoundationModelsAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelsAI.swift; sourceTree = "<group>"; };
+		4C0000000000000000000006 /* QuickEntryMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryMapper.swift; sourceTree = "<group>"; };
+		4C0000000000000000000007 /* QuickEntryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryModel.swift; sourceTree = "<group>"; };
+		4C0000000000000000000008 /* QuickEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryView.swift; sourceTree = "<group>"; };
+		4C0000000000000000000009 /* FakeWellbeingAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeWellbeingAI.swift; sourceTree = "<group>"; };
+		4C0000000000000000000010 /* WellbeingAITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingAITests.swift; sourceTree = "<group>"; };
+		4C0000000000000000000011 /* QuickEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -293,6 +322,7 @@
 				BB000001000000000000000E /* WellbeingSettings.swift */,
 				BB000001000000000000000F /* TodayViewModel.swift */,
 				8D0000000000000000000001 /* Insights */,
+				4D0000000000000000000001 /* AI */,
 				7C0000000000000000000100 /* Sleep */,
 				9C0000000000000000000100 /* Activity */,
 				9C0000000000000000000200 /* Sunlight */,
@@ -332,6 +362,9 @@
 				7C0000000000000000000006 /* SleepTests.swift */,
 				9C0000000000000000000011 /* ActivityTests.swift */,
 				9C0000000000000000000012 /* SunlightTests.swift */,
+				4C0000000000000000000009 /* FakeWellbeingAI.swift */,
+				4C0000000000000000000010 /* WellbeingAITests.swift */,
+				4C0000000000000000000011 /* QuickEntryTests.swift */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -419,6 +452,21 @@
 				9C0000000000000000000010 /* SunlightHistoryView.swift */,
 			);
 			path = Sunlight;
+			sourceTree = "<group>";
+		};
+		4D0000000000000000000001 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				4C0000000000000000000001 /* AITypes.swift */,
+				4C0000000000000000000002 /* WellbeingAI.swift */,
+				4C0000000000000000000003 /* TemplateAI.swift */,
+				4C0000000000000000000004 /* SummaryCheck.swift */,
+				4C0000000000000000000005 /* FoundationModelsAI.swift */,
+				4C0000000000000000000006 /* QuickEntryMapper.swift */,
+				4C0000000000000000000007 /* QuickEntryModel.swift */,
+				4C0000000000000000000008 /* QuickEntryView.swift */,
+			);
+			path = AI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -606,6 +654,14 @@
 				9A0000000000000000000008 /* SunlightCard.swift in Sources */,
 				9A0000000000000000000009 /* SunlightEditorView.swift in Sources */,
 				9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */,
+				4A0000000000000000000001 /* AITypes.swift in Sources */,
+				4A0000000000000000000002 /* WellbeingAI.swift in Sources */,
+				4A0000000000000000000003 /* TemplateAI.swift in Sources */,
+				4A0000000000000000000004 /* SummaryCheck.swift in Sources */,
+				4A0000000000000000000005 /* FoundationModelsAI.swift in Sources */,
+				4A0000000000000000000006 /* QuickEntryMapper.swift in Sources */,
+				4A0000000000000000000007 /* QuickEntryModel.swift in Sources */,
+				4A0000000000000000000008 /* QuickEntryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -649,6 +705,16 @@
 				9B0000000000000000000006 /* SunlightLogic.swift in Sources */,
 				9B0000000000000000000011 /* ActivityTests.swift in Sources */,
 				9B0000000000000000000012 /* SunlightTests.swift in Sources */,
+				4B0000000000000000000001 /* AITypes.swift in Sources */,
+				4B0000000000000000000002 /* WellbeingAI.swift in Sources */,
+				4B0000000000000000000003 /* TemplateAI.swift in Sources */,
+				4B0000000000000000000004 /* SummaryCheck.swift in Sources */,
+				4B0000000000000000000005 /* FoundationModelsAI.swift in Sources */,
+				4B0000000000000000000006 /* QuickEntryMapper.swift in Sources */,
+				4B0000000000000000000007 /* QuickEntryModel.swift in Sources */,
+				4B0000000000000000000009 /* FakeWellbeingAI.swift in Sources */,
+				4B0000000000000000000010 /* WellbeingAITests.swift in Sources */,
+				4B0000000000000000000011 /* QuickEntryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

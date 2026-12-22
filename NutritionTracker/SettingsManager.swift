@@ -25,6 +25,7 @@ class SettingsManager: ObservableObject {
     
     @AppStorage("measurementUnit") var measurementUnit: MeasurementUnit = .metric
     @AppStorage("usdaAPIKey") var usdaAPIKey: String = ""
+    @AppStorage("aiFeaturesEnabled") var aiFeaturesEnabled: Bool = true
     
     // Conversion helpers
     func gramsToOunces(_ grams: Double) -> Double {

@@ -95,12 +95,13 @@ enum ActivityRules {
     }
 
     /// Logs a usual activity. A matching import still waiting as a suggestion is
-    /// confirmed instead, so the activity is not counted twice.
-    static func log(_ usual: UsualActivity, day: Date, context: ModelContext, now: Date,
+    /// confirmed instead, so the activity is not counted twice. `start` is a time the
+    /// user gave; without one `startTime` picks it.
+    static func log(_ usual: UsualActivity, day: Date, start: Date? = nil, context: ModelContext, now: Date,
                     calendar: Calendar, persist: (ModelContext) throws -> Void) throws {
         let entries = try context.fetch(FetchDescriptor<ActivityEntry>())
-        let start = startTime(for: usual.kind, minutes: usual.minutes, day: day, history: entries,
-                              now: now, calendar: calendar)
+        let start = start ?? startTime(for: usual.kind, minutes: usual.minutes, day: day,
+                                       history: entries, now: now, calendar: calendar)
         let length = Double(usual.minutes) * 60
         let end = start.addingTimeInterval(length)
 
