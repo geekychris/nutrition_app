@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA000001000000000000000C /* WellbeingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000C /* WellbeingModels.swift */; };
+		TT0000010000000000000006 /* WellbeingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000C /* WellbeingModels.swift */; };
+		TT0000010000000000000007 /* WellbeingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT0000020000000000000003 /* WellbeingTests.swift */; };
 		835882E72EAC9B4C000FE45E /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835882E62EAC9B4C000FE45E /* SyncMonitor.swift */; };
 		835882EE2EADFD5B000FE45E /* FOOD-DATA-GROUP1.csv in Resources */ = {isa = PBXBuildFile; fileRef = 835882E82EADFD5B000FE45E /* FOOD-DATA-GROUP1.csv */; };
 		835882EF2EADFD5B000FE45E /* FOOD-DATA-GROUP2.csv in Resources */ = {isa = PBXBuildFile; fileRef = 835882E92EADFD5B000FE45E /* FOOD-DATA-GROUP2.csv */; };
@@ -37,6 +40,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BB000001000000000000000C /* WellbeingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingModels.swift; sourceTree = "<group>"; };
+		TT0000020000000000000003 /* WellbeingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingTests.swift; sourceTree = "<group>"; };
 		835882E62EAC9B4C000FE45E /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
 		835882E82EADFD5B000FE45E /* FOOD-DATA-GROUP1.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FOOD-DATA-GROUP1.csv"; sourceTree = "<group>"; };
 		835882E92EADFD5B000FE45E /* FOOD-DATA-GROUP2.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FOOD-DATA-GROUP2.csv"; sourceTree = "<group>"; };
@@ -119,6 +124,7 @@
 				83A2D2992EAC4AAE00E7B748 /* OnlineFoodSearchView.swift */,
 				BB0000010000000000000001 /* NutritionTrackerApp.swift */,
 				BB0000010000000000000002 /* Models.swift */,
+				BB000001000000000000000C /* WellbeingModels.swift */,
 				BB0000010000000000000003 /* DataManager.swift */,
 				BB000001000000000000000B /* NutritionDatabase.swift */,
 				BB0000010000000000000004 /* ContentView.swift */,
@@ -145,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				TT0000020000000000000001 /* NutritionTrackerTests.swift */,
+				TT0000020000000000000003 /* WellbeingTests.swift */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -246,6 +253,7 @@
 				AA0000010000000000000001 /* NutritionTrackerApp.swift in Sources */,
 				835882E72EAC9B4C000FE45E /* SyncMonitor.swift in Sources */,
 				AA0000010000000000000002 /* Models.swift in Sources */,
+				AA000001000000000000000C /* WellbeingModels.swift in Sources */,
 				AA0000010000000000000003 /* DataManager.swift in Sources */,
 				AA0000010000000000000004 /* ContentView.swift in Sources */,
 				AA0000010000000000000005 /* MealsListView.swift in Sources */,
@@ -271,6 +279,8 @@
 				TT0000010000000000000003 /* DataManager.swift in Sources */,
 				TT0000010000000000000004 /* NutritionDatabase.swift in Sources */,
 				TT0000010000000000000005 /* SettingsManager.swift in Sources */,
+				TT0000010000000000000006 /* WellbeingModels.swift in Sources */,
+				TT0000010000000000000007 /* WellbeingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
