@@ -133,6 +133,16 @@ The **Summary tab** has two views:
 
 Switch between views using the segmented control at the top.
 
+### Insights
+
+The **Insights** tab looks back over the last 30 or 90 days and shows what has tended to go with your sleep and your stress, for example: "On days with caffeine after 3 pm, you slept 40 minutes less on average (9 days vs 17)." At most five are shown, each with the number of days behind it. These are things that happened together in your own data; they do not show that one causes another, and this is not medical advice.
+
+A pattern needs at least 14 usable days, at least 5 on each side, and a difference of at least 30 minutes of sleep or half a point out of five. Until there is enough, the screen says what is missing ("6 more nights to go"). Days without an entry are left out, never counted as zero, and a day with a drink of unknown caffeine is left out of the caffeine comparisons.
+
+On the **Today** tab, **What was different about this day?** compares a day with your typical day (the middle value of the 28 days before) and lists up to three differences. While the day is still going, only what is already more or later than usual is listed (and stress). For a day with a recorded night there is also **What was different before this night?**
+
+Sleep, activity, sunlight and stress can only be used once they are recorded; this version has no screens for entering them yet.
+
 ## Tips & Best Practices
 
 ### Accurate Tracking
