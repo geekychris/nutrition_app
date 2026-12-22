@@ -118,6 +118,20 @@
 		7A0000000000000000000005 /* SleepPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000005 /* SleepPlugin.swift */; };
 		7B0000000000000000000001 /* SleepLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* SleepLogic.swift */; };
 		7B0000000000000000000006 /* SleepTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000006 /* SleepTests.swift */; };
+		9A0000000000000000000001 /* ActivityLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000001 /* ActivityLogic.swift */; };
+		9A0000000000000000000002 /* ActivityPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000002 /* ActivityPlugin.swift */; };
+		9A0000000000000000000003 /* ActivityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000003 /* ActivityCard.swift */; };
+		9A0000000000000000000004 /* ActivityEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000004 /* ActivityEditorView.swift */; };
+		9A0000000000000000000005 /* ActivityHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000005 /* ActivityHistoryView.swift */; };
+		9A0000000000000000000006 /* SunlightLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000006 /* SunlightLogic.swift */; };
+		9A0000000000000000000007 /* SunlightPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000007 /* SunlightPlugin.swift */; };
+		9A0000000000000000000008 /* SunlightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000008 /* SunlightCard.swift */; };
+		9A0000000000000000000009 /* SunlightEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000009 /* SunlightEditorView.swift */; };
+		9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000010 /* SunlightHistoryView.swift */; };
+		9B0000000000000000000001 /* ActivityLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000001 /* ActivityLogic.swift */; };
+		9B0000000000000000000006 /* SunlightLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000006 /* SunlightLogic.swift */; };
+		9B0000000000000000000011 /* ActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000011 /* ActivityTests.swift */; };
+		9B0000000000000000000012 /* SunlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000012 /* SunlightTests.swift */; };
 		D23A00000000000000000001 /* DrinkCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000001 /* DrinkCatalog.swift */; };
 		D23B00000000000000000001 /* DrinkCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000001 /* DrinkCatalog.swift */; };
 		D23A00000000000000000002 /* DrinkDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000002 /* DrinkDraft.swift */; };
@@ -224,6 +238,18 @@
 		7C0000000000000000000004 /* SleepHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepHistoryView.swift; sourceTree = "<group>"; };
 		7C0000000000000000000005 /* SleepPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPlugin.swift; sourceTree = "<group>"; };
 		7C0000000000000000000006 /* SleepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTests.swift; sourceTree = "<group>"; };
+		9C0000000000000000000001 /* ActivityLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityLogic.swift; sourceTree = "<group>"; };
+		9C0000000000000000000002 /* ActivityPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityPlugin.swift; sourceTree = "<group>"; };
+		9C0000000000000000000003 /* ActivityCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCard.swift; sourceTree = "<group>"; };
+		9C0000000000000000000004 /* ActivityEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityEditorView.swift; sourceTree = "<group>"; };
+		9C0000000000000000000005 /* ActivityHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHistoryView.swift; sourceTree = "<group>"; };
+		9C0000000000000000000006 /* SunlightLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightLogic.swift; sourceTree = "<group>"; };
+		9C0000000000000000000007 /* SunlightPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightPlugin.swift; sourceTree = "<group>"; };
+		9C0000000000000000000008 /* SunlightCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightCard.swift; sourceTree = "<group>"; };
+		9C0000000000000000000009 /* SunlightEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightEditorView.swift; sourceTree = "<group>"; };
+		9C0000000000000000000010 /* SunlightHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightHistoryView.swift; sourceTree = "<group>"; };
+		9C0000000000000000000011 /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
+		9C0000000000000000000012 /* SunlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightTests.swift; sourceTree = "<group>"; };
 		D23C00000000000000000001 /* DrinkCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkCatalog.swift"; sourceTree = "<group>"; };
 		D23C00000000000000000002 /* DrinkDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkDraft.swift"; sourceTree = "<group>"; };
 		D23C00000000000000000003 /* DrinkLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkLibrary.swift"; sourceTree = "<group>"; };
@@ -313,6 +339,8 @@
 				BB000001000000000000000F /* TodayViewModel.swift */,
 				8D0000000000000000000001 /* Insights */,
 				7C0000000000000000000100 /* Sleep */,
+				9C0000000000000000000100 /* Activity */,
+				9C0000000000000000000200 /* Sunlight */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
@@ -353,6 +381,8 @@
 				8C0000000000000000000009 /* InsightTests.swift */,
 				8C000000000000000000000A /* InsightEvaluationTests.swift */,
 				7C0000000000000000000006 /* SleepTests.swift */,
+				9C0000000000000000000011 /* ActivityTests.swift */,
+				9C0000000000000000000012 /* SunlightTests.swift */,
 				D23C00000000000000000010 /* DrinkTests.swift */,
 				D23C00000000000000000012 /* usda-survey-latte.json */,
 				D23C00000000000000000013 /* usda-branded-drinks.json */,
@@ -427,6 +457,30 @@
 				D23C00000000000000000020 /* DrinkFlowUITests.swift */,
 			);
 			path = NutritionTrackerUITests;
+			sourceTree = "<group>";
+		};
+		9C0000000000000000000100 /* Activity */ = {
+			isa = PBXGroup;
+			children = (
+				9C0000000000000000000001 /* ActivityLogic.swift */,
+				9C0000000000000000000002 /* ActivityPlugin.swift */,
+				9C0000000000000000000003 /* ActivityCard.swift */,
+				9C0000000000000000000004 /* ActivityEditorView.swift */,
+				9C0000000000000000000005 /* ActivityHistoryView.swift */,
+			);
+			path = Activity;
+			sourceTree = "<group>";
+		};
+		9C0000000000000000000200 /* Sunlight */ = {
+			isa = PBXGroup;
+			children = (
+				9C0000000000000000000006 /* SunlightLogic.swift */,
+				9C0000000000000000000007 /* SunlightPlugin.swift */,
+				9C0000000000000000000008 /* SunlightCard.swift */,
+				9C0000000000000000000009 /* SunlightEditorView.swift */,
+				9C0000000000000000000010 /* SunlightHistoryView.swift */,
+			);
+			path = Sunlight;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -630,6 +684,16 @@
 				7A0000000000000000000003 /* SleepEditorView.swift in Sources */,
 				7A0000000000000000000004 /* SleepHistoryView.swift in Sources */,
 				7A0000000000000000000005 /* SleepPlugin.swift in Sources */,
+				9A0000000000000000000001 /* ActivityLogic.swift in Sources */,
+				9A0000000000000000000002 /* ActivityPlugin.swift in Sources */,
+				9A0000000000000000000003 /* ActivityCard.swift in Sources */,
+				9A0000000000000000000004 /* ActivityEditorView.swift in Sources */,
+				9A0000000000000000000005 /* ActivityHistoryView.swift in Sources */,
+				9A0000000000000000000006 /* SunlightLogic.swift in Sources */,
+				9A0000000000000000000007 /* SunlightPlugin.swift in Sources */,
+				9A0000000000000000000008 /* SunlightCard.swift in Sources */,
+				9A0000000000000000000009 /* SunlightEditorView.swift in Sources */,
+				9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */,
 				D23A00000000000000000001 /* DrinkCatalog.swift in Sources */,
 				D23A00000000000000000002 /* DrinkDraft.swift in Sources */,
 				D23A00000000000000000003 /* DrinkLibrary.swift in Sources */,
@@ -674,6 +738,10 @@
 				8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */,
 				7B0000000000000000000001 /* SleepLogic.swift in Sources */,
 				7B0000000000000000000006 /* SleepTests.swift in Sources */,
+				9B0000000000000000000001 /* ActivityLogic.swift in Sources */,
+				9B0000000000000000000006 /* SunlightLogic.swift in Sources */,
+				9B0000000000000000000011 /* ActivityTests.swift in Sources */,
+				9B0000000000000000000012 /* SunlightTests.swift in Sources */,
 				D23B00000000000000000001 /* DrinkCatalog.swift in Sources */,
 				D23B00000000000000000002 /* DrinkDraft.swift in Sources */,
 				D23B00000000000000000003 /* DrinkLibrary.swift in Sources */,

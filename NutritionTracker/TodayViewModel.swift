@@ -22,12 +22,34 @@ struct WellbeingItem: Identifiable {
 typealias WellbeingOfferProvider =
     (_ day: Date, _ store: WellbeingStore, _ now: Date) throws -> (any WellbeingEntry)?
 
+/// What a kind's card for the shown day is drawn from.
+enum WellbeingDayCard: Equatable {
+    /// The day's entries are all it needs.
+    case entries
+    case usualActivities([UsualActivity])
+}
+
+typealias WellbeingDayCardProvider =
+    (_ day: Date, _ store: WellbeingStore, _ now: Date) throws -> WellbeingDayCard
+
+/// A change a card makes: to the screen's context, for the shown day, saving with `persist`.
+typealias WellbeingAction = (_ context: ModelContext, _ day: Date, _ now: Date,
+                             _ persist: (ModelContext) throws -> Void) throws -> Void
+
+struct WellbeingDayCardItem: Identifiable {
+    let kind: WellbeingKind
+    let card: WellbeingDayCard
+
+    var id: WellbeingKind { kind }
+}
+
 /// State and actions of the Today screen. Meals are only ever read.
 @MainActor
 final class TodayViewModel: ObservableObject {
     private let settings: WellbeingSettings
     private let registeredKinds: Set<WellbeingKind>
     private let offerProviders: [WellbeingKind: WellbeingOfferProvider]
+    private let dayCardProviders: [WellbeingKind: WellbeingDayCardProvider]
     private let calendar: Calendar
     private let now: () -> Date
     private let save: (ModelContext) throws -> Void
@@ -40,6 +62,7 @@ final class TodayViewModel: ObservableObject {
     @Published private var items: [WellbeingItem] = []
     /// Drafts for the day, not stored.
     @Published private var offered: [WellbeingItem] = []
+    @Published private var loadedCards: [WellbeingDayCardItem] = []
     /// Nil when the day has no meals.
     @Published private(set) var mealTotal: NutritionInfo?
     @Published private(set) var mealCount = 0
@@ -48,12 +71,14 @@ final class TodayViewModel: ObservableObject {
     init(settings: WellbeingSettings = .shared,
          registeredKinds: Set<WellbeingKind>,
          offers: [WellbeingKind: WellbeingOfferProvider] = [:],
+         dayCards: [WellbeingKind: WellbeingDayCardProvider] = [:],
          calendar: Calendar = .current,
          now: @escaping () -> Date = Date.init,
          save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
         self.settings = settings
         self.registeredKinds = registeredKinds
         self.offerProviders = offers
+        self.dayCardProviders = dayCards
         self.calendar = calendar
         self.now = now
         self.save = save
@@ -97,6 +122,15 @@ final class TodayViewModel: ObservableObject {
         offered.filter { settings.isEnabled($0.kind) }
     }
 
+    var dayCards: [WellbeingDayCardItem] {
+        loadedCards.filter { settings.isEnabled($0.kind) }
+    }
+
+    /// The shown day's entries of one kind, of every status.
+    func items(of kind: WellbeingKind) -> [WellbeingItem] {
+        items.filter { $0.kind == kind }
+    }
+
     var showsConfirmAll: Bool { suggestions.count >= 2 }
 
     var quickAddKinds: [WellbeingKind] {
@@ -127,7 +161,7 @@ final class TodayViewModel: ObservableObject {
             var loaded: [WellbeingItem] = []
             loaded += try store.sleep(on: from).map { WellbeingItem(kind: .sleep, entry: $0, time: $0.end) }
             loaded += try store.activities(on: from).map { WellbeingItem(kind: .activity, entry: $0, time: $0.start) }
-            loaded += try store.sunlight(on: from).map { WellbeingItem(kind: .sunlight, entry: $0, time: $0.day) }
+            loaded += try SunlightRules.rows(on: from, store: store).map { WellbeingItem(kind: .sunlight, entry: $0, time: $0.day) }
             loaded += try store.stress(on: from).map { WellbeingItem(kind: .stress, entry: $0, time: $0.day) }
             loaded += try store.measurements(on: from).map { WellbeingItem(kind: .body, entry: $0, time: $0.timestamp) }
 
@@ -140,6 +174,11 @@ final class TodayViewModel: ObservableObject {
                     WellbeingItem(kind: kind, entry: $0, time: from)
                 }
             }
+            loadedCards = try order.filter(registeredKinds.contains).compactMap { kind in
+                try dayCardProviders[kind].map {
+                    WellbeingDayCardItem(kind: kind, card: try $0(from, store, now()))
+                }
+            }
             items = loaded.sorted {
                 (order.firstIndex(of: $0.kind)!, $0.time) < (order.firstIndex(of: $1.kind)!, $1.time)
             }
@@ -149,6 +188,7 @@ final class TodayViewModel: ObservableObject {
             // Never leave another day's entries under this day's title
             items = []
             offered = []
+            loadedCards = []
             mealCount = 0
             mealTotal = nil
             errorMessage = "Could not load this day: \(error.localizedDescription)"
@@ -156,6 +196,17 @@ final class TodayViewModel: ObservableObject {
     }
 
     // MARK: - Actions
+
+    /// Runs a card's change and reloads. The action must leave nothing pending if it fails.
+    func perform(_ action: WellbeingAction) {
+        guard let context else { return }
+        do {
+            try action(context, day, now(), save)
+        } catch {
+            errorMessage = "Could not save: \(error.localizedDescription)"
+        }
+        reload()
+    }
 
     func confirm(_ item: WellbeingItem) {
         setStatus(.confirmed, of: [item])
