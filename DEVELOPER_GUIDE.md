@@ -451,6 +451,18 @@ class NutritionInfoTests: XCTestCase {
 }
 ```
 
+### Insights evaluation
+
+The Insights engine (`NutritionTracker/Insights/`) is judged against the Scenario Lab's answer keys. The normal test run uses five fixed seeds per scenario. To rewrite the full report, `build/insights-evaluation.md` (100 seeds per scenario, about ten minutes), run:
+
+```bash
+TEST_RUNNER_INSIGHTS_FULL=1 xcodebuild -project NutritionTracker.xcodeproj -scheme NutritionTracker \
+  -destination 'platform=iOS Simulator,name=<any iPhone>' \
+  -only-testing:NutritionTrackerTests/InsightEvaluationTests CODE_SIGNING_ALLOWED=NO test
+```
+
+Run it again after changing the engine, the day rules or the display text, and commit the result.
+
 ## Future Enhancements
 
 ### Suggested Features
