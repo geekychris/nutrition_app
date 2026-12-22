@@ -7,6 +7,8 @@ final class FakeWellbeingAI: WellbeingAI, @unchecked Sendable {
     var availability: AIAvailability = .available
     var canParseEntries = true
     var summaryText: String?
+    /// What it can say; each call answers with those whose words are in the clause.
+    /// Items without words are returned for every clause.
     var items: [ParsedItem]?
     /// Runs while a parse is pending.
     var whileParsing: (@MainActor () -> Void)?
@@ -23,6 +25,6 @@ final class FakeWellbeingAI: WellbeingAI, @unchecked Sendable {
         parsed.append(text)
         await whileParsing?()
         guard let items else { throw Failed() }
-        return items
+        return items.filter { $0.text.isEmpty || text.localizedCaseInsensitiveContains($0.text) }
     }
 }

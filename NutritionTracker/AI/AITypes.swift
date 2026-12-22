@@ -18,7 +18,8 @@ enum Meridiem: String, CaseIterable, Sendable {
 }
 
 /// One thing found in a typed sentence, as it was written: nothing is resolved or
-/// defaulted here (see `QuickEntryMapper`).
+/// defaulted here (see `QuickEntryMapper`). A provider only needs to give the kind and
+/// names; `TypedWords` reads every value from the typed words and replaces the rest.
 struct ParsedItem: Equatable, Sendable {
     var kind: ParsedKind
     /// The words it came from.
@@ -41,6 +42,8 @@ struct ParsedItem: Equatable, Sendable {
     var wakeHour: Int?
     var wakeMinute: Int?
     var wakeMeridiem: Meridiem?
+    /// The rough hour of "this morning" and the like, used when no time was typed.
+    var dayPartHour: Int?
 }
 
 enum AIUnavailableReason: CaseIterable, Sendable {

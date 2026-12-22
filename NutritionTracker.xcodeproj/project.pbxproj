@@ -136,6 +136,7 @@
 		4A0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
 		4A0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
 		4A0000000000000000000004 /* SummaryCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000004 /* SummaryCheck.swift */; };
+		4A0000000000000000000099 /* TypedWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000099 /* TypedWords.swift */; };
 		4A0000000000000000000005 /* FoundationModelsAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000005 /* FoundationModelsAI.swift */; };
 		4A0000000000000000000006 /* QuickEntryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000006 /* QuickEntryMapper.swift */; };
 		4A0000000000000000000007 /* QuickEntryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000007 /* QuickEntryModel.swift */; };
@@ -144,6 +145,7 @@
 		4B0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
 		4B0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
 		4B0000000000000000000004 /* SummaryCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000004 /* SummaryCheck.swift */; };
+		4B0000000000000000000099 /* TypedWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000099 /* TypedWords.swift */; };
 		4B0000000000000000000005 /* FoundationModelsAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000005 /* FoundationModelsAI.swift */; };
 		4B0000000000000000000006 /* QuickEntryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000006 /* QuickEntryMapper.swift */; };
 		4B0000000000000000000007 /* QuickEntryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000007 /* QuickEntryModel.swift */; };
@@ -247,6 +249,7 @@
 		4C0000000000000000000002 /* WellbeingAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingAI.swift; sourceTree = "<group>"; };
 		4C0000000000000000000003 /* TemplateAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateAI.swift; sourceTree = "<group>"; };
 		4C0000000000000000000004 /* SummaryCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryCheck.swift; sourceTree = "<group>"; };
+		4C0000000000000000000099 /* TypedWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypedWords.swift; sourceTree = "<group>"; };
 		4C0000000000000000000005 /* FoundationModelsAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelsAI.swift; sourceTree = "<group>"; };
 		4C0000000000000000000006 /* QuickEntryMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryMapper.swift; sourceTree = "<group>"; };
 		4C0000000000000000000007 /* QuickEntryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickEntryModel.swift; sourceTree = "<group>"; };
@@ -461,6 +464,7 @@
 				4C0000000000000000000002 /* WellbeingAI.swift */,
 				4C0000000000000000000003 /* TemplateAI.swift */,
 				4C0000000000000000000004 /* SummaryCheck.swift */,
+				4C0000000000000000000099 /* TypedWords.swift */,
 				4C0000000000000000000005 /* FoundationModelsAI.swift */,
 				4C0000000000000000000006 /* QuickEntryMapper.swift */,
 				4C0000000000000000000007 /* QuickEntryModel.swift */,
@@ -658,6 +662,7 @@
 				4A0000000000000000000002 /* WellbeingAI.swift in Sources */,
 				4A0000000000000000000003 /* TemplateAI.swift in Sources */,
 				4A0000000000000000000004 /* SummaryCheck.swift in Sources */,
+				4A0000000000000000000099 /* TypedWords.swift in Sources */,
 				4A0000000000000000000005 /* FoundationModelsAI.swift in Sources */,
 				4A0000000000000000000006 /* QuickEntryMapper.swift in Sources */,
 				4A0000000000000000000007 /* QuickEntryModel.swift in Sources */,
@@ -709,6 +714,7 @@
 				4B0000000000000000000002 /* WellbeingAI.swift in Sources */,
 				4B0000000000000000000003 /* TemplateAI.swift in Sources */,
 				4B0000000000000000000004 /* SummaryCheck.swift in Sources */,
+				4B0000000000000000000099 /* TypedWords.swift in Sources */,
 				4B0000000000000000000005 /* FoundationModelsAI.swift in Sources */,
 				4B0000000000000000000006 /* QuickEntryMapper.swift in Sources */,
 				4B0000000000000000000007 /* QuickEntryModel.swift in Sources */,

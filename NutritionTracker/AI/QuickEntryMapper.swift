@@ -121,7 +121,8 @@ enum QuickEntryMapper {
         guard let minute = clock(item.hour, item.minute, item.meridiem, .event) else { return nil }
         let time = date(minute, on: context.day, context.calendar)
         // "at 8", typed in the morning about yesterday evening's half of the clock
-        let bare = item.meridiem == nil && (1...12).contains(item.hour ?? 0)
+        // A bare 12 is noon, never midnight.
+        let bare = item.meridiem == nil && (1...11).contains(item.hour ?? 0)
         if bare, time > context.now {
             let other = date((minute + 720) % 1440, on: context.day, context.calendar)
             if other <= context.now { return other }
@@ -187,16 +188,23 @@ enum QuickEntryMapper {
     // MARK: - Activity
 
     private static func activityKind(_ item: ParsedItem) -> ActivityKind {
-        let name = (item.activity ?? item.text).lowercased()
+        // The typed words first; the provider's name only when nothing was typed, as it
+        // has been seen to call a spin class yoga.
+        let names = [item.text.isEmpty ? item.activity ?? "" : item.text.lowercased()]
         let stems: [(ActivityKind, [String])] = [
             (.walk, ["walk", "hike", "hiking"]), (.run, ["run", "ran", "jog"]),
-            (.cycle, ["cycl", "bike", "biking"]), (.strength, ["strength", "gym", "weight", "lift"]),
+            (.cycle, ["cycl", "bike", "biking", "spin"]), (.strength, ["strength", "gym", "weight", "lift"]),
             (.swim, ["swim", "swam"]), (.yoga, ["yoga"])
         ]
-        let words = name.split { !$0.isLetter }
-        return stems.first { _, stems in
-            words.contains { word in stems.contains { word.hasPrefix($0) } }
-        }?.0 ?? .other
+        for name in names {
+            let words = name.split { !$0.isLetter }
+            if let found = stems.first(where: { _, stems in
+                words.contains { word in stems.contains { word.hasPrefix($0) } }
+            }) {
+                return found.0
+            }
+        }
+        return .other
     }
 
     private static func activity(_ item: ParsedItem, _ context: QuickEntryContext) -> QuickEntryDraft {
@@ -214,7 +222,7 @@ enum QuickEntryMapper {
         if let time {
             detail += " · \(timeText(time, context))"
         } else if context.calendar.isDate(context.day, inSameDayAs: context.now) {
-            detail += " · ending now"
+            detail += " · ending now (assumed)"
         } else {
             detail += " · \(timeText(start, context)) (assumed)"
         }
@@ -263,7 +271,7 @@ enum QuickEntryMapper {
     static func template(named name: String, in drinks: [DrinkTemplate]) -> DrinkTemplate? {
         var name = name.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
         name = name.replacingOccurrences(
-            of: "^(?:(?:a|an|the|one|two|three|some)\\s+)?(?:(?:cup|glass|pint|can|bottle|mug|shot)s?\\s+of\\s+)?",
+            of: "^(?:(?:a|an|the|one|two|three|some)\\s+)?(?:(?:cups?|glass(?:es)?|pints?|cans?|bottles?|mugs?|shots?)\\s+of\\s+)?",
             with: "", options: .regularExpression)
         var names = [name]
         if name.hasSuffix("s") { names.append(String(name.dropLast())) }
@@ -301,8 +309,12 @@ enum QuickEntryMapper {
         let quantity = min(max(item.quantity ?? 1, 1), 10)
         let calendar = context.calendar
         let isToday = calendar.isDate(context.day, inSameDayAs: context.now)
-        let time = eventTime(item, context)
+        let typedTime = eventTime(item, context)
+        // "this morning" says roughly when; without even that, now or midday.
+        var assumedTime = item.dayPartHour.map { date($0 * 60, on: context.day, calendar) }
             ?? (isToday ? context.now : date(12 * 60, on: context.day, calendar))
+        if isToday { assumedTime = min(assumedTime, context.now) }
+        let time = typedTime ?? assumedTime
 
         var amount = context.unit == .imperial
             ? String(format: "%.1f", locale: context.locale, volume * 0.033814)
@@ -313,7 +325,9 @@ enum QuickEntryMapper {
         return QuickEntryDraft(
             day: context.day,
             payload: .drink(template: template, quantity: quantity, volumeMl: volume, time: time),
-            title: template.name, detail: "\(amount) · \(timeText(time, context))",
-            problem: time > context.now ? futureProblem : nil, assumed: typed == nil)
+            title: template.name,
+            detail: "\(amount) · \(timeText(time, context))" + (typedTime == nil ? " (assumed)" : ""),
+            problem: time > context.now ? futureProblem : nil,
+            assumed: typed == nil || typedTime == nil)
     }
 }

@@ -54,6 +54,58 @@ final class SummaryCheckTests: XCTestCase {
     }
 }
 
+/// Sentences seen from the review and the real on-device model, against the real facts.
+final class SummaryWordingTests: XCTestCase {
+    private let facts = TemplateAI.request(for: twoFindings, text: text).facts
+
+    private func accepts(_ summary: String) -> Bool {
+        SummaryCheck.accepts(summary, facts: facts)
+    }
+
+    func testRejectsAdviceAndCauses() {
+        for summary in [
+            "Late caffeine reduced your sleep by 40 minutes. Alcohol makes your sleep quality worse.",
+            "Cut back on coffee after 3 pm. You may want to drink less alcohol.",
+            "Try going to bed earlier. Your body needs to rest.",
+            "Caffeine is affecting your rest. That resulted in 40 minutes less sleep.",
+            "Late caffeine costs you sleep. Alcohol lowers your sleep quality.",
+            "Keep caffeine early. It might help your sleep.",
+            "It is better to skip alcohol. Your sleep will thank you."
+        ] {
+            XCTAssertFalse(accepts(summary), summary)
+        }
+    }
+
+    func testRejectsSpelledAmounts() {
+        for summary in [
+            "You slept an hour less after late caffeine. That is about an extra day a week.",
+            "Late caffeine tends to go with shorter sleep. The gap grew twofold.",
+            "Late caffeine tends to go with shorter sleep. It quadrupled once."
+        ] {
+            XCTAssertFalse(accepts(summary), summary)
+        }
+    }
+
+    func testFiguresStayWithTheirFinding() {
+        for summary in [
+            // Said by the real model: alcohol was about sleep quality.
+            "Here are 30 days of data. On the days you drink alcohol, you slept 40 minutes less on average.",
+            "Late caffeine tends to go with shorter sleep. Alcohol tends to go with better sleep quality.",
+            "Late caffeine tends to go with longer sleep. Alcohol tends to go with worse sleep quality.",
+            "On days with caffeine after 3 pm, you slept 17 minutes less. Alcohol went with worse sleep quality."
+        ] {
+            XCTAssertFalse(accepts(summary), summary)
+        }
+        for summary in [
+            "Last 30 days. On days with caffeine after 3 pm, you slept 40 minutes less on average on 9 days. "
+                + "On days with alcohol, your sleep quality was 0.8 points lower on average.",
+            "You slept 40 minutes less after late caffeine. Alcohol went with worse sleep."
+        ] {
+            XCTAssertTrue(accepts(summary), summary)
+        }
+    }
+}
+
 final class WellbeingAssistantTests: XCTestCase {
     private let reports = [
         twoFindings, report([], .needsNights(3)), report([], .needsVariety), report([], .noPatterns)
@@ -126,7 +178,10 @@ final class WellbeingAssistantTests: XCTestCase {
                     var one = finding(factor, outcome, difference)
                     one.companions = [Companion(factor: .alcohol, inverse: false)]
                     let facts = TemplateAI.request(for: report([one]), text: text).facts.lowercased()
-                    for stem in SummaryCheck.bannedStems {
+                    let request = TemplateAI.request(for: report([one]), text: text)
+                    XCTAssertTrue(SummaryCheck.accepts(request.template, facts: request.facts)
+                                  || SummaryCheck.sentenceCount(request.template) < 2, request.template)
+                    for stem in SummaryCheck.bannedPatterns {
                         XCTAssertNil(facts.range(of: "\\b" + stem, options: .regularExpression),
                                      "\(stem) in \(facts)")
                     }
@@ -137,13 +192,17 @@ final class WellbeingAssistantTests: XCTestCase {
 
     func testInputAndItemsAreCapped() async throws {
         let fake = FakeWellbeingAI()
-        fake.items = Array(repeating: ParsedItem(kind: .other), count: 20)
-        let items = try await assistant(fake).parse("  " + String(repeating: "a", count: 900))
-        XCTAssertEqual(items.count, WellbeingAssistant.maximumItems)
+        fake.items = [ParsedItem(kind: .other)]
+        _ = try await assistant(fake).parse("  " + String(repeating: "a", count: 900))
         XCTAssertEqual(fake.parsed.first?.count, WellbeingAssistant.maximumInputLength)
+
+        let many = try await assistant(fake).parse(Array(repeating: "tea", count: 20).joined(separator: ", "))
+        XCTAssertEqual(many.count, WellbeingAssistant.maximumItems)
+        XCTAssertEqual(fake.parsed.count, 1 + WellbeingAssistant.maximumItems)
+
         let empty = try await assistant(fake).parse("   ")
         XCTAssertEqual(empty, [])
-        XCTAssertEqual(fake.parsed.count, 1)
+        XCTAssertEqual(fake.parsed.count, 1 + WellbeingAssistant.maximumItems)
     }
 
     func testTemplateProviderCannotReadSentences() {

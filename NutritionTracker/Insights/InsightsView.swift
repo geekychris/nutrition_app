@@ -136,6 +136,8 @@ private struct WeeklySummarySection: View {
         Section("Weekly summary") {
             Text(worded?.key == key ? worded?.text ?? request.template : request.template)
                 .task(id: key) {
+                    // The row reappears on scrolling; do not ask the model again.
+                    guard worded?.key != key else { return }
                     let text = await WellbeingAssistant.system.summary(for: report)
                     if !Task.isCancelled { worded = (key, text) }
                 }

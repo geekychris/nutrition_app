@@ -52,10 +52,27 @@ struct WellbeingAssistant {
         }
     }
 
+    /// The provider is asked about one clause at a time, and says what kind of thing it
+    /// is; the values come from the typed words (`TypedWords`).
     func parse(_ text: String) async throws -> [ParsedItem] {
         let input = String(text.trimmingCharacters(in: .whitespacesAndNewlines)
             .prefix(Self.maximumInputLength))
         guard !input.isEmpty, canQuickEnter else { return [] }
-        return Array(try await provider.parseEntries(input).prefix(Self.maximumItems))
+        var items: [ParsedItem] = []
+        var failure: Error?
+        var answered = false
+        for clause in TypedWords.clauses(input) where items.count < Self.maximumItems {
+            var found: [ParsedItem] = []
+            do {
+                found = try await provider.parseEntries(clause)
+                answered = true
+            } catch {
+                // One refused clause is listed as not added; it does not lose the rest.
+                failure = error
+            }
+            items += TypedWords.items(from: found, clause: clause)
+        }
+        if let failure, !answered { throw failure }
+        return Array(items.prefix(Self.maximumItems))
     }
 }
