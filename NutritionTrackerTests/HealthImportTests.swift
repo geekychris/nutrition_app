@@ -94,6 +94,43 @@ final class HealthMappingTests: XCTestCase {
         XCTAssertEqual(daySleep.first?.externalID, "hk:sleep:night:2026-03-02")
     }
 
+    func testEveningDozeIsANap() {
+        let alone = sleeps([sleep(at(9, 20), at(9, 20, 45), .core)])
+        XCTAssertEqual(alone.map(isNap), [true])
+        XCTAssertEqual(alone.map { $0.day(in: utc) }, [at(9)])
+        XCTAssertEqual(alone.first?.externalID, "hk:sleep:nap:\(Int(at(9, 20).timeIntervalSince1970))")
+
+        let withNight = sleeps([sleep(at(9, 20), at(9, 20, 45)), sleep(at(9, 23), at(10, 7))])
+        XCTAssertEqual(withNight.map(isNap), [false, true])
+        XCTAssertEqual(withNight.map(asleep), [480, 45])
+    }
+
+    func testBrokenNightKeepsItsEveningPart() {
+        let result = sleeps([
+            sleep(at(9, 20, 30), at(9, 21)),
+            sleep(at(9, 22), at(9, 23, 30)),
+            sleep(at(10, 1), at(10, 7))
+        ])
+        XCTAssertEqual(result.map(isNap), [false])
+        XCTAssertEqual(result.map(asleep), [480])
+    }
+
+    func testDuplicateReadingsCollapse() {
+        let result = candidates(HealthSamples(
+            weights: [
+                WeightSample(uuid: UUID(), date: at(2, 7), kg: 71.5, sourceName: "Scale"),
+                WeightSample(uuid: UUID(), date: at(2, 7), kg: 71.5, sourceName: "Other app"),
+                WeightSample(uuid: UUID(), date: at(2, 7, 1), kg: 72.5, sourceName: "Scale")
+            ],
+            pressures: [
+                pressure(at(2, 8), 120, systolic: true), pressure(at(2, 8), 80, systolic: false),
+                pressure(at(2, 8), 120, systolic: true, oura), pressure(at(2, 8), 80, systolic: false, oura)
+            ]))
+        XCTAssertEqual(result.map(\.value), [
+            .weight(kg: 71.5), .weight(kg: 72.5), .bloodPressure(systolic: 120, diastolic: 80)
+        ])
+    }
+
     func testTwoSourcesOneNightPicksMostDetail() {
         let result = sleeps([
             sleep(at(1, 22, 30), at(2, 7, 30)),
@@ -386,7 +423,7 @@ final class HealthImporterTests: XCTestCase {
         await importer.importNow()  // Nothing found so far: still the full history
         XCTAssertEqual(fake.ranges.last?.from, at(-21))
 
-        fake.data = HealthSamples(sleep: [sleep(at(9, 23), at(10, 7))])
+        fake.data = everything  // Every type found
         await importer.importNow()
         await importer.importNow()
         XCTAssertEqual(fake.ranges.last?.from, at(2))
@@ -398,6 +435,72 @@ final class HealthImporterTests: XCTestCase {
         now = at(90, 12)
         await importer.importNow()
         XCTAssertEqual(fake.ranges.last?.from, at(59))
+    }
+
+    func testTypeFirstSeenLaterIsBackfilled() async throws {
+        fake.data = HealthSamples(weights: [WeightSample(uuid: UUID(), date: at(9, 7), kg: 70, sourceName: "Scale")])
+        let importer = await connected()
+        // Sleep access is granted afterwards; weight has been found, so it looks back a week only.
+        fake.data.sleep = [sleep(at(-11, 23), at(-10, 7))]
+        fake.data.weights.append(WeightSample(uuid: UUID(), date: at(-10, 7), kg: 71, sourceName: "Scale"))
+        await importer.importNow()
+        XCTAssertEqual(try nights().map(\.end), [at(-10, 7)])
+        XCTAssertEqual(try rows(BodyMeasurement.self).map(\.weightKg), [70])
+    }
+
+    /// Imports an evening sleep at 21:45, decides on it, then imports it again with the night.
+    private func dozeThenNight(_ doze: SleepSample, _ status: EntryStatus) async throws -> [SleepEntry] {
+        now = at(9, 21, 45)
+        fake.data = HealthSamples(sleep: [doze])
+        let importer = await connected()
+        try XCTUnwrap(nights().first).status = status
+        try container.mainContext.save()
+
+        now = at(10, 8)
+        fake.data.sleep.append(sleep(at(9, 23), at(10, 7)))
+        await importer.importNow()
+        await importer.importNow()  // And again: nothing more appears
+        return try nights()
+    }
+
+    func testDismissedEveningDozeDoesNotHideTheNight() async throws {
+        let stored = try await dozeThenNight(sleep(at(9, 20), at(9, 20, 45), .core), .dismissed)
+        XCTAssertEqual(stored.map(\.asleepMinutes), [45, 480])
+        XCTAssertEqual(stored.map(\.status), [.dismissed, .suggested])
+    }
+
+    func testConfirmedEveningDozeDoesNotHideTheNight() async throws {
+        let stored = try await dozeThenNight(sleep(at(9, 20), at(9, 20, 45), .core), .confirmed)
+        XCTAssertEqual(stored.map(\.asleepMinutes), [45, 480])
+        XCTAssertEqual(stored.map(\.status), [.confirmed, .suggested])
+    }
+
+    /// Too close to bedtime to stay a nap: the night takes it in, but is still stored.
+    func testDecidedDozeJustBeforeBedDoesNotHideTheNight() async throws {
+        let stored = try await dozeThenNight(sleep(at(9, 21), at(9, 21, 30)), .dismissed)
+        XCTAssertEqual(stored.map(\.asleepMinutes), [30, 510])
+        XCTAssertEqual(stored.map(\.status), [.dismissed, .suggested])
+    }
+
+    func testSuggestedDozeBecomesPartOfTheNight() async throws {
+        let stored = try await dozeThenNight(sleep(at(9, 21), at(9, 21, 30)), .suggested)
+        XCTAssertEqual(stored.map(\.asleepMinutes), [510])
+    }
+
+    /// A short start of a night already filed under the night's own ID.
+    func testDecidedStartOfNightDoesNotHideTheWholeNight() async throws {
+        now = at(10, 0, 40)
+        fake.data = HealthSamples(sleep: [sleep(at(9, 23, 30), at(10, 0, 30))])
+        let importer = await connected()
+        try XCTUnwrap(nights().first).status = .confirmed
+        try container.mainContext.save()
+
+        now = at(10, 8)
+        fake.data = HealthSamples(sleep: [sleep(at(9, 23, 30), at(10, 7))])
+        await importer.importNow()
+        await importer.importNow()
+        XCTAssertEqual(try nights().map(\.asleepMinutes).sorted(), [60, 450])
+        XCTAssertEqual(Set(try nights().map(\.externalID)).count, 2)
     }
 
     func testDaysBeforeTheWindowAreNotStored() async throws {

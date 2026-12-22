@@ -9,7 +9,7 @@ final class HealthImporter: ObservableObject {
     private enum Key {
         static let connected = "health.connected"
         static let lastImport = "health.lastImport"
-        static let hasFoundData = "health.hasFoundData"
+        static let foundTypes = "health.foundTypes"
         static let nothingFound = "health.lastFoundNothing"
         static let preferredSleepSource = "health.preferredSleepSource"
         static let sleepSources = "health.seenSleepSources"
@@ -104,19 +104,24 @@ final class HealthImporter: ObservableObject {
     private func runOnce() async {
         let time = now()
         let today = calendar.startOfDay(for: time)
-        let firstDay = firstDay(today: today, time: time)
+        let found = Set(defaults.stringArray(forKey: Key.foundTypes) ?? [])
+        var firstDays: [HealthEntryType: Date] = [:]
+        for type in HealthEntryType.allCases {
+            firstDays[type] = firstDay(today: today, time: time, found: found.contains(type.rawValue))
+        }
+        let firstDay = firstDays.values.min()!
         do {
             // One day earlier, so that a night starting the evening before is whole.
             let samples = try await source.samples(from: day(firstDay, adding: -1), to: time, calendar: calendar)
             // No suspension from here on: nothing may change between reading and writing.
             remember(samples.sleep)
-            try write(samples, firstDay: firstDay, today: today)
+            let types = try write(samples, firstDays: firstDays, today: today)
             lastImport = time
             lastError = nil
             nothingFound = samples.isEmpty
             defaults.set(time, forKey: Key.lastImport)
             defaults.set(samples.isEmpty, forKey: Key.nothingFound)
-            if !samples.isEmpty { defaults.set(true, forKey: Key.hasFoundData) }
+            defaults.set(found.union(types.map(\.rawValue)).sorted(), forKey: Key.foundTypes)
         } catch {
             lastError = "Could not import from Apple Health: \(error.localizedDescription)"
         }
@@ -128,10 +133,11 @@ final class HealthImporter: ObservableObject {
         calendar.date(byAdding: .day, value: days, to: day)!
     }
 
-    private func firstDay(today: Date, time: Date) -> Date {
+    private func firstDay(today: Date, time: Date, found: Bool) -> Date {
         let earliest = day(today, adding: -Self.historyDays)
-        // Until something has been found, access may only just have been granted.
-        guard defaults.bool(forKey: Key.hasFoundData), let lastImport else { return earliest }
+        // Each type on its own: until one has been found, access to it may only just
+        // have been granted.
+        guard found, let lastImport else { return earliest }
         let since = day(calendar.startOfDay(for: min(time, lastImport)), adding: -Self.lookbackDays)
         return max(earliest, since)
     }
@@ -146,10 +152,13 @@ final class HealthImporter: ObservableObject {
         defaults.set(seen, forKey: Key.sleepSources)
     }
 
-    private func write(_ samples: HealthSamples, firstDay: Date, today: Date) throws {
+    /// Stores what falls inside each type's window, and returns the types found there.
+    private func write(_ samples: HealthSamples, firstDays: [HealthEntryType: Date],
+                       today: Date) throws -> Set<HealthEntryType> {
+        let firstDay = firstDays.values.min()!
         let found = HealthMapping.candidates(from: samples, preferredSleepSource: preferredSleepSource,
                                              calendar: calendar)
-            .filter { $0.day(in: calendar) >= firstDay }
+            .filter { $0.day(in: calendar) >= firstDays[$0.type]! }
         let context = container.mainContext
         let store = WellbeingStore(context: context, calendar: calendar)
         let resolved = HealthReconciler.resolve(
@@ -183,6 +192,7 @@ final class HealthImporter: ObservableObject {
                     source: .appleHealth, sourceName: name, externalID: id), status: status)
             }
         }
+        return Set(found.map(\.type))
     }
 
     /// Stored entries of every status, manual ones included.

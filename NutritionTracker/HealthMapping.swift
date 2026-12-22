@@ -2,7 +2,7 @@ import Foundation
 
 // Pure mapping from Apple Health samples to the entries the app stores.
 
-enum HealthEntryType: Equatable {
+enum HealthEntryType: String, CaseIterable {
     case sleep, activity, daylight, weight, bloodPressure
 }
 
@@ -71,8 +71,8 @@ enum HealthMapping {
         sleep(samples.sleep, preferred: preferredSleepSource, calendar: calendar)
             + workouts(samples.workouts)
             + daylight(samples.daylight, calendar: calendar)
-            + weights(samples.weights)
-            + pressures(samples.pressures)
+            + withoutRepeats(weights(samples.weights))
+            + withoutRepeats(pressures(samples.pressures))
     }
 
     // MARK: Sleep
@@ -90,13 +90,28 @@ enum HealthMapping {
 
         func overlaps(_ other: Session) -> Bool { start < other.end && other.start < end }
 
-        func isNap(_ calendar: Calendar) -> Bool {
-            asleep < 180 * 60 && (10..<20).contains(calendar.component(.hour, from: midpoint))
+        var isShort: Bool { asleep < 180 * 60 }
+
+        /// The day this would count for as a night. Six hours on, an evening midpoint
+        /// falls on the wake-up day.
+        func nightDay(_ calendar: Calendar) -> Date {
+            calendar.startOfDay(for: midpoint.addingTimeInterval(6 * 3600))
+        }
+
+        func isDaytimeNap(_ calendar: Calendar) -> Bool {
+            isShort && (10..<20).contains(calendar.component(.hour, from: midpoint))
+        }
+
+        /// Short, and over before the day it would count for as a night.
+        func isOverTheEveningBefore(_ calendar: Calendar) -> Bool {
+            isShort && calendar.startOfDay(for: end) < nightDay(calendar)
         }
     }
 
     /// Awake gaps up to this long stay within one session.
     private static let sessionGap: TimeInterval = 60 * 60
+    /// A short evening sleep followed this soon by night sleep is the start of that night.
+    private static let bedtimeGap: TimeInterval = 2 * 60 * 60
 
     private static func sessions(_ samples: [SleepSample]) -> [Session] {
         var result: [Session] = []
@@ -140,21 +155,36 @@ enum HealthMapping {
         return best
     }
 
+    /// Separates night sleep from naps. An evening doze is a nap: counted as a night, it
+    /// would take the next day's ID while being filed under today.
+    private static func split(_ sessions: [Session], calendar: Calendar) -> (nights: [Session], naps: [Session]) {
+        var nights: [Session] = []
+        var naps: [Session] = []
+        // Latest first, so that a night broken into several parts is followed backwards.
+        for session in sessions.reversed() {
+            let leadsIntoNight = nights.contains {
+                $0.sourceID == session.sourceID && $0.nightDay(calendar) == session.nightDay(calendar)
+                    && $0.start.timeIntervalSince(session.end) <= bedtimeGap
+            }
+            if session.isDaytimeNap(calendar) || (session.isOverTheEveningBefore(calendar) && !leadsIntoNight) {
+                naps.insert(session, at: 0)
+            } else {
+                nights.insert(session, at: 0)
+            }
+        }
+        return (nights, naps)
+    }
+
     private static func sleep(_ samples: [SleepSample], preferred: String?,
                               calendar: Calendar) -> [HealthCandidate] {
-        let all = sessions(samples)
-
-        let nightSessions = all.filter { !$0.isNap(calendar) }
-        // Six hours on, an evening midpoint falls on the wake-up day.
-        let byDay = Dictionary(grouping: nightSessions) {
-            calendar.startOfDay(for: $0.midpoint.addingTimeInterval(6 * 3600))
-        }
+        let (nightSessions, napSessions) = split(sessions(samples), calendar: calendar)
+        let byDay = Dictionary(grouping: nightSessions) { $0.nightDay(calendar) }
         let nights = byDay.keys.sorted().map { day -> HealthCandidate in
             let own = oneSource(byDay[day]!, preferred: preferred)
             return candidate(own, id: "hk:sleep:night:\(dayKey(day, calendar))", isNap: false)
         }
 
-        let napClusters = clusters(all.filter { $0.isNap(calendar) }) { $0.overlaps($1) }
+        let napClusters = clusters(napSessions) { $0.overlaps($1) }
         let naps = napClusters
             .flatMap { oneSource($0, preferred: preferred) }
             .filter { nap in !nights.contains { nap.start < $0.end && $0.start < nap.end } }
@@ -217,6 +247,18 @@ enum HealthMapping {
         }
     }
 
+    /// One reading written to Health by two apps: the same value within a minute.
+    private static func withoutRepeats(_ readings: [HealthCandidate]) -> [HealthCandidate] {
+        var kept: [HealthCandidate] = []
+        for reading in readings.sorted(by: { ($0.start, $0.externalID) < ($1.start, $1.externalID) }) {
+            let isRepeat = kept.contains {
+                $0.value == reading.value && reading.start.timeIntervalSince($0.start) <= 60
+            }
+            if !isRepeat { kept.append(reading) }
+        }
+        return kept
+    }
+
     /// Pairs the two halves of a reading by source and time; a lone half is dropped.
     private static func pressures(_ samples: [PressureSample]) -> [HealthCandidate] {
         struct Key: Hashable {
@@ -254,8 +296,16 @@ enum HealthReconciler {
     /// same event, and drops those the user has decided on or logged by hand.
     static func resolve(_ candidates: [HealthCandidate], existing: [ExistingEntry],
                         calendar: Calendar) -> [HealthCandidate] {
+        /// A decided sleep of nap length never stands for a night: the user decided
+        /// on the short sleep, not on the hours that arrived later.
+        func isOutgrown(_ row: ExistingEntry, by c: HealthCandidate) -> Bool {
+            guard c.type == .sleep, row.status != .suggested else { return false }
+            let stored = row.end.timeIntervalSince(row.start)
+            let found = c.end.timeIntervalSince(c.start)
+            return stored < 180 * 60 && found >= 180 * 60 && found > 2 * stored
+        }
         func matches(_ c: HealthCandidate, _ row: ExistingEntry) -> Bool {
-            guard c.type == row.type else { return false }
+            guard c.type == row.type, !isOutgrown(row, by: c) else { return false }
             switch c.type {
             case .sleep, .activity: return mostlyOverlap(c.start, c.end, row.start, row.end)
             case .daylight: return c.day(in: calendar) == row.day
@@ -284,7 +334,7 @@ enum HealthReconciler {
         pass { sameID($0, $1) && matches($0, $1) }
         pass { matches($0, $1) }
         // A second sleep source can record a different part of the same night.
-        pass { sameID($0, $1) }
+        pass { sameID($0, $1) && !isOutgrown($1, by: $0) }
 
         var taken = Set(assigned.values)
         return candidates.enumerated().compactMap { index, candidate in
@@ -296,7 +346,8 @@ enum HealthReconciler {
             if existing.contains(where: { $0.status != .suggested && matches(candidate, $0) }) {
                 return nil
             }
-            if taken.contains(result.externalID) {
+            // An outgrown row keeps its ID, so the night needs another one.
+            if taken.contains(result.externalID) || existing.contains(where: { sameID(candidate, $0) }) {
                 result.externalID += ":\(Int(result.start.timeIntervalSince1970))"
             }
             taken.insert(result.externalID)
