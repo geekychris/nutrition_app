@@ -183,7 +183,7 @@ struct TodayView: View {
             Button {
                 editor = EditorSheet(kind: kind, request: .add(day: model.day))
             } label: {
-                Label(kind.title, systemImage: kind.symbol)
+                QuickAddLabel(kind: kind)
             }
             .buttonStyle(.bordered)
             .accessibilityLabel("Add \(kind.title)")
@@ -203,7 +203,7 @@ struct TodayView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Edit \(item.kind.title), \(summary(of: item))")
+                .accessibilityLabel(editRowLabel(item))
             } else {
                 entryContent(item)
                     .accessibilityElement(children: .combine)
@@ -216,6 +216,12 @@ struct TodayView: View {
                 Label("Delete", systemImage: "trash")
             }
         }
+    }
+
+    /// The label replaces the row's content, so it has to repeat the source too.
+    private func editRowLabel(_ item: WellbeingItem) -> String {
+        let source = item.entry.sourceName.isEmpty ? "" : ", from \(item.entry.sourceName)"
+        return "Edit \(item.kind.title), \(summary(of: item))\(source)"
     }
 
     private func mealTotalRow(_ total: NutritionInfo) -> some View {

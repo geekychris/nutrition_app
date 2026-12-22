@@ -24,6 +24,7 @@ final class TodayViewModel: ObservableObject {
     private let registeredKinds: Set<WellbeingKind>
     private let calendar: Calendar
     private let now: () -> Date
+    private let save: (ModelContext) throws -> Void
     private var context: ModelContext?
 
     /// The past day being looked at; nil follows today, also across midnight.
@@ -39,11 +40,13 @@ final class TodayViewModel: ObservableObject {
     init(settings: WellbeingSettings = .shared,
          registeredKinds: Set<WellbeingKind>,
          calendar: Calendar = .current,
-         now: @escaping () -> Date = Date.init) {
+         now: @escaping () -> Date = Date.init,
+         save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
         self.settings = settings
         self.registeredKinds = registeredKinds
         self.calendar = calendar
         self.now = now
+        self.save = save
     }
 
     // MARK: - Day
@@ -155,8 +158,13 @@ final class TodayViewModel: ObservableObject {
         guard let context else { return }
         // Drop it first: a deleted model must not be read by the screen
         items.removeAll { $0.id == item.id }
+        // A context of its own: a delete that fails to save cannot be undone, and
+        // left pending in the shared one the next meal save would commit it.
+        let scratch = ModelContext(context.container)
+        scratch.autosaveEnabled = false
+        scratch.delete(scratch.model(for: item.id))
         do {
-            try WellbeingStore(context: context, calendar: calendar).delete(item.entry)
+            try save(scratch)
         } catch {
             errorMessage = "Could not delete the entry: \(error.localizedDescription)"
         }
@@ -170,7 +178,7 @@ final class TodayViewModel: ObservableObject {
             item.entry.status = status
         }
         do {
-            try context.save()
+            try save(context)
         } catch {
             // No rollback: the context is shared with meals
             for (item, raw) in zip(targets, previous) {

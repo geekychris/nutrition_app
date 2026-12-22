@@ -18,7 +18,7 @@ Nutrition Tracker is an iOS app designed to help you track your daily food and d
 
 ### Main Interface
 
-The app opens on the **Today** tab. Its other main tabs include:
+The app opens on the **Today** tab. The other tabs are Meals, Summary and Settings:
 
 1. **Meals Tab** (fork.knife icon): View and manage your recorded meals
 2. **Summary Tab** (chart.bar icon): View daily and weekly nutrition summaries

@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import SwiftUI
 
 // Like NutritionTrackerTests.swift, the sources under test are compiled into the bundle.
 
@@ -171,13 +172,45 @@ final class TodayTests: XCTestCase {
         XCTAssertEqual(WellbeingSettings(defaults: defaults).disabled, [.body])
     }
 
+    // MARK: - Layout
+
+    /// The row may only choose between side by side and stacked: a title squeezed
+    /// by a narrow button must not break into pieces.
+    func testQuickAddLabelNeverWrapsWhenSqueezed() {
+        for size in [DynamicTypeSize.large, .xxxLarge, .accessibility5] {
+            for kind in WellbeingKind.allCases {
+                let host = UIHostingController(rootView: QuickAddLabel(kind: kind).dynamicTypeSize(size))
+                let roomy = host.sizeThatFits(in: CGSize(width: 2000, height: 2000))
+                let squeezed = host.sizeThatFits(in: CGSize(width: 40, height: 2000))
+                XCTAssertEqual(squeezed, roomy, "\(kind.title) at \(size)")
+            }
+        }
+    }
+
     // MARK: - Delete
+
+    func testFailedDeleteLeavesNothingPending() throws {
+        try addSleep(status: .confirmed)
+        context.autosaveEnabled = false
+        let model = TodayViewModel(settings: settings, registeredKinds: [], calendar: calendar,
+                                   now: { self.clock }, save: { _ in throw CocoaError(.fileWriteUnknown) })
+        model.reload(context: context)
+
+        model.delete(try XCTUnwrap(model.confirmed.first))
+
+        XCTAssertNotNil(model.errorMessage)
+        XCTAssertTrue(context.deletedModelsArray.isEmpty, "a later meal save would commit the delete")
+        XCTAssertEqual(model.confirmed.count, 1)
+        try context.save()
+        XCTAssertEqual(try ModelContext(container).fetchCount(FetchDescriptor<SleepEntry>()), 1)
+    }
 
     func testDeleteManualEntryRemovesRow() throws {
         try addSleep(status: .confirmed)
         let model = makeModel()
         model.delete(try XCTUnwrap(model.confirmed.first))
         XCTAssertTrue(try stored(SleepEntry.self).isEmpty)
+        XCTAssertTrue(model.confirmed.isEmpty)
         XCTAssertTrue(model.confirmed.isEmpty)
     }
 

@@ -46,6 +46,8 @@
 		TT0000010000000000000009 /* WellbeingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000E /* WellbeingSettings.swift */; };
 		TT000001000000000000000A /* TodayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000F /* TodayViewModel.swift */; };
 		TT000001000000000000000B /* TodayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT0000020000000000000004 /* TodayTests.swift */; };
+		AA0000010000000000000012 /* QuickAddLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000012 /* QuickAddLabel.swift */; };
+		TT000001000000000000000C /* QuickAddLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000012 /* QuickAddLabel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -83,6 +85,7 @@
 		BB000001000000000000000F /* TodayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayViewModel.swift; sourceTree = "<group>"; };
 		BB0000010000000000000010 /* WellbeingRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingRegistry.swift; sourceTree = "<group>"; };
 		BB0000010000000000000011 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		BB0000010000000000000012 /* QuickAddLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddLabel.swift; sourceTree = "<group>"; };
 		TT0000020000000000000004 /* TodayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -153,6 +156,7 @@
 				BB000001000000000000000F /* TodayViewModel.swift */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
+				BB0000010000000000000012 /* QuickAddLabel.swift */,
 				BB000001000000000000000A /* Assets.xcassets */,
 			);
 			path = NutritionTracker;
@@ -293,6 +297,7 @@
 				AA000001000000000000000F /* TodayViewModel.swift in Sources */,
 				AA0000010000000000000010 /* WellbeingRegistry.swift in Sources */,
 				AA0000010000000000000011 /* TodayView.swift in Sources */,
+				AA0000010000000000000012 /* QuickAddLabel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +316,7 @@
 				TT0000010000000000000009 /* WellbeingSettings.swift in Sources */,
 				TT000001000000000000000A /* TodayViewModel.swift in Sources */,
 				TT000001000000000000000B /* TodayTests.swift in Sources */,
+				TT000001000000000000000C /* QuickAddLabel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
