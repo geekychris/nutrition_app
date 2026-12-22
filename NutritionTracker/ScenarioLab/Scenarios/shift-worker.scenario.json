@@ -1,0 +1,45 @@
+{
+  "id": "shift-worker",
+  "name": "Shift worker",
+  "seed": 112,
+  "days": 90,
+  "missingShare": 0,
+  "endDate": null,
+  "timeZone": null,
+  "travel": [],
+  "habits": {
+    "bedtime": "08:30",
+    "bedtimeSDMinutes": 20,
+    "sleepMinutes": 400,
+    "sleepSDMinutes": 30,
+    "sleepQuality": 3.0,
+    "sleepQualitySD": 0.5,
+    "mealTimes": [
+      "16:00",
+      "22:00",
+      "03:00"
+    ],
+    "drinks": [
+      {
+        "kind": "coffee",
+        "time": "17:00",
+        "probability": 0.9
+      },
+      {
+        "kind": "coffee",
+        "time": "02:00",
+        "probability": 0.6
+      }
+    ],
+    "weekendDrinks": null,
+    "weekendBedtime": null,
+    "activeProbability": 0.4,
+    "lowSunlightProbability": 0.2,
+    "stressfulEveryNthWeek": 0
+  },
+  "effects": [],
+  "expectation": {
+    "kind": "correctDays",
+    "text": "Daytime sleep belongs to the day it ends on"
+  }
+}

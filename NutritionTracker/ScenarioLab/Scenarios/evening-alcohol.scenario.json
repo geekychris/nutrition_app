@@ -1,0 +1,57 @@
+{
+  "id": "evening-alcohol",
+  "name": "Evening alcohol",
+  "seed": 103,
+  "days": 90,
+  "missingShare": 0,
+  "endDate": null,
+  "timeZone": null,
+  "travel": [],
+  "habits": {
+    "bedtime": "23:00",
+    "bedtimeSDMinutes": 20,
+    "sleepMinutes": 440,
+    "sleepSDMinutes": 30,
+    "sleepQuality": 3.0,
+    "sleepQualitySD": 0.5,
+    "mealTimes": [
+      "08:00",
+      "12:30",
+      "19:00"
+    ],
+    "drinks": [
+      {
+        "kind": "coffee",
+        "time": "08:00",
+        "probability": 0.9
+      },
+      {
+        "kind": "coffee",
+        "time": "16:00",
+        "probability": 0.45
+      },
+      {
+        "kind": "wine",
+        "time": "20:30",
+        "probability": 0.4
+      }
+    ],
+    "weekendDrinks": null,
+    "weekendBedtime": null,
+    "activeProbability": 0.4,
+    "lowSunlightProbability": 0.2,
+    "stressfulEveryNthWeek": 0
+  },
+  "effects": [
+    {
+      "factor": "eveningAlcohol",
+      "outcome": "sleepQuality",
+      "delta": -1.2,
+      "noise": 0.2
+    }
+  ],
+  "expectation": {
+    "kind": "findEffects",
+    "text": "Evening alcohol goes with lower sleep quality"
+  }
+}
