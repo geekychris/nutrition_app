@@ -384,6 +384,188 @@ final class HealthImporterTests: XCTestCase {
         XCTAssertEqual(try rows(SunlightEntry.self).map(\.minutes), [15])
     }
 
+    // MARK: - NUTRA-22: manual and imported nights for one date
+
+    private func todayModel(failing: Bool = false) -> TodayViewModel {
+        let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.sleep],
+                                   offers: [.sleep: SleepRules.offer],
+                                   calendar: utc, now: { [unowned self] in self.now },
+                                   save: { context in
+                                       if failing { throw FakeError() }
+                                       try context.save()
+                                   })
+        model.reload(context: container.mainContext)
+        return model
+    }
+
+    private func acceptUsualNight(quality: Int? = nil) throws {
+        let model = todayModel()
+        model.accept(try XCTUnwrap(model.offers.first), quality: quality)
+    }
+
+    @discardableResult
+    private func importMeasuredNight(wakeDay: Int = 10) async -> HealthImporter {
+        fake.data = HealthSamples(sleep: [sleep(at(wakeDay - 1, 23, 42), at(wakeDay, 6, 51))])
+        return await connected()
+    }
+
+    /// Nights the user sees or can still choose.
+    private func live() throws -> [SleepEntry] {
+        try nights().filter { $0.status != .dismissed }
+    }
+
+    private func save(_ entry: SleepEntry? = nil, start: Date, end: Date, quality: Int? = nil,
+                      note: String = "") throws {
+        try SleepRules.save(editing: entry, start: start, end: end, quality: quality, note: note,
+                            context: container.mainContext, calendar: utc)
+    }
+
+    func testReplaceCardAsksAboutTheMeasuredTimes() async throws {
+        try acceptUsualNight()
+        await importMeasuredNight()
+        let item = try XCTUnwrap(todayModel().suggestions.first)
+        XCTAssertNotNil(item.replaces)
+        let text = SleepRules.cardText(try XCTUnwrap(item.entry as? SleepEntry), replacing: true,
+                                       locale: Locale(identifier: "en_US"), timeZone: utc.timeZone)
+        XCTAssertTrue(text.hasPrefix("Health has 11:42"), text)
+        XCTAssertTrue(text.contains(" to 6:51"), text)
+        XCTAssertTrue(text.hasSuffix(". Replace?"), text)
+    }
+
+    func testAcceptingReplacementKeepsTheRating() async throws {
+        try acceptUsualNight(quality: 4)
+        let importer = await importMeasuredNight()
+        let model = todayModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+
+        XCTAssertEqual(try live().map(\.source), [.appleHealth])
+        XCTAssertEqual(try live().map(\.status), [.confirmed])
+        XCTAssertEqual(try live().map(\.quality), [4])
+        XCTAssertEqual(try live().map(\.start), [at(9, 23, 42)])
+        await importer.importNow()
+        XCTAssertEqual(try live().map(\.source), [.appleHealth])
+    }
+
+    func testDismissingReplacementKeepsTheManualNight() async throws {
+        try acceptUsualNight(quality: 2)
+        let importer = await importMeasuredNight()
+        let model = todayModel()
+        model.dismiss(try XCTUnwrap(model.suggestions.first))
+        await importer.importNow()
+
+        XCTAssertEqual(try live().map(\.source), [.manual])
+        XCTAssertEqual(try live().map(\.quality), [2])
+        XCTAssertEqual(try live().map(\.start), [at(9, 23)])
+        XCTAssertEqual(try nights().count, 2)
+        XCTAssertTrue(todayModel().suggestions.isEmpty)
+    }
+
+    func testFailedReplacementChangesNothing() async throws {
+        try acceptUsualNight(quality: 3)
+        await importMeasuredNight()
+        let model = todayModel(failing: true)
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+
+        XCTAssertNotNil(model.errorMessage)
+        XCTAssertEqual(try nights().map(\.status), [.confirmed, .suggested])
+        XCTAssertEqual(try nights().map(\.quality), [3, nil])
+    }
+
+    func testConfirmAllLeavesTheReplacementToTheUser() async throws {
+        try acceptUsualNight()
+        await importMeasuredNight()
+        container.mainContext.insert(SleepEntry(start: at(10, 14), end: at(10, 15), asleepMinutes: 60,
+                                                source: .appleHealth, externalID: "nap", status: .suggested))
+        try container.mainContext.save()
+        let model = todayModel()
+        XCTAssertFalse(model.showsConfirmAll)
+        model.confirmAll()
+        XCTAssertEqual(try nights().filter { $0.source == .manual }.map(\.status), [.confirmed])
+        XCTAssertEqual(model.suggestions.compactMap(\.replaces).count, 1)
+    }
+
+    func testOlderNightIsStillOnlySuggested() async throws {
+        let model = todayModel()
+        for _ in 0..<3 { model.goToPreviousDay() }
+        model.accept(try XCTUnwrap(model.offers.first))
+        await importMeasuredNight(wakeDay: 7)
+        XCTAssertEqual(try nights().map(\.status), [.confirmed, .suggested])
+    }
+
+    func testMeasuredNightThatMissesTheUsualTimesIsAReplacement() async throws {
+        try acceptUsualNight()
+        fake.data = HealthSamples(sleep: [sleep(at(10, 7, 30), at(10, 11, 30))])
+        _ = await connected()
+        XCTAssertEqual(todayModel().suggestions.compactMap(\.replaces).count, 1)
+    }
+
+    func testHandEditedNightIsNeverReplaced() async throws {
+        try acceptUsualNight()
+        try save(try XCTUnwrap(nights().first), start: at(9, 22, 30), end: at(10, 7))
+        await importMeasuredNight()
+        XCTAssertEqual(try nights().map(\.start), [at(9, 22, 30)])
+        XCTAssertEqual(try nights().map(\.status), [.confirmed])
+    }
+
+    func testRatingOrNoteAloneDoesNotCountAsAHandEdit() async throws {
+        try acceptUsualNight()
+        try save(try XCTUnwrap(nights().first), start: at(9, 23), end: at(10, 7), quality: 5, note: "ok")
+        await importMeasuredNight()
+        let model = todayModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+        XCTAssertEqual(try live().map(\.quality), [5])
+        XCTAssertEqual(try live().map(\.note), ["ok"])
+    }
+
+    func testHandAddedNightAwayFromTheMeasuredTimesIsNotDuplicated() async throws {
+        try save(start: at(10, 0), end: at(10, 4))
+        fake.data = HealthSamples(sleep: [sleep(at(10, 4, 30), at(10, 10))])
+        _ = await connected()
+        XCTAssertEqual(try nights().map(\.source), [.manual])
+    }
+
+    func testHandAddedNightTakesTheDayFromAnImport() async throws {
+        for decided in [EntryStatus.suggested, .confirmed] {
+            let importer = await importMeasuredNight()
+            try XCTUnwrap(nights().first { $0.source == .appleHealth }).status = decided
+            try save(start: at(9, 22), end: at(10, 6))
+            await importer.importNow()
+            XCTAssertEqual(try live().map(\.source), [.manual], "\(decided)")
+            try nights().forEach(container.mainContext.delete)
+            try container.mainContext.save()
+        }
+    }
+
+    func testHandAddedNightTakesTheDayFromTheUsualNight() async throws {
+        try acceptUsualNight(quality: 4)
+        try save(start: at(9, 22), end: at(10, 6))
+        XCTAssertEqual(try live().map(\.start), [at(9, 22)])
+        XCTAssertEqual(try live().map(\.quality), [4])
+    }
+
+    func testHandAddedNapLeavesTheNight() async throws {
+        await importMeasuredNight()
+        try save(start: at(10, 10), end: at(10, 11))
+        XCTAssertEqual(try live().count, 2)
+    }
+
+    func testEditingTheReplacementSettlesTheDay() async throws {
+        try acceptUsualNight(quality: 4)
+        await importMeasuredNight()
+        let imported = try XCTUnwrap(nights().first { $0.source == .appleHealth })
+        try save(imported, start: imported.start, end: at(10, 7))
+        XCTAssertEqual(try live().map(\.source), [.appleHealth])
+        XCTAssertEqual(try live().map(\.quality), [4])
+    }
+
+    func testStaleOfferAfterAnImportStoresNothing() async throws {
+        let model = todayModel()
+        let offer = try XCTUnwrap(model.offers.first)
+        await importMeasuredNight()
+        model.accept(offer)
+        XCTAssertEqual(try nights().map(\.source), [.appleHealth])
+    }
+
     /// NUTRA-22: a one-tap "usual times" night must not hide the measured night.
     func testImportAfterOneTapNightIsSuggested() async throws {
         let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.sleep],

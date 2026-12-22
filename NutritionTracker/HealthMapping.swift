@@ -310,11 +310,27 @@ struct ExistingEntry {
     var day: Date
     var status: EntryStatus
     var isImported: Bool
+    /// Set for a confirmed night the user logged.
+    var manualNight: ManualNight? = nil
+}
+
+enum ManualNight {
+    /// One tap on the usual times: a measured night may be offered in its place.
+    case usualTimes
+    /// Typed or changed by the user: nothing imported takes its day.
+    case byHand
 }
 
 enum HealthReconciler {
+    /// A measured night, as opposed to a nap or a stray short sleep.
+    static func isFullNight(_ candidate: HealthCandidate) -> Bool {
+        guard case let .sleep(minutes, isNap) = candidate.value else { return false }
+        return !isNap && minutes >= InsightDays.minimumMainSleep
+    }
+
     /// Gives each candidate the `externalID` of the imported row that already holds the
-    /// same event, and drops those the user has decided on or logged by hand.
+    /// same event, and drops those the user has decided on or logged by hand. A full
+    /// night is not dropped for a one-tap night, which it may replace.
     static func resolve(_ candidates: [HealthCandidate], existing: [ExistingEntry],
                         calendar: Calendar) -> [HealthCandidate] {
         /// A decided sleep of nap length never stands for a night: the user decided
@@ -364,7 +380,13 @@ enum HealthReconciler {
                 result.externalID = id
                 return result
             }
-            if existing.contains(where: { $0.status != .suggested && matches(candidate, $0) }) {
+            let night = isFullNight(candidate)
+            let day = candidate.day(in: calendar)
+            if existing.contains(where: { row in
+                if night, row.manualNight == .byHand, row.day == day { return true }
+                if night, row.manualNight == .usualTimes { return false }
+                return row.status != .suggested && matches(candidate, row)
+            }) {
                 return nil
             }
             // An outgrown row keeps its ID, so the night needs another one.

@@ -13,6 +13,8 @@ struct WellbeingCardContext {
     let entry: any WellbeingEntry
     /// Rates the entry (1-5) and confirms it.
     let confirmWithQuality: (Int) -> Void
+    /// Confirming the entry replaces one already logged.
+    var isReplacement = false
 }
 
 /// What one kind of entry plugs into the Today screen.
@@ -29,7 +31,8 @@ struct WellbeingCardContext {
 /// - dismiss itself.
 ///
 /// `card` replaces only the content of a suggestion card (icon and text); the
-/// screen keeps the Confirm, Edit and Dismiss buttons. A custom card handles its
+/// screen keeps the Confirm, Edit and Dismiss buttons (Replace, Edit and Keep mine
+/// for a replacement). A custom card handles its
 /// own accessibility, and any button in it needs `.buttonStyle(.borderless)` or
 /// `.bordered` because it sits in a List row.
 ///

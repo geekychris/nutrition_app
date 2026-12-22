@@ -47,15 +47,19 @@ struct SleepCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(WellbeingKind.sleep.title)
                             .font(.headline)
-                        Text(SleepRules.cardText(sleep))
+                        Text(SleepRules.cardText(sleep, replacing: context.isReplacement))
                     }
                 }
                 .accessibilityElement(children: .combine)
 
-                Text("How well did you sleep?")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                SleepQualityPicker(selection: sleep.quality, onPick: context.confirmWithQuality)
+                // A face confirms, so here it would also replace. The rating already given
+                // carries over.
+                if !context.isReplacement {
+                    Text("How well did you sleep?")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    SleepQualityPicker(selection: sleep.quality, onPick: context.confirmWithQuality)
+                }
             }
         }
     }

@@ -161,12 +161,16 @@ final class HealthImporter: ObservableObject {
             .filter { $0.day(in: calendar) >= firstDays[$0.type]! }
         let context = container.mainContext
         let store = WellbeingStore(context: context, calendar: calendar)
-        let resolved = HealthReconciler.resolve(
-            found, existing: try existing(in: context, from: day(firstDay, adding: -2)), calendar: calendar)
+        let stored = try existing(in: context, from: day(firstDay, adding: -2))
+        let resolved = HealthReconciler.resolve(found, existing: stored, calendar: calendar)
+        let usualDays = Set(stored.filter { $0.manualNight == .usualTimes }.map(\.day))
         let yesterday = day(today, adding: -1)
 
         for candidate in resolved {
-            let status: EntryStatus = candidate.day(in: calendar) >= yesterday ? .suggested : .confirmed
+            let filed = candidate.day(in: calendar)
+            // Replacing a logged night is the user's choice, however old it is.
+            let replaces = HealthReconciler.isFullNight(candidate) && usualDays.contains(filed)
+            let status: EntryStatus = filed >= yesterday || replaces ? .suggested : .confirmed
             let name = candidate.sourceName
             let id = candidate.externalID
             switch candidate.value {
@@ -205,7 +209,18 @@ final class HealthImporter: ObservableObject {
         }
         var rows: [ExistingEntry] = []
         rows += try context.fetch(FetchDescriptor<SleepEntry>(predicate: #Predicate { $0.end >= from }))
-            .map { row($0, .sleep, $0.start, $0.end, $0.day(in: calendar)) }
+            .map {
+                var result = row($0, .sleep, $0.start, $0.end, $0.day(in: calendar))
+                if $0.source == .manual && $0.status == .confirmed {
+                    // A short sleep typed by hand may be a nap, so it holds no day.
+                    if $0.isUsualTimes {
+                        result.manualNight = .usualTimes
+                    } else if SleepRules.isFullNight($0) {
+                        result.manualNight = .byHand
+                    }
+                }
+                return result
+            }
         rows += try context.fetch(FetchDescriptor<ActivityEntry>(predicate: #Predicate { $0.start >= from }))
             .map {
                 row($0, .activity, $0.start, $0.start.addingTimeInterval(Double($0.durationMinutes) * 60),

@@ -8,6 +8,8 @@ struct WellbeingItem: Identifiable {
     let kind: WellbeingKind
     let entry: any WellbeingEntry
     let time: Date
+    /// The logged night that confirming this suggestion would replace.
+    var replaces: SleepEntry?
 
     init(kind: WellbeingKind, entry: any WellbeingEntry, time: Date) {
         self.id = entry.persistentModelID
@@ -97,7 +99,12 @@ final class TodayViewModel: ObservableObject {
         offered.filter { settings.isEnabled($0.kind) }
     }
 
-    var showsConfirmAll: Bool { suggestions.count >= 2 }
+    /// Replacing a logged night is chosen card by card.
+    private var bulkConfirmable: [WellbeingItem] {
+        suggestions.filter { $0.replaces == nil }
+    }
+
+    var showsConfirmAll: Bool { bulkConfirmable.count >= 2 }
 
     var quickAddKinds: [WellbeingKind] {
         WellbeingKind.allCases.filter { registeredKinds.contains($0) && settings.isEnabled($0) }
@@ -125,7 +132,12 @@ final class TodayViewModel: ObservableObject {
         let to = calendar.date(byAdding: .day, value: 1, to: from)!
         do {
             var loaded: [WellbeingItem] = []
-            loaded += try store.sleep(on: from).map { WellbeingItem(kind: .sleep, entry: $0, time: $0.end) }
+            let sleeps = try store.sleep(on: from)
+            loaded += sleeps.map {
+                var item = WellbeingItem(kind: .sleep, entry: $0, time: $0.end)
+                item.replaces = SleepRules.usualNight(replacedBy: $0, among: sleeps, calendar: calendar)
+                return item
+            }
             loaded += try store.activities(on: from).map { WellbeingItem(kind: .activity, entry: $0, time: $0.start) }
             loaded += try store.sunlight(on: from).map { WellbeingItem(kind: .sunlight, entry: $0, time: $0.day) }
             loaded += try store.stress(on: from).map { WellbeingItem(kind: .stress, entry: $0, time: $0.day) }
@@ -178,6 +190,13 @@ final class TodayViewModel: ObservableObject {
     func accept(_ offer: WellbeingItem, quality: Int? = nil) {
         guard let context, offered.contains(where: { $0.id == offer.id }) else { return }
         offered.removeAll { $0.id == offer.id }
+        // An import may have filled the day since the draft was made.
+        let store = WellbeingStore(context: context, calendar: calendar)
+        if let provider = offerProviders[offer.kind],
+           case .some(.none) = try? provider(offer.time, store, now()) {
+            reload()
+            return
+        }
         (offer.entry as? SleepEntry)?.quality = quality
         context.insert(offer.entry)
         do {
@@ -195,7 +214,7 @@ final class TodayViewModel: ObservableObject {
 
     /// Confirms what is on screen only: hidden kinds and other days stay as they are.
     func confirmAll() {
-        setStatus(.confirmed, of: suggestions)
+        setStatus(.confirmed, of: bulkConfirmable)
     }
 
     /// An imported entry is kept as dismissed, so a later import cannot suggest it again.
@@ -224,8 +243,20 @@ final class TodayViewModel: ObservableObject {
                            onFailure: () -> Void = {}) {
         guard let context else { return }
         let previous = targets.map { $0.entry.statusRaw }
+        // Confirming a replacement retires the night it replaces, in the same save.
+        var undo: [() -> Void] = []
         for item in targets {
             item.entry.status = status
+            guard status == .confirmed, let old = item.replaces,
+                  let new = item.entry as? SleepEntry else { continue }
+            let before = (quality: new.quality, note: new.note, status: old.statusRaw)
+            SleepRules.carryOver(from: [old], to: new)
+            old.status = .dismissed
+            undo.append {
+                new.quality = before.quality
+                new.note = before.note
+                old.statusRaw = before.status
+            }
         }
         do {
             try save(context)
@@ -234,6 +265,7 @@ final class TodayViewModel: ObservableObject {
             for (item, raw) in zip(targets, previous) {
                 item.entry.statusRaw = raw
             }
+            undo.forEach { $0() }
             onFailure()
             errorMessage = "Could not save: \(error.localizedDescription)"
         }

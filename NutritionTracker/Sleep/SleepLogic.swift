@@ -66,6 +66,40 @@ enum SleepRules {
         return nights
     }
 
+    /// Long enough to be the night of its day and not a nap.
+    static func isFullNight(_ entry: SleepEntry) -> Bool {
+        entry.asleepMinutes >= InsightDays.minimumMainSleep
+    }
+
+    // MARK: - One night per day
+
+    /// The one-tap night that confirming the imported `entry` would replace.
+    static func usualNight(replacedBy entry: SleepEntry, among entries: [SleepEntry],
+                           calendar: Calendar) -> SleepEntry? {
+        guard entry.source == .appleHealth, entry.status == .suggested, isFullNight(entry) else { return nil }
+        return entries.first {
+            $0.isUsualTimes && $0.status == .confirmed && $0.day(in: calendar) == entry.day(in: calendar)
+        }
+    }
+
+    /// The nights that give way when the user settles on `entry` for its day: imports
+    /// and one-tap nights. Another night typed by hand stays.
+    static func superseded(by entry: SleepEntry, among entries: [SleepEntry],
+                           calendar: Calendar) -> [SleepEntry] {
+        guard isFullNight(entry) else { return [] }
+        return entries.filter {
+            $0.persistentModelID != entry.persistentModelID && $0.status != .dismissed
+                && $0.day(in: calendar) == entry.day(in: calendar)
+                && ($0.source == .appleHealth ? isFullNight($0) : $0.isUsualTimes)
+        }
+    }
+
+    /// The user's own rating and note move to the night that takes over.
+    static func carryOver(from replaced: [SleepEntry], to entry: SleepEntry) {
+        if entry.quality == nil { entry.quality = replaced.compactMap(\.quality).first }
+        if entry.note.isEmpty { entry.note = replaced.map(\.note).first { !$0.isEmpty } ?? "" }
+    }
+
     static func elapsedMinutes(start: Date, end: Date) -> Int {
         Int((end.timeIntervalSince(start) / 60).rounded())
     }
@@ -147,8 +181,10 @@ enum SleepRules {
         let times = usualTimes(from: all, calendar: store.calendar)
         let (start, end) = interval(for: times, wakeDay: day, calendar: store.calendar)
         guard end <= now else { return nil }
-        return SleepEntry(start: start, end: end,
-                          asleepMinutes: elapsedMinutes(start: start, end: end))
+        let draft = SleepEntry(start: start, end: end,
+                               asleepMinutes: elapsedMinutes(start: start, end: end))
+        draft.isUsualTimes = true
+        return draft
     }
 
     /// Stores the editor's values; validate them first. If saving fails nothing is
@@ -157,6 +193,22 @@ enum SleepRules {
                      context: ModelContext, calendar: Calendar = .current,
                      persist: (ModelContext) throws -> Void = { try $0.save() }) throws {
         let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let store = WellbeingStore(context: context, calendar: calendar)
+
+        /// Dismisses the nights `entry` supersedes and saves; a failed save undoes that.
+        func settle(_ entry: SleepEntry) throws {
+            let others = superseded(by: entry, among: try store.sleep(on: entry.day(in: calendar)),
+                                    calendar: calendar)
+            let statuses = others.map(\.statusRaw)
+            carryOver(from: others, to: entry)
+            others.forEach { $0.status = .dismissed }
+            do {
+                try persist(context)
+            } catch {
+                for (other, raw) in zip(others, statuses) { other.statusRaw = raw }
+                throw error
+            }
+        }
 
         guard let entry = existing else {
             let entry = SleepEntry(start: start, end: end,
@@ -164,7 +216,7 @@ enum SleepRules {
                                    quality: quality, note: note)
             context.insert(entry)
             do {
-                try persist(context)
+                try settle(entry)
             } catch {
                 context.delete(entry)
                 throw error
@@ -173,20 +225,28 @@ enum SleepRules {
         }
 
         let previous = (start: entry.start, end: entry.end, asleep: entry.asleepMinutes,
-                        quality: entry.quality, note: entry.note, status: entry.statusRaw)
+                        quality: entry.quality, note: entry.note, status: entry.statusRaw,
+                        usual: entry.isUsualTimes)
         let sameStart = calendar.isDate(start, equalTo: entry.start, toGranularity: .minute)
         let sameEnd = calendar.isDate(end, equalTo: entry.end, toGranularity: .minute)
+        let wasConfirmed = entry.status == .confirmed
         if !sameStart { entry.start = start }
         if !sameEnd { entry.end = end }
         // An imported night keeps its measured asleep time unless its times change.
         if !sameStart || !sameEnd {
             entry.asleepMinutes = elapsedMinutes(start: entry.start, end: entry.end)
+            entry.isUsualTimes = false
         }
         entry.quality = quality
         entry.note = note
         entry.status = .confirmed
         do {
-            try persist(context)
+            // A rating or note on a stored night says nothing about which times are right.
+            if wasConfirmed && sameStart && sameEnd {
+                try persist(context)
+            } else {
+                try settle(entry)
+            }
         } catch {
             entry.start = previous.start
             entry.end = previous.end
@@ -194,17 +254,19 @@ enum SleepRules {
             entry.quality = previous.quality
             entry.note = previous.note
             entry.statusRaw = previous.status
+            entry.isUsualTimes = previous.usual
             throw error
         }
     }
 
     // MARK: - Text
 
-    static func cardText(_ entry: SleepEntry, locale: Locale = .current,
+    static func cardText(_ entry: SleepEntry, replacing: Bool = false, locale: Locale = .current,
                          timeZone: TimeZone = .current) -> String {
         let style = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: timeZone)
         let start = entry.start.formatted(style)
         let end = entry.end.formatted(style)
+        if replacing { return "Health has \(start) to \(end). Replace?" }
         if entry.sourceName.isEmpty && entry.source == .manual {
             return "Did you sleep \(start) to \(end)?"
         }

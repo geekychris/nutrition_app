@@ -72,6 +72,9 @@ final class SleepEntry: WellbeingEntry {
     var asleepMinutes: Int = 0
     var quality: Int?  // 1-5
     var note: String = ""
+    /// Stored by one tap on the usual times and not changed since: a measured night
+    /// may be offered in its place.
+    var isUsualTimes: Bool = false
 
     init(start: Date, end: Date, asleepMinutes: Int, quality: Int? = nil, note: String = "",
          source: WellbeingSource = .manual, sourceName: String = "", externalID: String = "",

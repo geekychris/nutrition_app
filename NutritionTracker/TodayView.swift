@@ -184,7 +184,8 @@ struct TodayView: View {
         return VStack(alignment: .leading, spacing: 12) {
             if let card = registry[item.kind]?.card {
                 card(WellbeingCardContext(entry: item.entry,
-                                          confirmWithQuality: { model.confirm(item, quality: $0) }))
+                                          confirmWithQuality: { model.confirm(item, quality: $0) },
+                                          isReplacement: item.replaces != nil))
             } else {
                 entryContent(item)
                     .accessibilityElement(children: .combine)
@@ -200,7 +201,10 @@ struct TodayView: View {
 
     @ViewBuilder
     private func cardButtons(_ item: WellbeingItem, name: String, isOffer: Bool) -> some View {
-        Button("Confirm") {
+        let isReplacement = item.replaces != nil
+        let confirmTitle = isReplacement ? "Replace" : "Confirm"
+        let dismissTitle = isReplacement ? "Keep mine" : "Dismiss"
+        Button(confirmTitle) {
             if isOffer {
                 model.accept(item)
             } else {
@@ -208,7 +212,7 @@ struct TodayView: View {
             }
         }
             .buttonStyle(.borderedProminent)
-            .accessibilityLabel("Confirm \(name)")
+            .accessibilityLabel("\(confirmTitle) \(name)")
         if model.canEdit(item.kind) {
             // A draft is not stored, so adjusting it means adding an entry.
             Button(isOffer ? "Adjust" : "Edit") {
@@ -222,9 +226,9 @@ struct TodayView: View {
             .accessibilityLabel("\(isOffer ? "Adjust" : "Edit") \(name)")
         }
         if !isOffer {
-            Button("Dismiss") { model.dismiss(item) }
+            Button(dismissTitle) { model.dismiss(item) }
                 .buttonStyle(.bordered)
-                .accessibilityLabel("Dismiss \(name)")
+                .accessibilityLabel("\(dismissTitle) \(name)")
         }
     }
 
