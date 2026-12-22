@@ -1,5 +1,8 @@
 # GitHub Actions Workflows
 
+> **The per-PR build and tests run on the lab's Jenkins (`jenkins/pr-check`, from `cloudstack.build.yaml` on the m1 Mac), not GitHub Actions.** The Actions `ci.yml` (CI Build) was removed on 2026-12-22: GitHub Actions is billing-limited for this account, so its jobs failed within seconds on every PR and main, and the red checks stalled stacked tickets. `release.yml` is unchanged.
+
+
 This directory contains GitHub Actions workflows for automated building and testing of the Nutrition Tracker iOS app.
 
 ## Workflows
