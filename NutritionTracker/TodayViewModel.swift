@@ -17,11 +17,17 @@ struct WellbeingItem: Identifiable {
     }
 }
 
+/// A kind's unsaved draft for a day that has no entry; nil for none. The result
+/// must not be inserted: nothing is stored until the user accepts it.
+typealias WellbeingOfferProvider =
+    (_ day: Date, _ store: WellbeingStore, _ now: Date) throws -> (any WellbeingEntry)?
+
 /// State and actions of the Today screen. Meals are only ever read.
 @MainActor
 final class TodayViewModel: ObservableObject {
     private let settings: WellbeingSettings
     private let registeredKinds: Set<WellbeingKind>
+    private let offerProviders: [WellbeingKind: WellbeingOfferProvider]
     private let calendar: Calendar
     private let now: () -> Date
     private let save: (ModelContext) throws -> Void
@@ -32,6 +38,8 @@ final class TodayViewModel: ObservableObject {
 
     /// Every entry of the day, of any status and kind.
     @Published private var items: [WellbeingItem] = []
+    /// Drafts for the day, not stored.
+    @Published private var offered: [WellbeingItem] = []
     /// Nil when the day has no meals.
     @Published private(set) var mealTotal: NutritionInfo?
     @Published private(set) var mealCount = 0
@@ -39,11 +47,13 @@ final class TodayViewModel: ObservableObject {
 
     init(settings: WellbeingSettings = .shared,
          registeredKinds: Set<WellbeingKind>,
+         offers: [WellbeingKind: WellbeingOfferProvider] = [:],
          calendar: Calendar = .current,
          now: @escaping () -> Date = Date.init,
          save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
         self.settings = settings
         self.registeredKinds = registeredKinds
+        self.offerProviders = offers
         self.calendar = calendar
         self.now = now
         self.save = save
@@ -82,6 +92,11 @@ final class TodayViewModel: ObservableObject {
         visible.filter { $0.entry.status == .confirmed }
     }
 
+    /// Drafts shown as cards; "Confirm all" leaves them alone.
+    var offers: [WellbeingItem] {
+        offered.filter { settings.isEnabled($0.kind) }
+    }
+
     var showsConfirmAll: Bool { suggestions.count >= 2 }
 
     var quickAddKinds: [WellbeingKind] {
@@ -93,7 +108,7 @@ final class TodayViewModel: ObservableObject {
     }
 
     var isEmpty: Bool {
-        suggestions.isEmpty && confirmed.isEmpty && mealTotal == nil
+        suggestions.isEmpty && offers.isEmpty && confirmed.isEmpty && mealTotal == nil
     }
 
     // MARK: - Loading
@@ -120,6 +135,11 @@ final class TodayViewModel: ObservableObject {
                 predicate: #Predicate { $0.timestamp >= from && $0.timestamp < to }))
 
             let order = WellbeingKind.allCases
+            offered = try order.filter(registeredKinds.contains).compactMap { kind in
+                try offerProviders[kind]?(from, store, now()).map {
+                    WellbeingItem(kind: kind, entry: $0, time: from)
+                }
+            }
             items = loaded.sorted {
                 (order.firstIndex(of: $0.kind)!, $0.time) < (order.firstIndex(of: $1.kind)!, $1.time)
             }
@@ -128,6 +148,7 @@ final class TodayViewModel: ObservableObject {
         } catch {
             // Never leave another day's entries under this day's title
             items = []
+            offered = []
             mealCount = 0
             mealTotal = nil
             errorMessage = "Could not load this day: \(error.localizedDescription)"
@@ -138,6 +159,34 @@ final class TodayViewModel: ObservableObject {
 
     func confirm(_ item: WellbeingItem) {
         setStatus(.confirmed, of: [item])
+    }
+
+    /// One tap on a rating: stores it and confirms.
+    func confirm(_ item: WellbeingItem, quality: Int) {
+        if offered.contains(where: { $0.id == item.id }) {
+            accept(item, quality: quality)
+        } else if let sleep = item.entry as? SleepEntry {
+            let previous = sleep.quality
+            sleep.quality = quality
+            setStatus(.confirmed, of: [item]) { sleep.quality = previous }
+        } else {
+            confirm(item)
+        }
+    }
+
+    /// Stores a draft. A second tap on the same card does nothing.
+    func accept(_ offer: WellbeingItem, quality: Int? = nil) {
+        guard let context, offered.contains(where: { $0.id == offer.id }) else { return }
+        offered.removeAll { $0.id == offer.id }
+        (offer.entry as? SleepEntry)?.quality = quality
+        context.insert(offer.entry)
+        do {
+            try save(context)
+        } catch {
+            context.delete(offer.entry)
+            errorMessage = "Could not save: \(error.localizedDescription)"
+        }
+        reload()
     }
 
     func dismiss(_ item: WellbeingItem) {
@@ -171,7 +220,8 @@ final class TodayViewModel: ObservableObject {
         reload()
     }
 
-    private func setStatus(_ status: EntryStatus, of targets: [WellbeingItem]) {
+    private func setStatus(_ status: EntryStatus, of targets: [WellbeingItem],
+                           onFailure: () -> Void = {}) {
         guard let context else { return }
         let previous = targets.map { $0.entry.statusRaw }
         for item in targets {
@@ -184,6 +234,7 @@ final class TodayViewModel: ObservableObject {
             for (item, raw) in zip(targets, previous) {
                 item.entry.statusRaw = raw
             }
+            onFailure()
             errorMessage = "Could not save: \(error.localizedDescription)"
         }
         reload()

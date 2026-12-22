@@ -7,6 +7,7 @@ struct SummaryView: View {
     @Query private var meals: [Meal]
     @EnvironmentObject var syncMonitor: SyncMonitor
     @ObservedObject var settings = SettingsManager.shared
+    @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
     
     private var dataManager: DataManager {
         DataManager(modelContext: modelContext)
@@ -16,6 +17,7 @@ struct SummaryView: View {
     enum Timeframe: String, CaseIterable {
         case daily = "Daily"
         case weekly = "Weekly"
+        case sleep = "Sleep"
     }
     
     var body: some View {
@@ -26,7 +28,7 @@ struct SummaryView: View {
                 
                 VStack(spacing: 20) {
                     Picker("Timeframe", selection: $selectedTimeframe) {
-                        ForEach(Timeframe.allCases, id: \.self) { timeframe in
+                        ForEach(timeframes, id: \.self) { timeframe in
                             Text(timeframe.rawValue).tag(timeframe)
                         }
                     }
@@ -34,19 +36,29 @@ struct SummaryView: View {
                     .padding()
                     
                     ScrollView {
-                        if selectedTimeframe == .daily {
+                        switch selectedTimeframe {
+                        case .daily:
                             dailyView
-                        } else {
+                        case .weekly:
                             weeklyView
+                        case .sleep:
+                            SleepHistoryView()
                         }
                     }
                 }
             }
             .navigationTitle("Summary")
+            .onChange(of: wellbeingSettings.isEnabled(.sleep)) { _, enabled in
+                if !enabled && selectedTimeframe == .sleep { selectedTimeframe = .daily }
+            }
         }
         .navigationViewStyle(.stack)
     }
     
+    private var timeframes: [Timeframe] {
+        Timeframe.allCases.filter { $0 != .sleep || wellbeingSettings.isEnabled(.sleep) }
+    }
+
     private var dailyView: some View {
         VStack(spacing: 16) {
             let summaries = dataManager.getDailySummaries(meals: meals)

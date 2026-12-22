@@ -32,7 +32,8 @@ enum WellbeingKind: String, CaseIterable, Identifiable {
     static func summary(of entry: any WellbeingEntry, unit: MeasurementUnit) -> String {
         switch entry {
         case let sleep as SleepEntry:
-            return "\(sleep.asleepMinutes / 60) h \(sleep.asleepMinutes % 60) min"
+            let duration = "\(sleep.asleepMinutes / 60) h \(sleep.asleepMinutes % 60) min"
+            return sleep.quality.map { "\(duration) · quality \($0) of 5" } ?? duration
         case let activity as ActivityEntry:
             return "\(activity.kind.rawValue.capitalized) · \(activity.durationMinutes) min"
         case let sunlight as SunlightEntry:

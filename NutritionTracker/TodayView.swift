@@ -9,7 +9,9 @@ struct TodayView: View {
     @EnvironmentObject private var health: HealthImporter
     @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
     @ObservedObject private var settings = SettingsManager.shared
-    @StateObject private var model = TodayViewModel(registeredKinds: WellbeingRegistry.standard.registeredKinds)
+    @StateObject private var model = TodayViewModel(
+        registeredKinds: WellbeingRegistry.standard.registeredKinds,
+        offers: WellbeingRegistry.standard.offers)
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
 
@@ -35,10 +37,13 @@ struct TodayView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                if !model.suggestions.isEmpty {
+                if !model.suggestions.isEmpty || !model.offers.isEmpty {
                     Section("Suggestions") {
                         ForEach(model.suggestions) { item in
                             suggestionCard(item)
+                        }
+                        ForEach(model.offers) { item in
+                            suggestionCard(item, isOffer: true)
                         }
                         if model.showsConfirmAll {
                             Button {
@@ -174,39 +179,53 @@ struct TodayView: View {
 
     // MARK: - Suggestions
 
-    private func suggestionCard(_ item: WellbeingItem) -> some View {
+    private func suggestionCard(_ item: WellbeingItem, isOffer: Bool = false) -> some View {
         let name = "\(item.kind.title), \(summary(of: item))"
         return VStack(alignment: .leading, spacing: 12) {
-            Group {
-                if let card = registry[item.kind]?.card {
-                    card(item.entry)
-                } else {
-                    entryContent(item)
-                }
+            if let card = registry[item.kind]?.card {
+                card(WellbeingCardContext(entry: item.entry,
+                                          confirmWithQuality: { model.confirm(item, quality: $0) }))
+            } else {
+                entryContent(item)
+                    .accessibilityElement(children: .combine)
             }
-            .accessibilityElement(children: .combine)
 
             ViewThatFits(in: .horizontal) {
-                HStack { cardButtons(item, name: name) }
-                VStack(alignment: .leading) { cardButtons(item, name: name) }
+                HStack { cardButtons(item, name: name, isOffer: isOffer) }
+                VStack(alignment: .leading) { cardButtons(item, name: name, isOffer: isOffer) }
             }
         }
         .padding(.vertical, 4)
     }
 
     @ViewBuilder
-    private func cardButtons(_ item: WellbeingItem, name: String) -> some View {
-        Button("Confirm") { model.confirm(item) }
+    private func cardButtons(_ item: WellbeingItem, name: String, isOffer: Bool) -> some View {
+        Button("Confirm") {
+            if isOffer {
+                model.accept(item)
+            } else {
+                model.confirm(item)
+            }
+        }
             .buttonStyle(.borderedProminent)
             .accessibilityLabel("Confirm \(name)")
         if model.canEdit(item.kind) {
-            Button("Edit") { edit(item) }
-                .buttonStyle(.bordered)
-                .accessibilityLabel("Edit \(name)")
-        }
-        Button("Dismiss") { model.dismiss(item) }
+            // A draft is not stored, so adjusting it means adding an entry.
+            Button(isOffer ? "Adjust" : "Edit") {
+                if isOffer {
+                    editor = EditorSheet(kind: item.kind, request: .add(day: model.day))
+                } else {
+                    edit(item)
+                }
+            }
             .buttonStyle(.bordered)
-            .accessibilityLabel("Dismiss \(name)")
+            .accessibilityLabel("\(isOffer ? "Adjust" : "Edit") \(name)")
+        }
+        if !isOffer {
+            Button("Dismiss") { model.dismiss(item) }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Dismiss \(name)")
+        }
     }
 
     // MARK: - Quick add
