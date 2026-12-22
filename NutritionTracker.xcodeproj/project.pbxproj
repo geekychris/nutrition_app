@@ -118,7 +118,32 @@
 		7A0000000000000000000005 /* SleepPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000005 /* SleepPlugin.swift */; };
 		7B0000000000000000000001 /* SleepLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* SleepLogic.swift */; };
 		7B0000000000000000000006 /* SleepTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000006 /* SleepTests.swift */; };
+		D23A00000000000000000001 /* DrinkCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000001 /* DrinkCatalog.swift */; };
+		D23B00000000000000000001 /* DrinkCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000001 /* DrinkCatalog.swift */; };
+		D23A00000000000000000002 /* DrinkDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000002 /* DrinkDraft.swift */; };
+		D23B00000000000000000002 /* DrinkDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000002 /* DrinkDraft.swift */; };
+		D23A00000000000000000003 /* DrinkLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000003 /* DrinkLibrary.swift */; };
+		D23B00000000000000000003 /* DrinkLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000003 /* DrinkLibrary.swift */; };
+		D23A00000000000000000004 /* DrinkDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000004 /* DrinkDetailView.swift */; };
+		D23A00000000000000000005 /* OnlineDrinkSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000005 /* OnlineDrinkSearchView.swift */; };
+		D23B00000000000000000004 /* NutritionAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A2D2982EAC4AAE00E7B748 /* NutritionAPIService.swift */; };
+		D23B00000000000000000010 /* DrinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000010 /* DrinkTests.swift */; };
+		D23A00000000000000000011 /* DRINKS.csv in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000011 /* DRINKS.csv */; };
+		D23B00000000000000000011 /* DRINKS.csv in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000011 /* DRINKS.csv */; };
+		D23B00000000000000000012 /* usda-survey-latte.json in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000012 /* usda-survey-latte.json */; };
+		D23B00000000000000000013 /* usda-branded-drinks.json in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000013 /* usda-branded-drinks.json */; };
+		D23A00000000000000000020 /* DrinkFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000020 /* DrinkFlowUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D23F00000000000000000008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = LL0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = HH0000010000000000000001;
+			remoteInfo = NutritionTracker;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		6C0000000000000000000001 /* HealthDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataSource.swift; sourceTree = "<group>"; };
@@ -199,6 +224,17 @@
 		7C0000000000000000000004 /* SleepHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepHistoryView.swift; sourceTree = "<group>"; };
 		7C0000000000000000000005 /* SleepPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPlugin.swift; sourceTree = "<group>"; };
 		7C0000000000000000000006 /* SleepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTests.swift; sourceTree = "<group>"; };
+		D23C00000000000000000001 /* DrinkCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkCatalog.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000002 /* DrinkDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkDraft.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000003 /* DrinkLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkLibrary.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000004 /* DrinkDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkDetailView.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000005 /* OnlineDrinkSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnlineDrinkSearchView.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000010 /* DrinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkTests.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000011 /* DRINKS.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = "DRINKS.csv"; sourceTree = "<group>"; };
+		D23C00000000000000000012 /* usda-survey-latte.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "usda-survey-latte.json"; path = "Fixtures/usda-survey-latte.json"; sourceTree = "<group>"; };
+		D23C00000000000000000013 /* usda-branded-drinks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "usda-branded-drinks.json"; path = "Fixtures/usda-branded-drinks.json"; sourceTree = "<group>"; };
+		D23C00000000000000000020 /* DrinkFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkFlowUITests.swift"; sourceTree = "<group>"; };
+		D23C00000000000000000030 /* NutritionTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NutritionTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,6 +252,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D23F00000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -227,6 +270,7 @@
 				835882EA2EADFD5B000FE45E /* FOOD-DATA-GROUP3.csv */,
 				835882EB2EADFD5B000FE45E /* FOOD-DATA-GROUP4.csv */,
 				835882EC2EADFD5B000FE45E /* FOOD-DATA-GROUP5.csv */,
+				D23C00000000000000000011 /* DRINKS.csv */,
 			);
 			path = dataset;
 			sourceTree = "<group>";
@@ -238,6 +282,7 @@
 				GG0000010000000000000001 /* Products */,
 				835882ED2EADFD5B000FE45E /* dataset */,
 				TT0000040000000000000001 /* NutritionTrackerTests */,
+				D23E00000000000000000001 /* NutritionTrackerUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -278,6 +323,11 @@
 				6C0000000000000000000005 /* HealthSettingsSection.swift */,
 				5D0000000000000000000001 /* ScenarioLab */,
 				BB000001000000000000000A /* Assets.xcassets */,
+				D23C00000000000000000001 /* DrinkCatalog.swift */,
+				D23C00000000000000000002 /* DrinkDraft.swift */,
+				D23C00000000000000000003 /* DrinkLibrary.swift */,
+				D23C00000000000000000004 /* DrinkDetailView.swift */,
+				D23C00000000000000000005 /* OnlineDrinkSearchView.swift */,
 			);
 			path = NutritionTracker;
 			sourceTree = "<group>";
@@ -287,6 +337,7 @@
 			children = (
 				CC0000010000000000000001 /* NutritionTracker.app */,
 				TT0000020000000000000002 /* NutritionTrackerTests.xctest */,
+				D23C00000000000000000030 /* NutritionTrackerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -302,6 +353,9 @@
 				8C0000000000000000000009 /* InsightTests.swift */,
 				8C000000000000000000000A /* InsightEvaluationTests.swift */,
 				7C0000000000000000000006 /* SleepTests.swift */,
+				D23C00000000000000000010 /* DrinkTests.swift */,
+				D23C00000000000000000012 /* usda-survey-latte.json */,
+				D23C00000000000000000013 /* usda-branded-drinks.json */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -367,6 +421,14 @@
 			path = Sleep;
 			sourceTree = "<group>";
 		};
+		D23E00000000000000000001 /* NutritionTrackerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D23C00000000000000000020 /* DrinkFlowUITests.swift */,
+			);
+			path = NutritionTrackerUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -404,6 +466,23 @@
 			productReference = TT0000020000000000000002 /* NutritionTrackerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		D23F00000000000000000001 /* NutritionTrackerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D23F00000000000000000004 /* Build configuration list for PBXNativeTarget "NutritionTrackerUITests" */;
+			buildPhases = (
+				D23F00000000000000000002 /* Sources */,
+				D23F00000000000000000003 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D23F00000000000000000007 /* PBXTargetDependency */,
+			);
+			name = NutritionTrackerUITests;
+			productName = NutritionTrackerUITests;
+			productReference = D23C00000000000000000030 /* NutritionTrackerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -419,6 +498,10 @@
 					};
 					TT0000050000000000000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					D23F00000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = HH0000010000000000000001;
 					};
 				};
 			};
@@ -437,6 +520,7 @@
 			targets = (
 				HH0000010000000000000001 /* NutritionTracker */,
 				TT0000050000000000000001 /* NutritionTrackerTests */,
+				D23F00000000000000000001 /* NutritionTrackerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -465,6 +549,7 @@
 				5A000000000000000000006F /* stressful-weeks.scenario.json in Resources */,
 				5A0000000000000000000070 /* traveller.scenario.json in Resources */,
 				5A0000000000000000000071 /* two-causes.scenario.json in Resources */,
+				D23A00000000000000000011 /* DRINKS.csv in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -485,6 +570,9 @@
 				5B000000000000000000006F /* stressful-weeks.scenario.json in Resources */,
 				5B0000000000000000000070 /* traveller.scenario.json in Resources */,
 				5B0000000000000000000071 /* two-causes.scenario.json in Resources */,
+				D23B00000000000000000011 /* DRINKS.csv in Resources */,
+				D23B00000000000000000012 /* usda-survey-latte.json in Resources */,
+				D23B00000000000000000013 /* usda-branded-drinks.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -542,6 +630,11 @@
 				7A0000000000000000000003 /* SleepEditorView.swift in Sources */,
 				7A0000000000000000000004 /* SleepHistoryView.swift in Sources */,
 				7A0000000000000000000005 /* SleepPlugin.swift in Sources */,
+				D23A00000000000000000001 /* DrinkCatalog.swift in Sources */,
+				D23A00000000000000000002 /* DrinkDraft.swift in Sources */,
+				D23A00000000000000000003 /* DrinkLibrary.swift in Sources */,
+				D23A00000000000000000004 /* DrinkDetailView.swift in Sources */,
+				D23A00000000000000000005 /* OnlineDrinkSearchView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -581,6 +674,19 @@
 				8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */,
 				7B0000000000000000000001 /* SleepLogic.swift in Sources */,
 				7B0000000000000000000006 /* SleepTests.swift in Sources */,
+				D23B00000000000000000001 /* DrinkCatalog.swift in Sources */,
+				D23B00000000000000000002 /* DrinkDraft.swift in Sources */,
+				D23B00000000000000000003 /* DrinkLibrary.swift in Sources */,
+				D23B00000000000000000004 /* NutritionAPIService.swift in Sources */,
+				D23B00000000000000000010 /* DrinkTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D23F00000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D23A00000000000000000020 /* DrinkFlowUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -807,7 +913,45 @@
 			};
 			name = Release;
 		};
+		D23F00000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitorro.NutritionTrackerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = NutritionTracker;
+			};
+			name = Debug;
+		};
+		D23F00000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitorro.NutritionTrackerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = NutritionTracker;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
+
+/* Begin PBXTargetDependency section */
+		D23F00000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = HH0000010000000000000001 /* NutritionTracker */;
+			targetProxy = D23F00000000000000000008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCConfigurationList section */
 		II0000010000000000000001 /* Build configuration list for PBXNativeTarget "NutritionTracker" */ = {
@@ -833,6 +977,15 @@
 			buildConfigurations = (
 				TT0000070000000000000001 /* Debug */,
 				TT0000070000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D23F00000000000000000004 /* Build configuration list for PBXNativeTarget "NutritionTrackerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D23F00000000000000000005 /* Debug */,
+				D23F00000000000000000006 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

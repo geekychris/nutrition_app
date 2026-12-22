@@ -1,0 +1,14 @@
+{"totalHits": 3, "foods": [
+  {"fdcId": 1, "description": "EXAMPLE COLD BREW", "dataType": "Branded", "brandName": "Example Co",
+   "foodCategory": "Iced & Bottle Coffee", "servingSize": 325, "servingSizeUnit": "MLT",
+   "foodNutrients": [
+     {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 20},
+     {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 3},
+     {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 0.5}]},
+  {"fdcId": 2, "description": "EXAMPLE GRANOLA", "dataType": "Branded", "foodCategory": "Cereal",
+   "servingSize": 40, "servingSizeUnit": "g",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 450}]},
+  {"fdcId": 3, "description": "EXAMPLE MYSTERY SODA", "dataType": "Branded", "foodCategory": "Soda",
+   "servingSize": 355, "servingSizeUnit": "ml",
+   "foodNutrients": [{"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 10}]}
+]}

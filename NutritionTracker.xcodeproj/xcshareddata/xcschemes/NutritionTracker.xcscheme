@@ -34,6 +34,20 @@
                ReferencedContainer = "container:NutritionTracker.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D23F00000000000000000001"
+               BuildableName = "NutritionTrackerUITests.xctest"
+               BlueprintName = "NutritionTrackerUITests"
+               ReferencedContainer = "container:NutritionTracker.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -49,6 +63,17 @@
                BlueprintIdentifier = "TT0000050000000000000001"
                BuildableName = "NutritionTrackerTests.xctest"
                BlueprintName = "NutritionTrackerTests"
+               ReferencedContainer = "container:NutritionTracker.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D23F00000000000000000001"
+               BuildableName = "NutritionTrackerUITests.xctest"
+               BlueprintName = "NutritionTrackerUITests"
                ReferencedContainer = "container:NutritionTracker.xcodeproj">
             </BuildableReference>
          </TestableReference>

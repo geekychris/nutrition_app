@@ -1,0 +1,475 @@
+name,category,synonyms,calories,carbs,sugar,protein,fat,caffeine,alcohol,servings,source
+Almond Cappuccino,Coffee,cappuccino with almond milk|almond milk cappuccino,13,0.8,0,0.4,0.9,70,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 33% FDC 2710378 + 67% FDC 2705409
+Almond Flat White,Coffee,flat white with almond milk|almond milk flat white,13.2,0.7,0,0.4,0.9,63.6,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 30% FDC 2710378 + 70% FDC 2705409
+Almond Iced Latte,Coffee,iced latte with almond milk|almond milk iced latte,14,0.6,0,0.5,1.1,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705409
+Almond Iced Mocha,Coffee,iced mocha with almond milk|almond milk iced mocha,44.5,8.6,7.2,0.4,0.9,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705409 + 12% FDC 2710276
+Almond Latte,Coffee,latte with almond milk|almond milk latte,14,0.6,0,0.5,1.1,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705409
+Almond Milk Cold Brew,Coffee,cold brew with almond milk|almond milk cold brew,4.5,0.1,0,0.2,0.3,43.5,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 75% Cold Brew + 25% FDC 2705409
+Almond Mocha,Coffee,mocha with almond milk|almond milk mocha,44.5,8.6,7.2,0.4,0.9,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705409 + 12% FDC 2710276
+Americano,Coffee,caffe americano,1.8,0.3,0,0,0,42.4,0,Tall=355|Grande=473|Short=237|Venti=591,"Recipe: espresso and water 1:4, FDC 2710378 + 2710707"
+Bottled Coffee Drink,Coffee,canned coffee,71,12.6,10.7,2,1.4,28,0,,"USDA FNDDS 2021-2023, FDC 2710478"
+Bottled Coffee Drink (Light),Coffee,,35,5.9,5.9,1.3,0.7,24,0,,"USDA FNDDS 2021-2023, FDC 2710479"
+Cafe con Leche,Coffee,cafe au lait|coffee with milk,40,5.6,4.8,1.7,1.1,104,0,,"USDA FNDDS 2021-2023, FDC 2710384"
+Cappuccino,Coffee,,27,2.8,2.5,1.7,1,36,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710472"
+Chicory Coffee,Coffee,,1,0,0,0.1,0,40,0,,"USDA FNDDS 2021-2023, FDC 2710470"
+Coffee (Black),Coffee,black coffee|drip coffee|filter coffee|americano,1,0,0,0.1,0,40,0,,App v1.0 approximation; cf. FDC 2710375
+Coffee with Cream,Coffee,white coffee|coffee with milk,14,1.9,0.2,0.1,0.7,26,0,,"USDA FNDDS 2021-2023, FDC 2710464"
+Coffee with Cream and Sugar,Coffee,regular coffee|double double,27,5.1,3.5,0.1,0.7,25,0,,"USDA FNDDS 2021-2023, FDC 2710460"
+Coffee with Cream and Sweetener,Coffee,,16,2.4,0.6,0.1,0.7,26,0,,"USDA FNDDS 2021-2023, FDC 2710462"
+Coffee with Sugar,Coffee,sweet coffee,16,4,3.4,0.1,0,25,0,,"USDA FNDDS 2021-2023, FDC 2710466"
+Coffee with Sweetener,Coffee,,5,1.1,0.5,0.1,0,26,0,,"USDA FNDDS 2021-2023, FDC 2710468"
+Cold Brew,Coffee,cold brew coffee|cold pressed coffee,1,0,0,0.1,0,58,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: FDC 2710428 iced coffee with caffeine set to 58 mg/100 ml for cold brew strength
+Cortado,Coffee,gibraltar,35,3.1,2.4,1.7,1.7,106,0,Cup=120|Double=180,"Recipe: espresso and whole milk 1:1, FDC 2710378 + 2705385"
+Cuban Coffee,Coffee,cafecito|cortadito,34,7.8,6.3,0.1,0.2,199,0,,"USDA FNDDS 2021-2023, FDC 2710381"
+Decaf Cafe con Leche,Coffee,,40,5.7,4.9,1.7,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710385"
+Decaf Cappuccino,Coffee,,27,2.8,2.5,1.7,1,0,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710475"
+Decaf Coffee,Coffee,decaffeinated coffee|decaf americano,1,0,0,0.1,0,1,0,,App v1.0 approximation; cf. FDC 2710452
+Decaf Espresso,Coffee,,9,1.7,0,0.1,0.2,1,0,,"USDA FNDDS 2021-2023, FDC 2710379"
+Decaf Iced Coffee,Coffee,,0,0,0,0.1,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710429"
+Decaf Instant Coffee,Coffee,,3,0.6,0,0.1,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710453"
+Decaf Latte,Coffee,,43,4.4,4.1,2.8,1.6,0,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710392"
+Decaf Mocha,Coffee,,64,10.2,9.3,2.6,1.5,2,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710413"
+Decaf Skim Latte,Coffee,,30,4.4,4.2,2.9,0.1,0,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710393"
+Doppio,Coffee,double espresso,9,1.7,0,0.1,0.2,212,0,,"USDA FNDDS 2021-2023, FDC 2710378"
+Espresso,Coffee,espresso shot|shot of espresso,9,1.7,0,0.1,0.2,210,0,Single shot=30|Double shot=60|Large shot=44,App v1.0 approximation; cf. FDC 2710378
+Flat White,Coffee,,45.4,3.7,3.4,2.3,2.3,63.6,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 30% FDC 2710378 + 70% FDC 2705385
+Flavored Coffee,Coffee,,1,0,0,0.1,0,40,0,,"USDA FNDDS 2021-2023, FDC 2710380"
+Flavored Latte,Coffee,vanilla latte|caramel latte|hazelnut latte,55,7.5,7.2,2.7,1.6,35,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710389"
+Frappe with Whipped Cream,Coffee,frappuccino,83,12.9,12.6,1.6,2.8,31,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710401"
+Frozen Coffee Drink,Coffee,frappuccino|frappe|blended coffee,68,13.4,13.2,1.6,0.9,33,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710398"
+Frozen Mocha Drink,Coffee,mocha frappuccino,66,13.1,12.2,1.5,0.9,34,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710416"
+Half-Caf Instant Coffee,Coffee,,3,0.6,0,0.1,0,13,0,,"USDA FNDDS 2021-2023, FDC 2710450"
+Iced Americano,Coffee,,1.8,0.3,0,0,0,42.4,0,Tall=355|Grande=473|Short=237|Venti=591,"Recipe: espresso and water 1:4 over ice, FDC 2710378 + 2710707"
+Iced Coffee,Coffee,,1,0,0,0.1,0,31,0,,"USDA FNDDS 2021-2023, FDC 2710428"
+Iced Flavored Latte,Coffee,iced vanilla latte|iced caramel latte,40,6.1,5.8,1.7,1,36,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710434"
+Iced Latte,Coffee,,27,2.8,2.5,1.8,1,37,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710431"
+Iced Mocha,Coffee,,50,8.9,8,1.6,0.9,35,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710443"
+Instant Coffee,Coffee,nescafe,3,0.6,0,0.1,0,26,0,,"USDA FNDDS 2021-2023, FDC 2710449"
+Instant Coffee with Creamer and Sugar,Coffee,3 in 1,27,5.1,3.5,0.1,0.7,25,0,,"USDA FNDDS 2021-2023, FDC 2710454"
+Latte,Coffee,caffe latte|cafe latte|whole milk latte,43,4.3,4.1,2.8,1.6,36,0,Tall=355|Grande=473|Short=237|Venti=591,App v1.0 approximation; cf. FDC 2710386
+Macchiato,Coffee,espresso macchiato,23,2.7,1.6,1.2,0.8,142,0,,"USDA FNDDS 2021-2023, FDC 2710382"
+Mocha,Coffee,cafe mocha|mochaccino,64,10.2,9.3,2.6,1.5,33,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710410"
+Mocha Frappe with Whipped Cream,Coffee,,81,12.6,11.7,1.5,2.7,32,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710419"
+Nitro Cold Brew,Coffee,nitro coffee,1,0,0,0.1,0,68,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: FDC 2710428 iced coffee with caffeine set to 68 mg/100 ml
+Oat Cappuccino,Coffee,cappuccino with oat milk|oat milk cappuccino,33.1,4.1,1.4,0.5,1.6,70,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 33% FDC 2710378 + 67% FDC 2705412
+Oat Flat White,Coffee,flat white with oat milk|oat milk flat white,34.2,4.3,1.4,0.5,1.7,63.6,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 30% FDC 2710378 + 70% FDC 2705412
+Oat Iced Latte,Coffee,iced latte with oat milk|oat milk iced latte,39.2,4.8,1.7,0.6,2,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705412
+Oat Iced Mocha,Coffee,iced mocha with oat milk|oat milk iced mocha,66.1,12.2,8.7,0.5,1.7,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705412 + 12% FDC 2710276
+Oat Latte,Coffee,latte with oat milk|oat milk latte,39.2,4.8,1.7,0.6,2,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705412
+Oat Milk Cold Brew,Coffee,cold brew with oat milk|oat milk cold brew,12,1.3,0.5,0.2,0.6,43.5,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 75% Cold Brew + 25% FDC 2705412
+Oat Mocha,Coffee,mocha with oat milk|oat milk mocha,66.1,12.2,8.7,0.5,1.7,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705412 + 12% FDC 2710276
+Skim Cappuccino,Coffee,cappuccino with skim milk|skim milk cappuccino|skinny cappuccino|nonfat cappuccino,19,2.8,2.5,1.8,0.1,36,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710473"
+Skim Flat White,Coffee,flat white with skim milk|skim milk flat white|skinny flat white|nonfat flat white,26.5,3.9,3.5,2.4,0.1,63.6,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 30% FDC 2710378 + 70% FDC 2705388
+Skim Flavored Latte,Coffee,skinny vanilla latte,42,7.5,7.3,2.8,0.1,35,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710390"
+Skim Frozen Coffee Drink,Coffee,light frappuccino,61,13.4,13.2,1.6,0.1,33,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710399"
+Skim Iced Latte,Coffee,iced latte with skim milk|skim milk iced latte|skinny iced latte|nonfat iced latte,19,2.8,2.6,1.8,0.1,37,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710432"
+Skim Iced Mocha,Coffee,iced mocha with skim milk|skim milk iced mocha|skinny iced mocha|nonfat iced mocha,43,9,8.1,1.6,0.1,35,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710444"
+Skim Latte,Coffee,latte with skim milk|skim milk latte|skinny latte|nonfat latte,30,4.4,4.2,2.9,0.1,36,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710387"
+Skim Milk Cold Brew,Coffee,cold brew with skim milk|skim milk cold brew|skinny cold brew|nonfat cold brew,9.2,1.2,1.3,0.9,0,43.5,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 75% Cold Brew + 25% FDC 2705388
+Skim Mocha,Coffee,mocha with skim milk|skim milk mocha|skinny mocha|nonfat mocha,52,10.2,9.4,2.6,0.1,34,0,Tall=355|Grande=473|Short=237|Venti=591,"USDA FNDDS 2021-2023, FDC 2710411"
+Soy Cappuccino,Coffee,cappuccino with soy milk|soy milk cappuccino,38.5,4,3,2.3,1.4,70,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 33% FDC 2710378 + 67% FDC 2705404
+Soy Flat White,Coffee,flat white with soy milk|soy milk flat white,39.8,4.2,3.2,2.4,1.5,63.6,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 30% FDC 2710378 + 70% FDC 2705404
+Soy Iced Latte,Coffee,iced latte with soy milk|soy milk iced latte,46,4.7,3.8,2.9,1.8,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705404
+Soy Iced Mocha,Coffee,iced mocha with soy milk|soy milk iced mocha,71.9,12.1,10.5,2.5,1.5,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705404 + 12% FDC 2710276
+Soy Latte,Coffee,latte with soy milk|soy milk latte,46,4.7,3.8,2.9,1.8,33.9,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 84% FDC 2705404
+Soy Milk Cold Brew,Coffee,cold brew with soy milk|soy milk cold brew,14,1.3,1.1,0.9,0.5,43.5,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 75% Cold Brew + 25% FDC 2705404
+Soy Mocha,Coffee,mocha with soy milk|soy milk mocha,71.9,12.1,10.5,2.5,1.5,36.1,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 16% FDC 2710378 + 72% FDC 2705404 + 12% FDC 2710276
+Sweet Iced Coffee,Coffee,iced coffee with cream and sugar,31,4.9,5,0.2,1.1,27,0,,"USDA FNDDS 2021-2023, FDC 2710430"
+Sweetened Macchiato,Coffee,,40,6.9,5.8,1.1,0.8,136,0,,"USDA FNDDS 2021-2023, FDC 2710383"
+Turkish Coffee,Coffee,,27,6.5,6.5,0.1,0,37,0,,"USDA FNDDS 2021-2023, FDC 2710377"
+Almond Chai Latte,Tea,chai latte with almond milk|almond milk chai latte,26,4.8,4.6,0.3,0.6,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705409 + 10% FDC 2710278
+Almond Iced Chai Latte,Tea,iced chai latte with almond milk|almond milk iced chai latte,26,4.8,4.6,0.3,0.6,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705409 + 10% FDC 2710278
+Almond Iced Matcha Latte,Tea,iced matcha latte with almond milk|almond milk iced matcha latte,26.8,3.5,3.2,0.5,1.1,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705409 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Almond Matcha Latte,Tea,matcha latte with almond milk|almond milk matcha latte,26.8,3.5,3.2,0.5,1.1,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705409 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Arnold Palmer,Tea,half and half|iced tea lemonade,34,9.2,7.2,0.2,0.1,10,0,,"USDA FNDDS 2021-2023, FDC 2710512"
+Arnold Palmer (Diet),Tea,,2,0.6,0,0,0,4,0,,"USDA FNDDS 2021-2023, FDC 2710514"
+Arnold Palmer (Light),Tea,,21,6.1,3.9,0.2,0,9,0,,"USDA FNDDS 2021-2023, FDC 2710513"
+Bottled Green Tea,Tea,,27,6.2,5.3,0,0.2,5,0,,"USDA FNDDS 2021-2023, FDC 2710533"
+Bottled Green Tea (Diet),Tea,,4,0.9,0.9,0,0,4,0,,"USDA FNDDS 2021-2023, FDC 2710534"
+Bottled Green Tea (Unsweetened),Tea,,0,0,0,0,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710535"
+Bottled Iced Tea,Tea,snapple|lipton|arizona,45,10.8,9.5,0,0.2,9,0,,"USDA FNDDS 2021-2023, FDC 2710527"
+Bottled Iced Tea (Decaf),Tea,,38,8.8,7.9,0,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710528"
+Bottled Iced Tea (Diet),Tea,,1,0.2,0,0,0,2,0,,"USDA FNDDS 2021-2023, FDC 2710529"
+Bottled Iced Tea (Unsweetened),Tea,pure leaf,0,0,0,0,0,11,0,,"USDA FNDDS 2021-2023, FDC 2710531"
+Bubble Tea,Tea,boba|tapioca milk tea|pearl tea,55,10.4,3.5,0.4,1.4,8,0,,"USDA FNDDS 2021-2023, FDC 2710508"
+Chai Latte,Tea,chai|chai tea,48.1,6.9,6.9,1.6,1.6,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705385 + 10% FDC 2710278
+Chamomile Tea,Tea,camomile,1,0.2,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710505"
+Decaf Black Tea,Tea,,1,0.3,0,0,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710489"
+Decaf Green Tea,Tea,,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710491"
+Decaf Iced Tea (Unsweetened),Tea,,1,0.3,0,0,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710520"
+Decaf Sweet Tea,Tea,,32,7.9,7.7,0,0,1,0,,"USDA FNDDS 2021-2023, FDC 2710518"
+Ginger Tea,Tea,,1,0.2,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710507"
+Green Tea,Tea,sencha,1,0,0,0,0,12,0,,App v1.0 approximation; cf. FDC 2710490
+Herbal Tea,Tea,tisane|peppermint tea|mint tea|rooibos,1,0.2,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710502"
+Hibiscus Tea,Tea,,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710503"
+Iced Chai Latte,Tea,,48.1,6.9,6.9,1.6,1.6,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705385 + 10% FDC 2710278
+Iced Green Tea (Sweetened),Tea,,32,7.7,7.7,0.2,0,11,0,,"USDA FNDDS 2021-2023, FDC 2710521"
+Iced Green Tea (Sweetener),Tea,,2,0.4,0.3,0.2,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710522"
+Iced Green Tea (Unsweetened),Tea,,1,0,0,0.2,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710523"
+Iced Matcha Latte,Tea,,69.6,7.5,7.7,3,3,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705385 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Iced Tea (Sweetener),Tea,,2,0.7,0.3,0,0,20,0,,"USDA FNDDS 2021-2023, FDC 2710516"
+Iced Tea (Unsweetened),Tea,,1,0.3,0,0,0,20,0,,"USDA FNDDS 2021-2023, FDC 2710517"
+Instant Iced Tea (Sweetened),Tea,,30,7.3,7.1,0,0.1,3,0,,"USDA FNDDS 2021-2023, FDC 2710494"
+Instant Iced Tea (Unsweetened),Tea,,1,0.2,0,0,0,5,0,,"USDA FNDDS 2021-2023, FDC 2710493"
+Matcha Latte,Tea,matcha|green tea latte,69.6,7.5,7.7,3,3,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705385 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Oat Chai Latte,Tea,chai latte with oat milk|oat milk chai latte,40.4,7.3,5.5,0.3,1.1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705412 + 10% FDC 2710278
+Oat Iced Chai Latte,Tea,iced chai latte with oat milk|oat milk iced chai latte,40.4,7.3,5.5,0.3,1.1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705412 + 10% FDC 2710278
+Oat Iced Matcha Latte,Tea,iced matcha latte with oat milk|oat milk iced matcha latte,54.7,8.2,5.1,0.6,2.2,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705412 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Oat Matcha Latte,Tea,matcha latte with oat milk|oat milk matcha latte,54.7,8.2,5.1,0.6,2.2,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705412 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Oolong Tea,Tea,,1,0.1,0,0,0,16,0,,"USDA FNDDS 2021-2023, FDC 2710492"
+Skim Chai Latte,Tea,chai latte with skim milk|skim milk chai latte|skinny chai latte|nonfat chai latte,35.1,7,7,1.6,0.1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705388 + 10% FDC 2710278
+Skim Iced Chai Latte,Tea,iced chai latte with skim milk|skim milk iced chai latte|skinny iced chai latte|nonfat iced chai latte,35.1,7,7,1.6,0.1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705388 + 10% FDC 2710278
+Skim Iced Matcha Latte,Tea,iced matcha latte with skim milk|skim milk iced matcha latte|skinny iced matcha latte|nonfat iced matcha latte,44.5,7.8,7.9,3.2,0.1,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705388 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Skim Matcha Latte,Tea,matcha latte with skim milk|skim milk matcha latte|skinny matcha latte|nonfat matcha latte,44.5,7.8,7.9,3.2,0.1,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705388 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Soy Chai Latte,Tea,chai latte with soy milk|soy milk chai latte,44.3,7.2,6.7,1.6,1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705404 + 10% FDC 2710278
+Soy Iced Chai Latte,Tea,iced chai latte with soy milk|soy milk iced chai latte,44.3,7.2,6.7,1.6,1,8.4,0,Tall=355|Grande=473|Short=237|Venti=591,Recipe: 42% FDC 2710488 + 48% FDC 2705404 + 10% FDC 2710278
+Soy Iced Matcha Latte,Tea,iced matcha latte with soy milk|soy milk iced matcha latte,62.2,8,7.4,3.2,1.9,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705404 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Soy Matcha Latte,Tea,matcha latte with soy milk|soy milk matcha latte,62.2,8,7.4,3.2,1.9,27,0,Tall=355|Grande=473|Short=237|Venti=591,Estimate: 93% FDC 2705404 + 7% FDC 2710278; caffeine set to 27 mg/100 ml (about 2 g matcha per cup)
+Sweet Tea,Tea,iced tea|sweetened iced tea,32,7.9,7.7,0,0,18,0,,"USDA FNDDS 2021-2023, FDC 2710515"
+Tea (Unsweetened),Tea,black tea|cuppa|english breakfast|earl grey,1,0,0,0,0,20,0,,App v1.0 approximation; cf. FDC 2710488
+Tea with Milk,Tea,milk tea|white tea with milk,51,8.9,8.7,1.6,1.1,9,0,,"USDA FNDDS 2021-2023, FDC 2710506"
+Caffeine Free Cola,Soda,caffeine free coke,41,10.6,10.6,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710543"
+Caffeine Free Diet Cola,Soda,caffeine free diet coke,1,0.1,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710544"
+Caffeine Free Pepper Soda,Soda,,41,10.6,10.6,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710547"
+Cherry Cola,Soda,vanilla coke|cherry coke,42,10.4,9.9,0,0.2,9,0,,"USDA FNDDS 2021-2023, FDC 2710561"
+Chocolate Cola,Soda,,42,10.4,9.9,0,0.2,9,0,,"USDA FNDDS 2021-2023, FDC 2710562"
+Chocolate Soda,Soda,,42,10.7,10.7,0,0,2,0,,"USDA FNDDS 2021-2023, FDC 2710559"
+Citrus Soda with Caffeine,Soda,mountain dew|mello yello,49,12.8,12.9,0,0,15,0,,"USDA FNDDS 2021-2023, FDC 2710553"
+Coca-Cola,Soda,coke|coca cola classic|pop,42,10.6,9.9,0,0.2,10,0,,App v1.0 approximation; cf. FDC 2710541
+Cream Soda,Soda,,51,13.3,13.3,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710549"
+Diet Cherry Cola,Soda,diet vanilla coke,2,0.3,0,0.1,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710563"
+Diet Chocolate Soda,Soda,,2,0.3,0,0.1,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710560"
+Diet Citrus Soda with Caffeine,Soda,diet mountain dew,0,0,0,0.1,0,15,0,,"USDA FNDDS 2021-2023, FDC 2710554"
+Diet Cola,Soda,diet coke|coke zero|diet pepsi|diet pop,0,0,0,0,0,13,0,,App v1.0 approximation; cf. FDC 2710542
+Diet Cream Soda,Soda,,0,0,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710550"
+Diet Fruit Soda,Soda,sprite zero|diet sprite|fanta zero,0,0,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710552"
+Diet Ginger Ale,Soda,,0,0,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710556"
+Diet Pepper Soda,Soda,diet dr pepper,2,0.3,0,0.1,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710546"
+Diet Root Beer,Soda,,0,0,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710558"
+Diet Soda,Soda,diet soft drink|diet pop,2,0.3,0,0.1,0,12,0,,"USDA FNDDS 2021-2023, FDC 2710537"
+Fruit Soda,Soda,orange soda|fanta|grape soda|lemon lime soda,40,10.1,9,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710551"
+Ginger Ale,Soda,canada dry,34,8.8,8.9,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710555"
+Pepper Soda,Soda,dr pepper|mr pibb,42,10.4,9.9,0,0.2,9,0,,"USDA FNDDS 2021-2023, FDC 2710545"
+Root Beer,Soda,a and w,41,10.6,10.6,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710557"
+Soda,Soda,soft drink|pop|fizzy drink,42,10.4,9.9,0,0.2,9,0,,"USDA FNDDS 2021-2023, FDC 2710536"
+Sprite,Soda,lemon lime soda|7up|pop,40,10,9,0,0,0,0,,App v1.0 approximation; cf. FDC 2710551
+Celsius,Energy,celsius sparkling orange|celsius energy,2.8,0.6,0,0,0,56.3,0,Can=355,"Maker label as listed by a retailer: https://www.target.com/p/-/A-88371875 (10 kcal, 2 g carbs, 200 mg caffeine per 355 ml can), retrieved 2026-12-22"
+Cran-Energy Juice Drink,Energy,ocean spray,15,3.8,3.8,0,0,23,0,,"USDA FNDDS 2021-2023, FDC 2710762"
+Energy Drink,Energy,,45,11,10.2,0,0,32,0,,App v1.0 approximation; cf. FDC 2710756
+Energy Drink (Sugar Free),Energy,,4,0.7,0,0.2,0.1,32,0,,"USDA FNDDS 2021-2023, FDC 2710768"
+Full Throttle,Energy,,46,12.1,12.1,0.2,0.1,33,0,,"USDA FNDDS 2021-2023, FDC 2710746"
+Monster,Energy,monster energy,47,11.3,10.9,0.5,0,33,0,,"USDA FNDDS 2021-2023, FDC 2710747"
+Monster Low Calorie,Energy,lo carb monster,5,1.4,1.4,0,0,30,0,,"USDA FNDDS 2021-2023, FDC 2710757"
+Monster Sugar Free,Energy,monster zero,5,1.4,1.4,0,0,30,0,,"USDA FNDDS 2021-2023, FDC 2710758"
+Mountain Dew Amp,Energy,amp energy,46,12.1,12.1,0.2,0.1,31,0,,"USDA FNDDS 2021-2023, FDC 2710748"
+Mountain Dew Amp Sugar Free,Energy,,2,1,0,0,0,30,0,,"USDA FNDDS 2021-2023, FDC 2710759"
+No Fear,Energy,,62,15,13.8,0.4,0,38,0,,"USDA FNDDS 2021-2023, FDC 2710749"
+NOS,Energy,,44,11.2,11.2,0,0,34,0,,"USDA FNDDS 2021-2023, FDC 2710751"
+NOS Sugar Free,Energy,,4,1,0,0,0,34,0,,"USDA FNDDS 2021-2023, FDC 2710761"
+Red Bull,Energy,,43,10.2,10.2,0.5,0,29,0,,"USDA FNDDS 2021-2023, FDC 2710752"
+Red Bull Sugar Free,Energy,,5,0.7,0,0.2,0.1,30,0,,"USDA FNDDS 2021-2023, FDC 2710763"
+Rockstar,Energy,,58,12.7,12.3,0.3,0.2,33,0,,"USDA FNDDS 2021-2023, FDC 2710753"
+Rockstar Sugar Free,Energy,,4,0.7,0,0.2,0.1,33,0,,"USDA FNDDS 2021-2023, FDC 2710764"
+SoBe Energize,Energy,,45,11.3,10.4,0,0,13,0,,"USDA FNDDS 2021-2023, FDC 2710754"
+Vault,Energy,,49,13,13,0,0,19,0,,"USDA FNDDS 2021-2023, FDC 2710755"
+XS Energy,Energy,,5,0.7,0,0.2,0.1,30,0,,"USDA FNDDS 2021-2023, FDC 2710766"
+Gatorade,Sports,sports drink,26,6.4,5.2,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710769"
+Gatorade G2,Sports,low sugar gatorade,8,1.9,1.3,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710772"
+Powerade,Sports,sports drink,32,7.8,6.1,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710770"
+Powerade Zero,Sports,,0,0.1,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710773"
+Sports Drink,Sports,isotonic|electrolyte drink,26,6.4,5.2,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710771"
+Sports Drink (Low Calorie),Sports,,8,1.9,1.3,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710774"
+Acai Juice Blend,Juice,,62,12.8,11.1,0.8,0.8,0,0,,"USDA FNDDS 2021-2023, FDC 2710777"
+Aloe Vera Drink,Juice,,15,3.8,3.8,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2709833"
+Apple Cider,Juice,cider,46,11.3,9.6,0.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709319"
+Apple Juice,Juice,,46,11.3,10.1,0.1,0.2,0,0,,App v1.0 approximation; cf. FDC 2709320
+Apple Juice Beverage (Light),Juice,,22,5.1,4.8,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710591"
+Apricot Nectar,Juice,,56,13.6,12.8,0.2,0.5,0,0,,"USDA FNDDS 2021-2023, FDC 2709341"
+Banana Nectar,Juice,,74,18,15.5,0.3,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709342"
+Beet Juice,Juice,,25,5.9,4.8,0.7,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709682"
+Blackberry Juice,Juice,,38,7.8,7.7,0.3,0.6,0,0,,"USDA FNDDS 2021-2023, FDC 2709322"
+Blueberry Juice,Juice,,42,9.5,6.1,0.5,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709323"
+Cantaloupe Nectar,Juice,,65,15.6,15.6,0.3,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709343"
+Capri Sun,Juice,,39,10,9,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710600"
+Carbonated Citrus Juice Drink,Juice,sparkling lemonade,32,7.2,6,0.5,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710565"
+Carbonated Juice Drink,Juice,izze|sparkling juice,33,7.7,6.4,0.1,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710566"
+Carrot Juice,Juice,,40,9.3,3.9,0.9,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709683"
+Celery Juice,Juice,,17,3.3,1.3,0.5,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709811"
+Citrus Juice Blend,Juice,,47,10.2,8.2,0.8,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709194"
+Cranberry Juice (100%),Juice,,32,7.3,3.4,0,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709324"
+Cranberry Juice Blend,Juice,cranapple,46,11.2,9,0.1,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709317"
+Cranberry Juice Drink,Juice,cranberry cocktail,54,13.5,11.9,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710579"
+Cranberry Juice Drink (Light),Juice,,19,4.7,4.6,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710588"
+Fresh Grapefruit Juice,Juice,,39,9.2,9.1,0.5,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709176"
+Fresh Lemon Juice,Juice,,22,6.9,2.5,0.3,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709181"
+Fresh Lime Juice,Juice,,25,8.4,1.7,0.4,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709184"
+Fresh Orange Juice,Juice,freshly squeezed oj,47,10,8.1,0.8,0.4,0,0,,"USDA FNDDS 2021-2023, FDC 2709187"
+Fruit and Vegetable Juice,Juice,,46,11.2,10.4,0.3,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710145"
+Fruit Flavored Drink,Juice,kool aid|fruit punch,64,16,15.8,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710573"
+Fruit Flavored Drink (Diet),Juice,crystal light,4,1.4,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710597"
+Fruit Juice,Juice,,51,12.1,10.4,0.3,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709315"
+Fruit Juice Blend,Juice,,50,12.5,10.9,0.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709316"
+Fruit Punch with Soda,Juice,,44,10.8,9.4,0.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710569"
+Grape Juice,Juice,,66,15.7,14.2,0.2,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709325"
+Grape Juice Drink (Light),Juice,,23,5.5,5,0.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710589"
+Grapefruit Juice,Juice,,40,8.3,7.4,0.6,0.5,0,0,,"USDA FNDDS 2021-2023, FDC 2709178"
+Guava Nectar,Juice,,48,13.3,10.2,0.3,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709344"
+Juice Drink,Juice,,10,2.5,2.5,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710567"
+Juice Drink (Diet),Juice,,1,0.5,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710587"
+Juice Drink (Light),Juice,,39,10,9,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710586"
+Lemonade,Juice,,46,12.1,11.7,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710570"
+Lemonade (Flavored Drink),Juice,pink lemonade,25,6.5,6.5,0,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710571"
+Lemonade (Light),Juice,,21,5,5,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710592"
+Mango Nectar,Juice,mango juice,51,13.1,12.4,0.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709345"
+Mixed Vegetable Juice,Juice,green juice,28,6.3,2.6,0.7,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709810"
+Orange Juice,Juice,oj,45,10.4,8.2,0.7,0.3,0,0,,App v1.0 approximation; cf. FDC 2709186
+Orange Juice Beverage (Light),Juice,trop50,21,5.4,4.2,0.2,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710590"
+Orange Juice with Calcium,Juice,,47,10.2,8.2,0.8,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709189"
+Papaya Juice,Juice,,57,14.5,13.9,0.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709327"
+Papaya Nectar,Juice,,57,14.5,13.9,0.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709347"
+Passion Fruit Juice,Juice,,51,13.6,13.4,0.4,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709328"
+Peach Nectar,Juice,peach juice,49,11.6,12.1,0.1,0.6,0,0,,"USDA FNDDS 2021-2023, FDC 2709346"
+Pear Nectar,Juice,pear juice,60,15.8,15.2,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2709349"
+Pineapple Juice,Juice,,53,12.9,10,0.4,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709329"
+Pomegranate Juice,Juice,,54,13.1,12.6,0.1,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709330"
+Pomegranate Juice Beverage (Light),Juice,,27,6.6,6.3,0.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710593"
+Prune Juice,Juice,,71,17.4,16.4,0.6,0,0,0,,"USDA FNDDS 2021-2023, FDC 2709331"
+Slushie,Juice,slurpee|icee,28,7.7,7.7,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710576"
+Slushie (Sugar Free),Juice,,11,3.1,3.1,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710577"
+Soursop Nectar,Juice,guanabana,59,14.9,13.1,0.1,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709350"
+Strawberry Juice,Juice,,23,5.2,3.2,0.4,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709332"
+Sunny D,Juice,,54,13.2,12.1,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710582"
+Tamarind Drink,Juice,tamarindo,109,27.7,22.3,0.6,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710568"
+Tangerine Juice,Juice,mandarin juice,43,10.1,9.9,0.5,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709193"
+Tomato Juice,Juice,,23,4.3,2.6,0.9,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709728"
+Tomato Juice (Low Sodium),Juice,,23,4.3,2.6,0.9,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709729"
+Tomato Juice Cocktail,Juice,,22,3.9,2.8,0.9,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709730"
+Vegetable Juice,Juice,v8|tomato vegetable juice,22,3.9,2.8,0.9,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709731"
+Watermelon Juice,Juice,,30,7.5,6.2,0.6,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709333"
+Bottled Fruit Smoothie,Smoothie,,50,11.7,10,0.5,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709339"
+Bottled Green Smoothie,Smoothie,green smoothie,53,12.5,11.2,0.6,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2710150"
+Fruit and Vegetable Smoothie,Smoothie,,63,13.8,9.8,1.1,0.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710151"
+Fruit and Vegetable Smoothie (Non-Dairy),Smoothie,,60,12.4,8.6,1.2,0.6,0,0,,"USDA FNDDS 2021-2023, FDC 2710148"
+Fruit and Vegetable Smoothie with Dairy,Smoothie,,64,12.7,9.2,1.6,0.7,0,0,,"USDA FNDDS 2021-2023, FDC 2710146"
+Fruit Smoothie,Smoothie,,66,12,8.9,2.3,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705513"
+Fruit Smoothie (Light),Smoothie,,53,9.7,7.5,2.6,0.6,0,0,,"USDA FNDDS 2021-2023, FDC 2709338"
+Fruit Smoothie (No Dairy),Smoothie,,54,12.7,8.8,0.6,0.3,0,0,,"USDA FNDDS 2021-2023, FDC 2709334"
+Fruit Smoothie (Non-Dairy Milk),Smoothie,vegan smoothie,60,11.6,5.2,1.4,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2709336"
+Fruit Smoothie with Dairy,Smoothie,yogurt smoothie,66,12,8.9,2.3,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705514"
+Licuado,Smoothie,batido,75,13.2,11.5,2.3,1.4,0,0,,"USDA FNDDS 2021-2023, FDC 2705512"
+Protein Fruit Smoothie (No Dairy),Smoothie,,76,12.2,8.1,6.2,0.4,0,0,,"USDA FNDDS 2021-2023, FDC 2709335"
+Protein Fruit Smoothie with Dairy,Smoothie,,79,10,7.4,7.3,1.2,0,0,,"USDA FNDDS 2021-2023, FDC 2705515"
+Protein Green Smoothie,Smoothie,,86,12.2,8.5,7.5,0.8,0,0,,"USDA FNDDS 2021-2023, FDC 2710147"
+Smoothie Juice Drink,Smoothie,naked juice,51,11.9,8.3,0.6,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2709337"
+Smoothie Juice Drink with Dairy,Smoothie,,65,15,12.7,0.9,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705516"
+Vegetable Smoothie,Smoothie,,89,5.8,2.6,2.8,6.6,0,0,,"USDA FNDDS 2021-2023, FDC 2710152"
+Bottled Chocolate Milkshake,Milk,,150,20.4,13.4,3.7,6.7,5,0,,"USDA FNDDS 2021-2023, FDC 2705510"
+Bottled Milkshake,Milk,,148,19.6,13.6,3.4,6.5,0,0,,"USDA FNDDS 2021-2023, FDC 2705511"
+Buttermilk,Milk,,43,4.8,5.4,3.5,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705393"
+Chocolate Milk (1%),Milk,,64,10.2,9.9,3.5,1.1,1,0,,"USDA FNDDS 2021-2023, FDC 2705470"
+Chocolate Milk (2%),Milk,,76,12.1,9.6,3,1.9,1,0,,"USDA FNDDS 2021-2023, FDC 2705468"
+Chocolate Milk (Nesquik),Milk,nesquik,74,10.1,9.6,3.4,2.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705477"
+Chocolate Milk (Reduced Sugar),Milk,,65,8.6,7.8,3.1,2,1,0,,"USDA FNDDS 2021-2023, FDC 2705471"
+Chocolate Milk (Skim),Milk,,67,13.5,8.4,3.4,0,1,0,,"USDA FNDDS 2021-2023, FDC 2705469"
+Chocolate Milk (Whole),Milk,choccy milk,83,10.3,9.5,3.2,3.4,1,0,,"USDA FNDDS 2021-2023, FDC 2705467"
+Chocolate Milkshake,Milk,shake,120,13.5,12.6,3.5,6.1,1,0,,"USDA FNDDS 2021-2023, FDC 2705503"
+Chocolate Milkshake (Light),Milk,,97,12.9,12.4,4,3.3,1,0,,"USDA FNDDS 2021-2023, FDC 2705505"
+Eggnog,Milk,,88,8.1,8.1,4.5,4.2,0,0,,"USDA FNDDS 2021-2023, FDC 2705502"
+Fast Food Chocolate Shake,Milk,,150,20.4,13.4,3.7,6.7,5,0,,"USDA FNDDS 2021-2023, FDC 2705508"
+Fast Food Vanilla Shake,Milk,,148,19.6,13.6,3.4,6.5,0,0,,"USDA FNDDS 2021-2023, FDC 2705509"
+Goat Milk,Milk,,69,4.5,4.5,3.6,4.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705395"
+Kefir,Milk,,52,7.5,6.9,3.6,1,0,0,,"USDA FNDDS 2021-2023, FDC 2705394"
+Malted Milk,Milk,horlicks|ovaltine,66,8.6,7.8,3.2,2,0,0,,"USDA FNDDS 2021-2023, FDC 2705501"
+Malted Milkshake,Milk,malt,125,13.6,12,3.8,6.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705507"
+Milk (1%),Milk,low fat milk,43,5.2,5,3.4,0.9,0,0,,"USDA FNDDS 2021-2023, FDC 2705387"
+Milk (2%),Milk,reduced fat milk|semi skimmed,50,4.9,4.9,3.4,1.9,0,0,,"USDA FNDDS 2021-2023, FDC 2705386"
+"Milk (Lactose Free, 1%)",Milk,,43,5.2,5,3.4,0.9,0,0,,"USDA FNDDS 2021-2023, FDC 2705389"
+"Milk (Lactose Free, 2%)",Milk,,50,4.9,4.9,3.4,1.9,0,0,,"USDA FNDDS 2021-2023, FDC 2705391"
+"Milk (Lactose Free, Skim)",Milk,,34,4.9,5,3.4,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705390"
+"Milk (Lactose Free, Whole)",Milk,lactaid,61,4.6,4.8,3.3,3.2,0,0,,"USDA FNDDS 2021-2023, FDC 2705392"
+Milk (Skim),Milk,skim milk|nonfat milk|fat free milk|skimmed,34,5,5,3.4,0.1,0,0,,App v1.0 approximation; cf. FDC 2705388
+Milk (Whole),Milk,whole milk|full fat milk,61,5,4.8,3.3,3.2,0,0,,App v1.0 approximation; cf. FDC 2705385
+Strawberry Milk (1%),Milk,,69,12.3,11.8,3.1,0.9,0,0,,"USDA FNDDS 2021-2023, FDC 2705498"
+Strawberry Milk (2%),Milk,,71,10.7,10.5,3.2,1.8,0,0,,"USDA FNDDS 2021-2023, FDC 2705497"
+Strawberry Milk (Reduced Sugar),Milk,,59,6.7,6.7,3.3,2.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705500"
+Strawberry Milk (Skim),Milk,,61,12.1,11.9,3.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705499"
+Strawberry Milk (Whole),Milk,,86,11.8,11.7,3,3,0,0,,"USDA FNDDS 2021-2023, FDC 2705496"
+Vanilla Milkshake,Milk,shake|strawberry milkshake,113,11.4,10.7,3.4,6,0,0,,"USDA FNDDS 2021-2023, FDC 2705504"
+Vanilla Milkshake (Light),Milk,,92,13.8,11.1,3.9,2.3,0,0,,"USDA FNDDS 2021-2023, FDC 2705506"
+Almond Milk (Sweetened),Plant Milk,,30,4.3,4,0.5,1.2,0,0,,"USDA FNDDS 2021-2023, FDC 2705407"
+Almond Milk (Unsweetened),Plant Milk,unsweetened almond milk,13,0.3,0,0.4,1.2,0,0,,App v1.0 approximation; cf. FDC 2705409
+Chocolate Almond Milk,Plant Milk,,43,7.4,7,0.6,1.2,1,0,,"USDA FNDDS 2021-2023, FDC 2705408"
+Chocolate Soy Milk,Plant Milk,,64,8.3,7.5,3.4,2,1,0,,"USDA FNDDS 2021-2023, FDC 2705406"
+Coconut Milk Beverage,Plant Milk,,31,2.9,2.5,0.2,2.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705413"
+Non-Dairy Milk,Plant Milk,plant milk,31,3,2,1.1,1.6,0,0,,"USDA FNDDS 2021-2023, FDC 2705403"
+Oat Milk,Plant Milk,oatly,45,5.4,2,0.7,2.3,0,0,,"USDA FNDDS 2021-2023, FDC 2705412"
+Rice Milk,Plant Milk,,47,9.2,5.3,0.3,1,0,0,,"USDA FNDDS 2021-2023, FDC 2705411"
+Soy Milk,Plant Milk,soya milk|soy,53,5.2,4.5,3.4,2,0,0,,"USDA FNDDS 2021-2023, FDC 2705404"
+Soy Milk (Unsweetened),Plant Milk,soya milk|soy,38,1.3,0.6,3.5,2.1,0,0,,"USDA FNDDS 2021-2023, FDC 2705405"
+Boost,Protein,,101,17.3,8.4,4.2,1.7,0,0,,"USDA FNDDS 2021-2023, FDC 2710714"
+Boost Plus,Protein,,138,17.3,8.5,5.4,5.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710715"
+Carnation Breakfast Drink,Protein,,92,12.9,12.9,5.5,2,3,0,,"USDA FNDDS 2021-2023, FDC 2710716"
+Ensure,Protein,,105,16.9,9.7,3.8,2.5,0,0,,"USDA FNDDS 2021-2023, FDC 2710717"
+Ensure Plus,Protein,,141,19.9,8.3,5.2,4.5,0,0,,"USDA FNDDS 2021-2023, FDC 2710718"
+Glucerna,Protein,,88,11.9,2.6,4.4,3.1,2,0,,"USDA FNDDS 2021-2023, FDC 2710719"
+High Protein Shake,Protein,premier protein|core power,61,0.8,0.6,6.6,3.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710726"
+Light High Protein Shake,Protein,,138,17.3,8.5,5.4,5.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710727"
+Meal Replacement Shake,Protein,nutrition shake,105,16.9,9.7,3.8,2.5,0,0,,"USDA FNDDS 2021-2023, FDC 2710725"
+Muscle Milk,Protein,,52,2.3,0.8,5.9,2.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710720"
+Muscle Milk Light,Protein,,38,2.1,0.4,4.8,1.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710721"
+Protein Shake,Protein,protein drink,70,5,0.6,8,3.4,,0,,App v1.0 approximation; cf. FDC 2710726
+SlimFast,Protein,,57,7.7,6,3.3,1.9,0,0,,"USDA FNDDS 2021-2023, FDC 2710722"
+SlimFast High Protein,Protein,,61,0.8,0.6,6.6,3.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710724"
+SlimFast Sugar Free,Protein,,57,7.7,6,3.3,1.9,0,0,,"USDA FNDDS 2021-2023, FDC 2710723"
+Soy Nutrition Shake,Protein,,138,17.3,8.5,5.4,5.4,0,0,,"USDA FNDDS 2021-2023, FDC 2710728"
+Kombucha,Kombucha,booch,16,4,4,0.1,0,11,0,,"USDA FNDDS 2021-2023, FDC 2710509"
+Bottled Water,Water,mineral water,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710708"
+Flavored Sparkling Water,Water,la croix|lacroix|bubly,0,0,0,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710540"
+Flavored Still Water,Water,,1,0.1,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710709"
+Fruit Water Beverage,Water,,18,4.5,4.5,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710710"
+Sparkling Water,Water,seltzer|club soda|carbonated water|soda water|perrier,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710539"
+Tonic Water,Water,tonic,34,8.8,8.8,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710538"
+Vitamin Water,Water,enhanced water,22,5.5,5.5,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710711"
+Water,Water,tap water|still water,0,0,0,0,0,0,0,,App v1.0 approximation; cf. FDC 2710707
+Zero Sugar Vitamin Water,Water,,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710712"
+Amber Ale,Beer,red ale,44.3,4,0,0.4,0,0,5.2,,Estimate: kcal = 5.2% ABV x 0.789 x 6.9 + 4.0 g carbs x 4
+Beer (Light),Beer,light beer|lite beer|bud light|miller lite|coors light,29,2,0.1,0.3,0,0,3.9,,App v1.0 approximation; cf. FDC 2710617
+Beer (Regular),Beer,lager|pilsner|budweiser,43,3.6,0,0.5,0,0,4.9,,App v1.0 approximation; cf. FDC 2710616
+Belgian Tripel,Beer,abbey ale,66.3,5,0,0.4,0,0,8.5,,Estimate: kcal = 8.5% ABV x 0.789 x 6.9 + 5.0 g carbs x 4
+Bock,Beer,doppelbock,54.6,4.8,0,0.4,0,0,6.5,,Estimate: kcal = 6.5% ABV x 0.789 x 6.9 + 4.8 g carbs x 4
+Brown Ale,Beer,,42.4,3.8,0,0.4,0,0,5,,Estimate: kcal = 5.0% ABV x 0.789 x 6.9 + 3.8 g carbs x 4
+Double IPA,Beer,imperial ipa|dipa,66.3,5,0,0.4,0,0,8.5,,Estimate: kcal = 8.5% ABV x 0.789 x 6.9 + 5.0 g carbs x 4
+Hard Cider,Beer,cider,56,5.9,5.9,0,0,0,5.1,,"USDA FNDDS 2021-2023, FDC 2710621"
+Hazy IPA,Beer,neipa|new england ipa,56.2,4.8,0,0.4,0,0,6.8,,Estimate: kcal = 6.8% ABV x 0.789 x 6.9 + 4.8 g carbs x 4
+Imperial Stout,Beer,russian imperial stout,79.7,7,0,0.4,0,0,9.5,,Estimate: kcal = 9.5% ABV x 0.789 x 6.9 + 7.0 g carbs x 4
+IPA,Beer,india pale ale|craft ipa,51.4,4,0,0.4,0,0,6.5,,Estimate: kcal = 6.5% ABV x 0.789 x 6.9 + 4.0 g carbs x 4
+Low Carb Beer,Beer,michelob ultra,25.7,0.7,0,0.4,0,0,4.2,,Estimate: kcal = 4.2% ABV x 0.789 x 6.9 + 0.7 g carbs x 4
+Malt Liquor,Beer,,58,0.3,0,0.9,0,0,9.8,,"USDA FNDDS 2021-2023, FDC 2710620"
+Mexican Lager,Beer,corona|modelo,39.4,3.6,0,0.4,0,0,4.6,,Estimate: kcal = 4.6% ABV x 0.789 x 6.9 + 3.6 g carbs x 4
+Milk Stout,Beer,sweet stout,51.9,5.5,0,0.4,0,0,5.5,,Estimate: kcal = 5.5% ABV x 0.789 x 6.9 + 5.5 g carbs x 4
+Pale Ale,Beer,apa|american pale ale,43.8,3.6,0,0.4,0,0,5.4,,Estimate: kcal = 5.4% ABV x 0.789 x 6.9 + 3.6 g carbs x 4
+Porter,Beer,,45.1,4.2,0,0.4,0,0,5.2,,Estimate: kcal = 5.2% ABV x 0.789 x 6.9 + 4.2 g carbs x 4
+Radler,Beer,shandy,33.6,5,0,0.4,0,0,2.5,,Estimate: kcal = 2.5% ABV x 0.789 x 6.9 + 5.0 g carbs x 4
+Saison,Beer,farmhouse ale,44.7,3,0,0.4,0,0,6,,Estimate: kcal = 6.0% ABV x 0.789 x 6.9 + 3.0 g carbs x 4
+Session IPA,Beer,low abv ipa,37.3,3.2,0,0.4,0,0,4.5,,Estimate: kcal = 4.5% ABV x 0.789 x 6.9 + 3.2 g carbs x 4
+Sour Beer,Beer,gose|berliner weisse,38.5,3.5,0,0.4,0,0,4.5,,Estimate: kcal = 4.5% ABV x 0.789 x 6.9 + 3.5 g carbs x 4
+Stout,Beer,guinness|irish stout|dry stout,35.7,3.2,0,0.4,0,0,4.2,,Estimate: kcal = 4.2% ABV x 0.789 x 6.9 + 3.2 g carbs x 4
+Strong Beer,Beer,high alcohol beer|craft beer,58,0.3,0,0.9,0,0,9.8,,"USDA FNDDS 2021-2023, FDC 2710618"
+Sweetened Malt Beverage,Beer,mikes hard lemonade|smirnoff ice|alcopop,68,10.1,9.8,0,0,0,5.1,,"USDA FNDDS 2021-2023, FDC 2710619"
+Wheat Beer,Beer,hefeweizen|witbier|blue moon,42.4,3.8,0,0.4,0,0,5,,Estimate: kcal = 5.0% ABV x 0.789 x 6.9 + 3.8 g carbs x 4
+Dessert Wine,Wine,port|sherry|moscato,160,13.7,7.8,0.2,0,0,19.4,,"USDA FNDDS 2021-2023, FDC 2710692"
+Mulled Wine,Wine,glogg|glug,96,6.2,4.2,0.1,0.1,0,12.8,,"USDA FNDDS 2021-2023, FDC 2710698"
+Rice Wine,Wine,sake,134,5,0,0.5,0,0,20.4,,"USDA FNDDS 2021-2023, FDC 2710691"
+Sangria,Wine,,85,7.2,6.1,0,0,0,10.1,,"USDA FNDDS 2021-2023, FDC 2710695"
+Sparkling Wine,Wine,champagne|prosecco|cava,75,2.3,1,0.1,0,0,12,,"USDA FNDDS 2021-2023, FDC 2710687"
+White Sangria,Wine,,83,7.2,6.3,0,0,0,10,,"USDA FNDDS 2021-2023, FDC 2710696"
+Wine (Light),Wine,low alcohol wine,49,1.2,1.1,0.1,0,0,8.1,,"USDA FNDDS 2021-2023, FDC 2710693"
+Wine (Red),Wine,red wine|cabernet|merlot|pinot noir|shiraz|malbec,85,2.6,0.6,0.1,0,0,13.4,,App v1.0 approximation; cf. FDC 2710688
+Wine (Rose),Wine,rose wine,83,3.8,3.8,0.4,0,0,12.2,,"USDA FNDDS 2021-2023, FDC 2710690"
+Wine (White),Wine,white wine|chardonnay|sauvignon blanc|pinot grigio|riesling,82,2.6,1,0.1,0,0,13.1,,App v1.0 approximation; cf. FDC 2710689
+Wine Cooler,Wine,,68,10.1,9.8,0,0,0,5.1,,"USDA FNDDS 2021-2023, FDC 2710694"
+Wine Spritzer,Wine,,49,1.6,0.5,0,0,0,7.9,,"USDA FNDDS 2021-2023, FDC 2710697"
+Absinthe,Spirits,,327,0,0,0,0,0,60,,Estimate: kcal = 60% ABV x 0.789 x 6.9 + 0 g carbs x 4
+Aperol,Spirits,aperitif,160,25,25,0,0,0,11,,Estimate: kcal = 11% ABV x 0.789 x 6.9 + 25 g carbs x 4
+Brandy,Spirits,cognac,231,0,0,0,0,0,42.3,,"USDA FNDDS 2021-2023, FDC 2710699"
+Campari,Spirits,bitter aperitif,232,24,24,0,0,0,25,,Estimate: kcal = 25% ABV x 0.789 x 6.9 + 24 g carbs x 4
+Coffee Liqueur,Spirits,kahlua,336,46.8,38.3,0.1,0.3,26,27.5,,"USDA FNDDS 2021-2023, FDC 2710625"
+Cream Liqueur,Spirits,baileys|irish cream,296,33.5,33.5,0.1,2.7,0,25.1,,"USDA FNDDS 2021-2023, FDC 2710624"
+Gin,Spirits,dry gin,263,0,0,0,0,0,42.3,,App v1.0 approximation; cf. FDC 2710702
+Liqueur,Spirits,schnapps|triple sec|amaretto,279,33.2,33.3,0,0.1,0,26.6,,"USDA FNDDS 2021-2023, FDC 2710623"
+Rum,Spirits,white rum|dark rum|spiced rum,231,0,0,0,0,0,42.3,,App v1.0 approximation; cf. FDC 2710703
+Sambuca,Spirits,ouzo|anise,358,35,35,0,0,0,40,,Estimate: kcal = 40% ABV x 0.789 x 6.9 + 35 g carbs x 4
+Scotch,Spirits,single malt,231,0,0,0,0,0,42.3,,"USDA FNDDS 2021-2023, FDC 2710701"
+Soju,Spirits,,97,1,1,0,0,0,17,,Estimate: kcal = 17% ABV x 0.789 x 6.9 + 1 g carbs x 4
+Tequila,Spirits,mezcal|blanco|reposado,231,0,0,0,0,0,42.3,,App v1.0 approximation; cf. FDC 2710705
+Vodka,Spirits,,231,0,0,0,0,0,42.3,,App v1.0 approximation; cf. FDC 2710704
+Whiskey,Spirits,whisky|bourbon|rye,250,0,0,0,0,0,42.3,,App v1.0 approximation; cf. FDC 2710700
+Alcoholic Fruit Punch,Cocktail,jungle juice,90,8.1,7.1,0.1,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710674"
+Aperol Spritz,Cocktail,spritz,80,9,8,0,0,0,9.2,,"Estimate: 3 parts prosecco, 2 Aperol, 1 soda (from the ABV and carbs of each)"
+Black Russian,Cocktail,,279,21.2,17.4,0,0.1,12,35.6,,"USDA FNDDS 2021-2023, FDC 2710672"
+Bloody Mary,Cocktail,,73,3.8,2.3,0.7,0.2,0,9.9,,"USDA FNDDS 2021-2023, FDC 2710628"
+Brandy Alexander,Cocktail,,238,18.9,15.7,1.1,3.8,10,23.1,,"USDA FNDDS 2021-2023, FDC 2710627"
+Brandy and Cola,Cocktail,,89,7.8,7.5,0,0.2,7,10.5,,"USDA FNDDS 2021-2023, FDC 2710663"
+Cape Cod,Cocktail,vodka cranberry,98,10.2,8.9,0,0.1,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710629"
+Champagne Punch,Cocktail,,120,11.5,9.5,0.2,0.1,0,13.6,,"USDA FNDDS 2021-2023, FDC 2710675"
+Cocktail (Generic),Cocktail,mixed drink,89,7.8,7.5,0,0.2,7,10.5,,"USDA FNDDS 2021-2023, FDC 2710626"
+Cosmopolitan,Cocktail,cosmo,160,10,9,0,0,0,20,,"Estimate: vodka, triple sec, cranberry and lime 4:2:2:1"
+Daiquiri,Cocktail,,119,15.6,14.9,0.1,0.1,0,10.3,,"USDA FNDDS 2021-2023, FDC 2710630"
+Espresso Martini,Cocktail,,210,14,13,0.1,0,56,21,,"Estimate: vodka 50 ml, coffee liqueur 25 ml, espresso 25 ml"
+Flavored Martini,Cocktail,appletini|espresso martini,187,6.4,4.9,0.1,0,0,29.9,,"USDA FNDDS 2021-2023, FDC 2710640"
+Frozen Daiquiri,Cocktail,,127,17.6,17.6,0.1,0.1,0,10.3,,"USDA FNDDS 2021-2023, FDC 2710682"
+Frozen Margarita,Cocktail,,122,16.1,16.1,0.1,0.1,0,10.4,,"USDA FNDDS 2021-2023, FDC 2710683"
+Fuzzy Navel,Cocktail,,107,16.2,14.7,0.6,0.3,0,7,,"USDA FNDDS 2021-2023, FDC 2710680"
+Gimlet,Cocktail,,188,5.1,3.5,0.1,0,0,31.2,,"USDA FNDDS 2021-2023, FDC 2710632"
+Gin and Tonic,Cocktail,g and t,84,6.6,6.6,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710633"
+Gin Fizz,Cocktail,,66,2.2,1.9,0,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710685"
+Greyhound,Cocktail,,87,6.3,5.6,0.4,0.4,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710634"
+Hot Buttered Rum,Cocktail,,160,5,4.7,0.1,4.5,0,18.4,,"USDA FNDDS 2021-2023, FDC 2710686"
+Irish Coffee,Cocktail,alcoholic coffee,88,2.1,2,0.2,2.4,27,10.5,,"USDA FNDDS 2021-2023, FDC 2710681"
+Jagerbomb,Cocktail,jager bomb,102,16,16,0.3,0,22,6.7,,"USDA FNDDS 2021-2023, FDC 2710635"
+Kamikaze,Cocktail,,187,6.9,5.6,0.1,0.1,0,29.4,,"USDA FNDDS 2021-2023, FDC 2710636"
+Long Island Iced Tea,Cocktail,,107,8.7,8.4,0,0.1,5,13.2,,"USDA FNDDS 2021-2023, FDC 2710679"
+Mai Tai,Cocktail,,149,16.5,12.8,0.2,0.1,0,15.1,,"USDA FNDDS 2021-2023, FDC 2710677"
+Manhattan,Cocktail,,222,1.8,1,0,0,0,39.3,,"USDA FNDDS 2021-2023, FDC 2710637"
+Margarita,Cocktail,,153,7,16.1,0,0.1,0,10.4,,App v1.0 approximation; cf. FDC 2710638
+Martini,Cocktail,dry martini,201,0.1,0.1,0.1,0,0,36.8,,"USDA FNDDS 2021-2023, FDC 2710639"
+Michelada,Cocktail,,33,4,1.4,0.7,0.1,0,2.4,,"USDA FNDDS 2021-2023, FDC 2710641"
+Mimosa,Cocktail,bucks fizz,64,6.5,4.7,0.4,0.2,0,6.3,,"USDA FNDDS 2021-2023, FDC 2710642"
+Mint Julep,Cocktail,,187,5.8,5.8,0,0,0,30,,"USDA FNDDS 2021-2023, FDC 2710643"
+Mojito,Cocktail,,143,10,1.8,0,0,0,9.6,,App v1.0 approximation; cf. FDC 2710644
+Moscow Mule,Cocktail,,91,8.6,8.7,0,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710645"
+Negroni,Cocktail,,195,12,11,0,0,0,26,,"Estimate: equal parts gin, Campari and sweet vermouth"
+Old Fashioned,Cocktail,,164,6.1,5.6,0.2,0,0,25.6,,"USDA FNDDS 2021-2023, FDC 2710646"
+Orange Blossom,Cocktail,,98,9.3,7.8,0.6,0.3,0,10.3,,"USDA FNDDS 2021-2023, FDC 2710647"
+Pina Colada,Cocktail,,151,19.5,17.6,0.4,2.1,0,10,,"USDA FNDDS 2021-2023, FDC 2710662"
+Rob Roy,Cocktail,,212,3.6,2,0.1,0,0,36.2,,"USDA FNDDS 2021-2023, FDC 2710648"
+Rum and Cola,Cocktail,rum and coke|cuba libre,89,7.8,7.5,0,0.2,7,10.5,,"USDA FNDDS 2021-2023, FDC 2710660"
+Rum and Diet Cola,Cocktail,,60,0.2,0,0.1,0,9,10.8,,"USDA FNDDS 2021-2023, FDC 2710661"
+Rusty Nail,Cocktail,,244,8.7,8.8,0,0,0,38.1,,"USDA FNDDS 2021-2023, FDC 2710649"
+Screwdriver,Cocktail,vodka orange,92,7.7,6.2,0.6,0.3,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710650"
+Sea Breeze,Cocktail,,92,8.2,7.3,0.2,0.2,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710651"
+Seven and Seven,Cocktail,7 and 7,87,7.6,6.8,0,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710652"
+Singapore Sling,Cocktail,,93,7.2,6.2,0.1,0,0,11.9,,"USDA FNDDS 2021-2023, FDC 2710676"
+Sloe Gin Fizz,Cocktail,,66,2.2,1.9,0,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710671"
+Spiked Eggnog,Cocktail,,113,6.6,6.6,3.7,3.5,0,7.5,,"USDA FNDDS 2021-2023, FDC 2710684"
+Tequila Sunrise,Cocktail,,111,12.6,9.5,0.5,0.2,0,10.3,,"USDA FNDDS 2021-2023, FDC 2710678"
+Tom Collins,Cocktail,,123,16.1,16.1,0.1,0.1,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710653"
+Vodka Cola,Cocktail,,89,7.8,7.5,0,0.2,7,10.5,,"USDA FNDDS 2021-2023, FDC 2710666"
+Vodka Diet Cola,Cocktail,,60,0.2,0,0.1,0,9,10.8,,"USDA FNDDS 2021-2023, FDC 2710667"
+Vodka Energy Drink,Cocktail,vodka red bull,90,7.7,7.7,0.3,0,22,10.5,,"USDA FNDDS 2021-2023, FDC 2710668"
+Vodka Lemonade,Cocktail,,93,9,8.7,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710665"
+Vodka Soda,Cocktail,,59,0,0,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710664"
+Vodka Tonic,Cocktail,,84,6.6,6.6,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710670"
+Vodka Water,Cocktail,,59,0,0,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710669"
+Whiskey and Cola,Cocktail,jack and coke,89,7.8,7.5,0,0.2,7,10.5,,"USDA FNDDS 2021-2023, FDC 2710657"
+Whiskey and Diet Cola,Cocktail,,60,0.2,0,0.1,0,9,10.8,,"USDA FNDDS 2021-2023, FDC 2710658"
+Whiskey and Ginger Ale,Cocktail,,83,6.6,6.7,0,0,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710659"
+Whiskey and Soda,Cocktail,highball,59,0,0,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710655"
+Whiskey and Water,Cocktail,,59,0,0,0,0,0,10.8,,"USDA FNDDS 2021-2023, FDC 2710656"
+Whiskey Sour,Cocktail,,123,16.1,16.1,0.1,0.1,0,10.5,,"USDA FNDDS 2021-2023, FDC 2710654"
+White Russian,Cocktail,,181,11.2,9.6,2.1,7.9,5,10.8,,"USDA FNDDS 2021-2023, FDC 2710673"
+Flavored Hard Seltzer,Hard Seltzer,high noon|mango hard seltzer|black cherry seltzer,29.6,0.6,0,0,0,0,5,,Estimate: kcal = 5.0% ABV x 0.789 x 6.9 + 0.6 g carbs x 4
+Hard Seltzer,Hard Seltzer,white claw|truly,24,0.6,0,0.1,0,0,4.1,,"USDA FNDDS 2021-2023, FDC 2710622"
+Strong Hard Seltzer,Hard Seltzer,seltzer 8%,46.8,0.8,0,0,0,0,8,Can=355|Tall can=473,Estimate: kcal = 8.0% ABV x 0.789 x 6.9 + 0.8 g carbs x 4
+Atole,Other,,86,16.3,13.9,1.7,1.5,0,0,,"USDA FNDDS 2021-2023, FDC 2710607"
+Chicory Drink,Other,,7,1.4,0,0.2,0,2,0,,"USDA FNDDS 2021-2023, FDC 2710487"
+Chocolate Atole,Other,champurrado,103,20.3,17.2,1.8,1.8,0,0,,"USDA FNDDS 2021-2023, FDC 2710608"
+Coffee Substitute,Other,grain coffee,6,1.3,0.1,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710486"
+Corn Drink,Other,,44,9.4,0.2,0.8,0.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710504"
+Electrolyte Solution,Other,pedialyte,10,2.5,2.5,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710775"
+Frescavena,Other,,45,10.6,9.4,0.2,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710604"
+Horchata,Other,,88,20.4,8.1,1.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710602"
+Horchata with Milk,Other,,91,19.6,9.6,1.4,0.6,0,0,,"USDA FNDDS 2021-2023, FDC 2710603"
+Hot Chocolate,Other,cocoa|hot cocoa,91,16.5,15.2,2.7,1.5,3,0,,"USDA FNDDS 2021-2023, FDC 2705473"
+Hot Chocolate (Mix with Water),Other,instant cocoa|swiss miss,54,11.3,8.8,0.9,0.5,2,0,,"USDA FNDDS 2021-2023, FDC 2705483"
+Hot Chocolate (Non-Dairy Milk),Other,vegan hot chocolate,76,15,12.8,0.9,1.3,3,0,,"USDA FNDDS 2021-2023, FDC 2705475"
+Hot Chocolate (Skim Milk),Other,skim hot cocoa,78,16.6,15.3,2.8,0.1,3,0,,"USDA FNDDS 2021-2023, FDC 2705474"
+Hot Chocolate (Sugar Free Mix),Other,,31,5.9,3.1,1.3,0.2,2,0,,"USDA FNDDS 2021-2023, FDC 2705488"
+Hot Chocolate with Whipped Cream,Other,,101,16.2,14.9,2.7,2.8,3,0,,"USDA FNDDS 2021-2023, FDC 2705476"
+Margarita Mix (Non-Alcoholic),Other,,87,21.4,21.4,0.1,0.1,0,0,,"USDA FNDDS 2021-2023, FDC 2710575"
+Non-Alcoholic Beer,Other,na beer|alcohol free beer,37,8.1,8.1,0.2,0.1,0,0.4,,"USDA FNDDS 2021-2023, FDC 2710610"
+Non-Alcoholic Wine,Other,,6,1.1,1.1,0.5,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710609"
+Oat Atole,Other,,83,15.5,14,1.7,1.6,0,0,,"USDA FNDDS 2021-2023, FDC 2710605"
+Shirley Temple,Other,mocktail,56,14.2,12.6,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710611"
+Sugar Cane Juice,Other,guarapo,74,20.2,20.2,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710606"
+Virgin Pina Colada,Other,mocktail,128,25.6,23.2,0.5,2.8,0,0,,"USDA FNDDS 2021-2023, FDC 2710574"
