@@ -56,6 +56,8 @@ struct SettingsView: View {
                         .font(.caption)
                 }
 
+                HealthSettingsSection()
+
                 Section {
                     SecureField("API key (optional)", text: $settings.usdaAPIKey)
                         .textInputAutocapitalization(.never)

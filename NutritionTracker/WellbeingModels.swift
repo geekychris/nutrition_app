@@ -287,14 +287,16 @@ struct WellbeingStore {
 
     /// Stores an imported entry, deduplicating on `externalID`. Only an entry that
     /// is still a suggestion is updated: confirmed and dismissed ones stay as they are.
+    /// `status` applies to a new row only (older history arrives confirmed); an
+    /// existing row never changes status.
     @discardableResult
-    func upsertSuggestion<E: WellbeingEntry>(_ entry: E) throws -> UpsertResult {
+    func upsertSuggestion<E: WellbeingEntry>(_ entry: E, status: EntryStatus = .suggested) throws -> UpsertResult {
         let existing = entry.externalID.isEmpty
             ? []
             : try context.fetch(E.descriptor(externalID: entry.externalID))
 
         if existing.isEmpty {
-            entry.status = .suggested
+            entry.status = status
             try save(entry)
             return .inserted
         }

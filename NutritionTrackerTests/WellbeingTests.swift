@@ -166,6 +166,14 @@ final class WellbeingUpsertTests: XCTestCase {
         XCTAssertEqual(try all(store).map(\.status), [.suggested])
     }
 
+    func testUpsertInsertsWithGivenStatus() throws {
+        let store = try makeStore()
+        XCTAssertEqual(try store.upsertSuggestion(suggestion("a", asleep: 400), status: .confirmed), .inserted)
+        XCTAssertEqual(try all(store).map(\.status), [.confirmed])
+        XCTAssertEqual(try store.upsertSuggestion(suggestion("a", asleep: 500), status: .suggested), .skipped)
+        XCTAssertEqual(try all(store).map(\.status), [.confirmed])
+    }
+
     func testUpsertDedupesOnExternalID() throws {
         let store = try makeStore()
         XCTAssertEqual(try store.upsertSuggestion(suggestion("a", asleep: 400)), .inserted)

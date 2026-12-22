@@ -5,14 +5,20 @@ import SwiftData
 struct NutritionTrackerApp: App {
     let modelContainer: ModelContainer
     @StateObject private var syncMonitor = SyncMonitor()
+    @StateObject private var healthImporter: HealthImporter
     
     init() {
+        let container: ModelContainer
         do {
             // Meals (CloudKit) and well-being (local only) live in separate stores
-            modelContainer = try WellbeingContainerFactory.make()
+            container = try WellbeingContainerFactory.make()
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }
+        modelContainer = container
+        // Always the real container: Apple Health data never reaches a Scenario Lab store.
+        _healthImporter = StateObject(wrappedValue: HealthImporter(source: HealthKitDataSource(),
+                                                                   container: container))
     }
     
     var body: some Scene {
@@ -20,12 +26,16 @@ struct NutritionTrackerApp: App {
         // The Scenario Lab can swap the container, so the root view applies it.
         WindowGroup {
             ScenarioRootView(realContainer: modelContainer)
+                .modifier(HealthImportTriggers(importer: healthImporter))
                 .environmentObject(syncMonitor)
+                .environmentObject(healthImporter)
         }
         #else
         WindowGroup {
             ContentView()
+                .modifier(HealthImportTriggers(importer: healthImporter))
                 .environmentObject(syncMonitor)
+                .environmentObject(healthImporter)
                 .onAppear {
                     syncMonitor.startMonitoring(modelContainer: modelContainer)
                 }
@@ -35,5 +45,22 @@ struct NutritionTrackerApp: App {
         }
         .modelContainer(modelContainer)
         #endif
+    }
+}
+
+/// Imports from Apple Health on launch and on return to the foreground.
+/// Does nothing until the user has connected it in Settings.
+private struct HealthImportTriggers: ViewModifier {
+    let importer: HealthImporter
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content
+            .task { await importer.importNow() }
+            .onChange(of: scenePhase) {
+                if scenePhase == .active {
+                    Task { await importer.importNow() }
+                }
+            }
     }
 }
