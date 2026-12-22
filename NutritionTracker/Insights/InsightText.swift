@@ -172,6 +172,11 @@ struct InsightText {
             let days = coverage.unknownCaffeine == 1 ? "1 day" : "\(coverage.unknownCaffeine) days"
             lines.append("Drinks with unknown caffeine on \(days), left out of the caffeine comparisons")
         }
+        if coverage.restDays == 1 {
+            lines.append("1 day with no activity recorded is compared as a day without activity")
+        } else if coverage.restDays > 1 {
+            lines.append("\(coverage.restDays) days with no activity recorded are compared as days without activity")
+        }
         return lines
     }
 

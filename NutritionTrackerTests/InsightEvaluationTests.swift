@@ -72,16 +72,15 @@ private func scenarios() throws -> [Scenario] {
 
 final class InsightEvaluationTests: XCTestCase {
     /// How many of the five fixed seeds found each planted effect when this was written.
-    /// Floors, not targets: active-days and low-sunlight miss the 80% target over 100 seeds
-    /// (build/insights-evaluation.md), because the app splits those factors at the median.
+    /// Floors, not targets: the 80% target is judged over 100 seeds (build/insights-evaluation.md).
     private let floors: [String: Int] = [
-        "active-days/activeDay/sleepMinutes": 0,    // misses the target: 18/100
-        "active-days/activeDay/sleepQuality": 3,    // misses the target: 56/100
+        "active-days/activeDay/sleepMinutes": 4,
+        "active-days/activeDay/sleepQuality": 5,
         "confounded/lateBedtime/sleepQuality": 5,
         "evening-alcohol/eveningAlcohol/sleepQuality": 5,
         "late-caffeine/lateCaffeine/sleepMinutes": 5,
         "late-caffeine-mild/lateCaffeine/sleepMinutes": 0,
-        "low-sunlight/lowSunlight/sleepMinutes": 3,  // misses the target: 69/100
+        "low-sunlight/lowSunlight/sleepMinutes": 4,
         "new-user/lateCaffeine/sleepMinutes": 0,
         "sparse-logger/lateCaffeine/sleepMinutes": 1,
         "stressful-weeks/highStress/sleepMinutes": 4,
@@ -174,6 +173,29 @@ final class InsightEvaluationTests: XCTestCase {
 
     // MARK: - The full report (opt-in)
 
+    /// The 100-seed counts before NUTRA-20, when activity and sunlight were split at the median.
+    private let before: (found: [String: Int], falseSeeds: [String: Int]) = (
+        found: [
+            "active-days/activeDay/sleepMinutes": 18,
+            "active-days/activeDay/sleepQuality": 56,
+            "confounded/lateBedtime/sleepQuality": 100,
+            "evening-alcohol/eveningAlcohol/sleepQuality": 100,
+            "late-caffeine/lateCaffeine/sleepMinutes": 98,
+            "late-caffeine-mild/lateCaffeine/sleepMinutes": 3,
+            "low-sunlight/lowSunlight/sleepMinutes": 69,
+            "new-user/lateCaffeine/sleepMinutes": 0,
+            "sparse-logger/lateCaffeine/sleepMinutes": 17,
+            "stressful-weeks/highStress/sleepMinutes": 82,
+            "stressful-weeks/highStress/sleepQuality": 99,
+            "two-causes/lateCaffeine/sleepMinutes": 97,
+            "two-causes/highStress/sleepMinutes": 89
+        ],
+        falseSeeds: [
+            "active-days": 1, "confounded": 0, "evening-alcohol": 0, "late-caffeine": 1,
+            "late-caffeine-mild": 3, "low-sunlight": 1, "new-user": 0, "nothing-going-on": 1,
+            "shift-worker": 0, "sparse-logger": 1, "stressful-weeks": 4, "traveller": 1, "two-causes": 2
+        ])
+
     /// Run with `TEST_RUNNER_INSIGHTS_FULL=1`; see DEVELOPER_GUIDE.md.
     @MainActor
     func testFullEvaluationReport() throws {
@@ -181,9 +203,9 @@ final class InsightEvaluationTests: XCTestCase {
                           "set TEST_RUNNER_INSIGHTS_FULL=1 to write build/insights-evaluation.md")
         let seeds = 100
         let session = ScenarioSession()
-        var planted = ["| Scenario | Planted effect | Found | 80% target |", "|---|---|---|---|"]
-        var falseRows = ["| Scenario | Seeds with a false finding | False findings (factor → outcome: seeds) |",
-                         "|---|---|---|"]
+        var planted = ["| Scenario | Planted effect | Before | Found | 80% target |", "|---|---|---|---|---|"]
+        var falseRows = ["| Scenario | Before | Seeds with a false finding | False findings (factor → outcome: seeds) |",
+                         "|---|---|---|---|"]
         var texts: [String] = []
         var coverage: [String] = []
         var nothingRate = 0
@@ -197,8 +219,10 @@ final class InsightEvaluationTests: XCTestCase {
             for effect in scenario.effects {
                 let found = results.filter { run in run.report.findings.contains { shows($0, effect) } }.count
                 let target = clear ? (found * 100 >= 80 * seeds ? "met" : "**MISSED**") : "none"
+                let key = "\(scenario.id)/\(effect.factor.rawValue)/\(effect.outcome.rawValue)"
+                let old = try XCTUnwrap(before.found[key], key)
                 planted.append("| \(scenario.id) | \(effect.factor.rawValue) → \(effect.outcome.rawValue) "
-                               + "| \(found)/\(seeds) | \(target) |")
+                               + "| \(old)/\(seeds) | \(found)/\(seeds) | \(target) |")
             }
 
             var falseSeeds: [UInt64] = []
@@ -218,7 +242,8 @@ final class InsightEvaluationTests: XCTestCase {
             }
             if scenario.id == "nothing-going-on" { nothingRate = results.filter { !$0.report.findings.isEmpty }.count }
             let listed = kinds.keys.sorted().map { "\($0): \(kinds[$0]!.map(String.init).joined(separator: ", "))" }
-            falseRows.append("| \(scenario.id) | \(falseSeeds.count)/\(seeds) | "
+            let old = try XCTUnwrap(before.falseSeeds[scenario.id], scenario.id)
+            falseRows.append("| \(scenario.id) | \(old)/\(seeds) | \(falseSeeds.count)/\(seeds) | "
                              + (listed.isEmpty ? "none" : listed.joined(separator: "; ")) + " |")
 
             texts.append("### \(scenario.name) (`\(scenario.id)`, seed \(base.seed))")
@@ -254,10 +279,15 @@ final class InsightEvaluationTests: XCTestCase {
             "## Rules",
             "",
             "- A night belongs to the day 12 hours before it began; food, drink and activity since the previous "
-                + "night (at most 24 hours) belong to that day. Missing data is missing, never zero.",
+                + "night (at most 24 hours) belong to that day. Missing data is missing, never zero, with one "
+                + "exception, for the activity comparison (below).",
             "- With/without: caffeine after 3 pm, alcohol, a bedtime more than an hour later than the median. "
-                + "High/low by the period median: caffeine total, last meal time and size, active minutes, "
-                + "sunlight, stress.",
+                + "High/low by the period median: caffeine total, last meal time and size, stress.",
+            "- Active minutes and sunlight are split at 30 minutes (high = at least 30), or at the median when "
+                + "either side would have fewer than 5 days.",
+            "- There is no way to log a rest day, so a day with no activity counts as 0 active minutes when "
+                + "activity was recorded in the 7 days before it, unless an activity suggestion for the day is "
+                + "waiting for review.",
             "- Shown only with at least 14 usable days, 5 in each group, a difference of at least 30 minutes or "
                 + "0.5 points, and a permutation test (4999 shuffles) at 0.05 divided by the number of "
                 + "comparisons (Bonferroni). At most five.",
@@ -272,14 +302,17 @@ final class InsightEvaluationTests: XCTestCase {
         lines += planted
         lines += [
             "",
-            "The targets cover the `findEffects` scenarios and `confounded`. Nothing was tuned to meet them.",
-            "`active-days` and `low-sunlight` plant a yes/no effect (30 minutes or more of activity, under 30 "
-                + "minutes of daylight). The app splits at the person's median instead, which mixes days with and "
-                + "without the effect in one group and brings the difference close to the smallest one shown.",
+            "The targets cover the `findEffects` scenarios and `confounded`.",
+            "The 30-minute lines equal the generator's own thresholds (30 minutes or more of activity, under 30 "
+                + "minutes of daylight), so the Lab confirms the implementation but cannot validate the thresholds "
+                + "for real people.",
+            "Before: activity and sunlight were split at the person's median, which mixed days with and without "
+                + "the planted effect in one group, and days with no activity recorded were left out.",
             "",
             "## Nothing going on",
             "",
-            "Seeds with any finding: \(nothingRate)/\(seeds) (target at most 5%): \(nothingMet).",
+            "Seeds with any finding: \(nothingRate)/\(seeds), before "
+                + "\(before.falseSeeds["nothing-going-on"] ?? 0)/\(seeds) (target at most 5%): \(nothingMet).",
             "",
             "## False findings",
             ""

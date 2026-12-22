@@ -128,6 +128,23 @@ final class InsightDayTests: XCTestCase {
         XCTAssertNil(photoOnly?.caffeineTotal, "a photo is not a logged food or drink")
     }
 
+    func testActivityBelongsToTheNightThatFollows() {
+        for bedtime in [at(10, 23), at(11, 0, 30)] {
+            let days = byDay(InsightInput(sleeps: [night(bedtime)],
+                                          activities: [ActivitySpan(start: at(10, 17, 30), minutes: 40)]))
+            XCTAssertEqual(days[at(10)]?.activeMinutes, 40)
+            XCTAssertEqual(days[at(10)]?.sleepMinutes, 420)
+        }
+    }
+
+    func testPendingActivityMarksOnlyExistingDays() {
+        let days = byDay(InsightInput(sleeps: [night(at(10, 23))],
+                                      pendingActivities: [at(10, 17), at(14, 17)]))
+        XCTAssertEqual(days[at(10)]?.activityPending, true)
+        XCTAssertNil(days[at(10)]?.activeMinutes)
+        XCTAssertNil(days[at(14)], "a suggestion alone does not make a day")
+    }
+
     func testMissingPreviousNightNeverGivesTimesBeforeTheDay() {
         // No sleep for the 9th: its late coffee and food must not move to the 10th.
         let days = byDay(InsightInput(
@@ -164,6 +181,8 @@ final class InsightDayTests: XCTestCase {
         context.insert(SleepEntry(start: at(11, 23), end: at(12, 6), asleepMinutes: 401, status: .suggested))
         context.insert(SleepEntry(start: at(12, 23), end: at(13, 6), asleepMinutes: 402, status: .dismissed))
         context.insert(ActivityEntry(kind: .run, start: at(10, 17), durationMinutes: 30))
+        context.insert(ActivityEntry(kind: .run, start: at(11, 17), durationMinutes: 31, status: .suggested))
+        context.insert(ActivityEntry(kind: .run, start: at(12, 17), durationMinutes: 32, status: .dismissed))
         context.insert(SunlightEntry(day: at(10), minutes: 20, calendar: utc))
         context.insert(SunlightEntry(day: at(10), minutes: 25, calendar: utc))
         context.insert(StressEntry(day: at(10), level: 2, calendar: utc))
@@ -174,6 +193,7 @@ final class InsightDayTests: XCTestCase {
         XCTAssertEqual(input.meals, [MealEvent(time: at(10, 12), foodCalories: 112, drinks: [coffee(at(10, 13))])])
         XCTAssertEqual(input.sleeps, [SleepSpan(start: at(10, 23), end: at(11, 6), asleepMinutes: 400, quality: 4)])
         XCTAssertEqual(input.activities, [ActivitySpan(start: at(10, 17), minutes: 30)])
+        XCTAssertEqual(input.pendingActivities, [at(11, 17)])
         XCTAssertEqual(input.sunlight, [DaySunlight(day: at(10), minutes: 45)])
         XCTAssertEqual(input.stress, [DayStress(day: at(10), level: 3.5)])
 
@@ -181,6 +201,11 @@ final class InsightDayTests: XCTestCase {
         XCTAssertTrue(limited.sleeps.isEmpty)
         XCTAssertTrue(limited.stress.isEmpty)
         XCTAssertEqual(limited.activities.count, 1)
+        XCTAssertEqual(limited.pendingActivities, [at(11, 17)])
+
+        let noActivity = try InsightLoader.load(container: container, disabled: [.activity], calendar: utc)
+        XCTAssertTrue(noActivity.activities.isEmpty)
+        XCTAssertTrue(noActivity.pendingActivities.isEmpty)
     }
 }
 
@@ -237,24 +262,143 @@ final class InsightEngineTests: XCTestCase {
     }
 
     func testMedianSplit() {
-        func active(_ minutes: [Double]) -> [DayRecord] {
-            minutes.enumerated().map { index, value in
+        func caffeine(_ amounts: [Double]) -> [DayRecord] {
+            amounts.enumerated().map { index, value in
                 makeDay(index + 1) {
-                    $0.activeMinutes = value
+                    $0.caffeineTotal = value
                     $0.sleepMinutes = value >= 30 || value > 10.5 && value < 30 ? 460 : 400
                 }
             }
         }
-        let above = analyse(active((1...20).map(Double.init))).findings.first
+        let above = analyse(caffeine((1...20).map(Double.init))).findings.first
         XCTAssertEqual(above?.splitValue, 10.5)
         XCTAssertEqual(above?.splitInclusive, false)
         XCTAssertEqual(above?.withCount, 10)
 
-        let tied = analyse(active(Array(repeating: 10, count: 10) + Array(repeating: 30, count: 12))).findings.first
+        let tied = analyse(caffeine(Array(repeating: 10, count: 10) + Array(repeating: 30, count: 12))).findings.first
         XCTAssertEqual(tied?.splitValue, 30)
         XCTAssertEqual(tied?.splitInclusive, true)
         XCTAssertEqual(tied?.withCount, 12)
         XCTAssertEqual(tied?.withoutCount, 10)
+    }
+
+    /// One night per value, the newest first; longer after a day `isHigh` picks.
+    private func nights(_ factor: WritableKeyPath<DayRecord, Double?>, _ values: [Double?],
+                        longerWhen isHigh: (Double) -> Bool) -> [DayRecord] {
+        values.enumerated().map { index, value in
+            makeDay(index + 1) {
+                $0[keyPath: factor] = value
+                $0.sleepMinutes = value.map(isHigh) == true ? 460 : 400
+            }
+        }
+    }
+
+    func testActivitySplitsAtThirtyMinutes() {
+        let minutes = Array(repeating: 10.0, count: 8) + Array(repeating: 30, count: 6)
+            + Array(repeating: 60, count: 16)
+        let finding = analyse(nights(\.activeMinutes, minutes) { $0 >= 30 }).findings.first
+        XCTAssertEqual(finding?.factor, .activeMinutes)
+        XCTAssertEqual(finding?.splitValue, 30)
+        XCTAssertEqual(finding?.splitInclusive, true)
+        XCTAssertEqual(finding?.withCount, 22)
+        XCTAssertEqual(finding?.withoutCount, 8)
+    }
+
+    func testSunlightSplitsAtThirtyMinutes() {
+        var minutes: [Double?] = (0..<28).map { [0, 15, 30, 60][$0 % 4] }
+        minutes.append(nil)
+        let finding = analyse(nights(\.sunlight, minutes) { $0 >= 30 }).findings.first
+        XCTAssertEqual(finding?.factor, .sunlight)
+        XCTAssertEqual(finding?.splitValue, 30)
+        XCTAssertEqual(finding?.splitInclusive, true)
+        func days(_ wanted: [Double]) -> Set<Date> {
+            Set(minutes.indices.filter { minutes[$0].map(wanted.contains) == true }.map { at(29 - $0) })
+        }
+        XCTAssertEqual(Set(finding?.withDays ?? []), days([30, 60]))
+        XCTAssertEqual(Set(finding?.withoutDays ?? []), days([0, 15]))
+    }
+
+    func testFixedSplitFallsBackToMedian() {
+        for factor in [\DayRecord.activeMinutes, \DayRecord.sunlight] {
+            func split(_ values: [Double]) -> Finding? {
+                analyse(nights(factor, values) { $0 > 40 }).findings.first
+            }
+            let allAbove = split((31...50).map(Double.init))
+            XCTAssertEqual(allAbove?.splitValue, 40.5)
+            XCTAssertEqual(allAbove?.splitInclusive, false)
+
+            let high = (41...56).map(Double.init)
+            // Four days under 30 are too few for the fixed split: the median of the twenty.
+            let four = analyse(nights(factor, Array(repeating: 10, count: 4) + high) { $0 > 46.5 }).findings.first
+            XCTAssertEqual(four?.splitValue, 46.5)
+            let five = split(Array(repeating: 10, count: 5) + high)
+            XCTAssertEqual(five?.splitValue, 30)
+            XCTAssertEqual(five?.splitInclusive, true)
+        }
+    }
+
+    /// A night every day of the last `count`, 45 minutes of activity on every third day
+    /// and longer sleep after it.
+    private func activityLog(_ count: Int = 30) -> [DayRecord] {
+        (1...count).map { ago in
+            makeDay(ago) {
+                $0.activeMinutes = ago % 3 == 0 ? 45 : nil
+                $0.sleepMinutes = ago % 3 == 0 ? 460 : 400
+            }
+        }
+    }
+
+    func testDaysWithoutActivityCountAsInactive() {
+        // The oldest day (30 back) has an entry, so every gap is within a week of one.
+        let report = analyse(activityLog())
+        let finding = report.findings.first
+        XCTAssertEqual(finding?.factor, .activeMinutes)
+        XCTAssertEqual(finding?.withCount, 10)
+        XCTAssertEqual(finding?.withoutCount, 20)
+        XCTAssertEqual(finding?.withoutDays.contains(at(29)), true)
+        XCTAssertEqual(report.coverage.activity, 10)
+        XCTAssertEqual(report.coverage.restDays, 20)
+    }
+
+    func testRestDayLookBackIsBounded() {
+        func nightsFrom(_ ago: ClosedRange<Int>, activeOn: Set<Int>) -> InsightReport {
+            analyse(ago.map { ago in
+                makeDay(ago) {
+                    $0.activeMinutes = activeOn.contains(ago) ? 45 : nil
+                    $0.sleepMinutes = 420
+                }
+            }, periodDays: 30)
+        }
+        // Nothing before the first entry; after the last one (20 back), days 19...13.
+        XCTAssertEqual(nightsFrom(1...30, activeOn: [20]).coverage.restDays, 7)
+        XCTAssertEqual(nightsFrom(12...20, activeOn: [20]).coverage.restDays, 7)
+        XCTAssertEqual(nightsFrom(13...20, activeOn: [20]).coverage.restDays, 7)
+        XCTAssertEqual(nightsFrom(14...20, activeOn: [20]).coverage.restDays, 6)
+        // An entry just before the period reaches the period's first day.
+        let before = nightsFrom(30...31, activeOn: [31])
+        XCTAssertEqual(before.coverage.restDays, 1)
+        XCTAssertEqual(before.coverage.activity, 0)
+
+        let none = analyse(alcoholDays(with: 10, without: 14))
+        XCTAssertEqual(none.coverage.restDays, 0)
+        XCTAssertFalse(none.findings.contains { $0.factor == .activeMinutes })
+
+        // Missing sunlight is never filled.
+        let sunlight = analyse(nights(\.sunlight, (1...30).map { $0 % 3 == 0 ? 45 : nil }) { _ in true })
+        XCTAssertEqual(sunlight.coverage.sunlight, 10)
+        XCTAssertFalse(sunlight.findings.contains { $0.factor == .sunlight })
+    }
+
+    func testPendingActivityDayStaysUnknown() {
+        var log = activityLog()
+        XCTAssertNil(log[0].activeMinutes)
+        log[0].activityPending = true
+        let report = analyse(log)
+        XCTAssertEqual(report.coverage.restDays, 19)
+        let finding = report.findings.first
+        XCTAssertEqual(finding?.withoutCount, 19)
+        XCTAssertEqual(finding?.withDays.contains(log[0].day), false)
+        XCTAssertEqual(finding?.withoutDays.contains(log[0].day), false)
     }
 
     func testRankingCapAndCompanions() {
@@ -495,7 +639,20 @@ final class InsightTextTests: XCTestCase {
                                         typical: Double(14 * 60), drinkName: "Coke", drinkMinute: 21 * 60 + 10))
         XCTAssertEqual(line, "Coke at 9:10 pm; you usually have your last caffeine by 2 pm.")
 
+        var fixed = finding(.activeMinutes, .sleepMinutes, 40, split: 30)
+        fixed.splitInclusive = true
+        XCTAssertTrue(text.detail(fixed).hasPrefix("On days with at least 30 active minutes, "))
+
         let report = InsightReport(periodDays: 30, findings: [], status: .needsNights(6), coverage: Coverage())
+        func restLines(_ restDays: Int) -> [String] {
+            var with = report
+            with.coverage.restDays = restDays
+            return Array(text.coverage(with).dropFirst(text.coverage(report).count))
+        }
+        XCTAssertEqual(text.coverage(report).count, 5)
+        XCTAssertEqual(restLines(0), [])
+        XCTAssertEqual(restLines(1), ["1 day with no activity recorded is compared as a day without activity"])
+        XCTAssertEqual(restLines(3), ["3 days with no activity recorded are compared as days without activity"])
         XCTAssertEqual(text.status(report), "6 more nights to go")
         var one = report
         one.status = .needsNights(1)

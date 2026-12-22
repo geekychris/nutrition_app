@@ -11,6 +11,16 @@ enum InsightEngine {
     /// |phi| from which two factors count as usually occurring together.
     static let together = 0.7
     static let lateBedtimeMargin = 60.0
+    /// Active minutes from which a day counts as active: the common activity guideline
+    /// (150 minutes a week) as a daily amount. A median split mixes active and inactive days.
+    static let activeDayMinutes = 30.0
+    /// Minutes from which a day has had daylight. The entry screen offers none, 15, 30 and
+    /// 60 or more, too few values for a median to separate.
+    static let daylightMinutes = 30.0
+    /// There is no way to log a rest day, so a day with no activity counts as inactive when
+    /// activity was recorded this many days before it or fewer. Older than that, the log
+    /// may simply not be in use.
+    static let restDayLookBack = 7
 
     /// The days of the period: the `periodDays` days before `today`.
     static func period(_ days: [DayRecord], periodDays: Int, today: Date, calendar: Calendar) -> [DayRecord] {
@@ -21,7 +31,8 @@ enum InsightEngine {
 
     static func analyse(_ allDays: [DayRecord], periodDays: Int, today: Date, calendar: Calendar) -> InsightReport {
         let days = period(allDays, periodDays: periodDays, today: today, calendar: calendar)
-        let splits = Dictionary(uniqueKeysWithValues: InsightFactor.allCases.map { ($0, Split($0, days)) })
+        let (splitDays, restDays) = fillingRestDays(days, from: allDays, calendar: calendar)
+        let splits = Dictionary(uniqueKeysWithValues: InsightFactor.allCases.map { ($0, Split($0, splitDays)) })
 
         var candidates: [(finding: Finding, with: [Double], without: [Double], seed: UInt64)] = []
         var comparisons = 0
@@ -86,7 +97,8 @@ enum InsightEngine {
             activity: days.filter { $0.activeMinutes != nil }.count,
             sunlight: days.filter { $0.sunlight != nil }.count,
             stress: days.filter { $0.stress != nil }.count,
-            unknownCaffeine: days.filter(\.unknownCaffeine).count)
+            unknownCaffeine: days.filter(\.unknownCaffeine).count,
+            restDays: restDays)
 
         let nights = days.indices.filter { index in
             days[index].sleepMinutes != nil && InsightFactor.allCases.contains {
@@ -108,6 +120,25 @@ enum InsightEngine {
     }
 
     // MARK: - Splitting the days
+
+    /// The days with 0 active minutes on those taken to be rest days, for the activity
+    /// comparison only. A day with a suggestion waiting for review stays unknown.
+    private static func fillingRestDays(_ days: [DayRecord], from allDays: [DayRecord],
+                                        calendar: Calendar) -> (days: [DayRecord], restDays: Int) {
+        let recorded = Set(allDays.filter { $0.activeMinutes != nil }.map(\.day))
+        var restDays = 0
+        let filled = days.map { record in
+            guard record.activeMinutes == nil, !record.activityPending,
+                  (1...restDayLookBack).contains(where: {
+                      recorded.contains(InsightDays.day(record.day, adding: -$0, calendar: calendar))
+                  }) else { return record }
+            var record = record
+            record.activeMinutes = 0
+            restDays += 1
+            return record
+        }
+        return (filled, restDays)
+    }
 
     private struct Split {
         /// Per day: with/high, without/low, or unknown.
@@ -136,9 +167,9 @@ enum InsightEngine {
             case .lastMealSize:
                 self = Split.byMedian(days.map(\.lastMealCalories))
             case .activeMinutes:
-                self = Split.byMedian(days.map(\.activeMinutes))
+                self = Split.byThreshold(days.map(\.activeMinutes), InsightEngine.activeDayMinutes)
             case .sunlight:
-                self = Split.byMedian(days.map(\.sunlight))
+                self = Split.byThreshold(days.map(\.sunlight), InsightEngine.daylightMinutes)
             case .stress:
                 self = Split.byMedian(days.map(\.stress))
             }
@@ -148,6 +179,15 @@ enum InsightEngine {
             self.high = high
             self.value = value
             self.inclusive = inclusive
+        }
+
+        /// High from `threshold` up; by the median when either side would be too small.
+        private static func byThreshold(_ values: [Double?], _ threshold: Double) -> Split {
+            let known = values.compactMap { $0 }
+            let high = known.filter { $0 >= threshold }.count
+            guard high >= InsightEngine.minimumPerGroup,
+                  known.count - high >= InsightEngine.minimumPerGroup else { return byMedian(values) }
+            return Split(high: values.map { $0.map { $0 >= threshold } }, value: threshold, inclusive: true)
         }
 
         /// High or low by the median.
