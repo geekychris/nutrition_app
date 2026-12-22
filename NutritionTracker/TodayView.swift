@@ -11,6 +11,7 @@ struct TodayView: View {
     @ObservedObject private var settings = SettingsManager.shared
     @StateObject private var model = TodayViewModel(registeredKinds: WellbeingRegistry.standard.registeredKinds)
     @State private var editor: EditorSheet?
+    @State private var comparison: DayDifferenceView.Request?
 
     private let registry = WellbeingRegistry.standard
 
@@ -25,6 +26,7 @@ struct TodayView: View {
             List {
                 Section {
                     dayHeader
+                    comparisonButtons
                 }
 
                 if health.showsNothingFound {
@@ -81,6 +83,9 @@ struct TodayView: View {
         }
         .sheet(item: $editor, onDismiss: reload) { sheet in
             registry[sheet.kind]?.editor(sheet.request)
+        }
+        .sheet(item: $comparison) { request in
+            DayDifferenceView(request: request)
         }
         .alert("Something went wrong", isPresented: errorShown) {
             Button("OK", role: .cancel) {}
@@ -142,6 +147,29 @@ struct TodayView: View {
         if calendar.isDateInToday(model.day) { return "Today" }
         if calendar.isDateInYesterday(model.day) { return "Yesterday" }
         return model.day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+    }
+
+    // MARK: - What was different
+
+    @ViewBuilder
+    private var comparisonButtons: some View {
+        Button("What was different about this day?") {
+            comparison = DayDifferenceView.Request(day: model.day, isNight: false)
+        }
+        if let night = mainSleep {
+            Button("What was different before this night?") {
+                let day = InsightDays.factorDay(ofSleepStart: night.start, calendar: .current)
+                comparison = DayDifferenceView.Request(day: day, isNight: true)
+            }
+        }
+    }
+
+    /// The shown day's confirmed night; naps do not count.
+    private var mainSleep: SleepEntry? {
+        model.confirmed
+            .compactMap { $0.entry as? SleepEntry }
+            .filter { $0.asleepMinutes >= InsightDays.minimumMainSleep }
+            .max { $0.asleepMinutes < $1.asleepMinutes }
     }
 
     // MARK: - Suggestions

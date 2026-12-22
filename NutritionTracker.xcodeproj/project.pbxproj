@@ -95,6 +95,22 @@
 		5A0000000000000000000071 /* two-causes.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000071 /* two-causes.scenario.json */; };
 		5B0000000000000000000071 /* two-causes.scenario.json in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000071 /* two-causes.scenario.json */; };
 		5B0000000000000000000007 /* ScenarioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000007 /* ScenarioTests.swift */; };
+		8A0000000000000000000001 /* InsightModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000001 /* InsightModels.swift */; };
+		8A0000000000000000000002 /* InsightDays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000002 /* InsightDays.swift */; };
+		8A0000000000000000000003 /* InsightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000003 /* InsightEngine.swift */; };
+		8A0000000000000000000004 /* DayComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000004 /* DayComparison.swift */; };
+		8A0000000000000000000005 /* InsightText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000005 /* InsightText.swift */; };
+		8A0000000000000000000006 /* InsightLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000006 /* InsightLoader.swift */; };
+		8A0000000000000000000007 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000007 /* InsightsView.swift */; };
+		8A0000000000000000000008 /* DayDifferenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000008 /* DayDifferenceView.swift */; };
+		8B0000000000000000000001 /* InsightModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000001 /* InsightModels.swift */; };
+		8B0000000000000000000002 /* InsightDays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000002 /* InsightDays.swift */; };
+		8B0000000000000000000003 /* InsightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000003 /* InsightEngine.swift */; };
+		8B0000000000000000000004 /* DayComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000004 /* DayComparison.swift */; };
+		8B0000000000000000000005 /* InsightText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000005 /* InsightText.swift */; };
+		8B0000000000000000000006 /* InsightLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000006 /* InsightLoader.swift */; };
+		8B0000000000000000000009 /* InsightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000009 /* InsightTests.swift */; };
+		8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C000000000000000000000A /* InsightEvaluationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -160,6 +176,16 @@
 		5C0000000000000000000070 /* traveller.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "traveller.scenario.json"; sourceTree = "<group>"; };
 		5C0000000000000000000071 /* two-causes.scenario.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "two-causes.scenario.json"; sourceTree = "<group>"; };
 		5C0000000000000000000007 /* ScenarioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioTests.swift; sourceTree = "<group>"; };
+		8C0000000000000000000001 /* InsightModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightModels.swift; sourceTree = "<group>"; };
+		8C0000000000000000000002 /* InsightDays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightDays.swift; sourceTree = "<group>"; };
+		8C0000000000000000000003 /* InsightEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightEngine.swift; sourceTree = "<group>"; };
+		8C0000000000000000000004 /* DayComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayComparison.swift; sourceTree = "<group>"; };
+		8C0000000000000000000005 /* InsightText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightText.swift; sourceTree = "<group>"; };
+		8C0000000000000000000006 /* InsightLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightLoader.swift; sourceTree = "<group>"; };
+		8C0000000000000000000007 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		8C0000000000000000000008 /* DayDifferenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDifferenceView.swift; sourceTree = "<group>"; };
+		8C0000000000000000000009 /* InsightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightTests.swift; sourceTree = "<group>"; };
+		8C000000000000000000000A /* InsightEvaluationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightEvaluationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -227,6 +253,7 @@
 				BB000001000000000000000D /* WellbeingKind.swift */,
 				BB000001000000000000000E /* WellbeingSettings.swift */,
 				BB000001000000000000000F /* TodayViewModel.swift */,
+				8D0000000000000000000001 /* Insights */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
@@ -258,6 +285,8 @@
 				TT0000020000000000000004 /* TodayTests.swift */,
 				5C0000000000000000000007 /* ScenarioTests.swift */,
 				6C0000000000000000000006 /* HealthImportTests.swift */,
+				8C0000000000000000000009 /* InsightTests.swift */,
+				8C000000000000000000000A /* InsightEvaluationTests.swift */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -294,6 +323,21 @@
 				5C0000000000000000000071 /* two-causes.scenario.json */,
 			);
 			path = Scenarios;
+			sourceTree = "<group>";
+		};
+		8D0000000000000000000001 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				8C0000000000000000000001 /* InsightModels.swift */,
+				8C0000000000000000000002 /* InsightDays.swift */,
+				8C0000000000000000000003 /* InsightEngine.swift */,
+				8C0000000000000000000004 /* DayComparison.swift */,
+				8C0000000000000000000005 /* InsightText.swift */,
+				8C0000000000000000000006 /* InsightLoader.swift */,
+				8C0000000000000000000007 /* InsightsView.swift */,
+				8C0000000000000000000008 /* DayDifferenceView.swift */,
+			);
+			path = Insights;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -458,6 +502,14 @@
 				5A0000000000000000000004 /* ScenarioSession.swift in Sources */,
 				5A0000000000000000000005 /* ScenarioRootView.swift in Sources */,
 				5A0000000000000000000006 /* ScenarioLabView.swift in Sources */,
+				8A0000000000000000000001 /* InsightModels.swift in Sources */,
+				8A0000000000000000000002 /* InsightDays.swift in Sources */,
+				8A0000000000000000000003 /* InsightEngine.swift in Sources */,
+				8A0000000000000000000004 /* DayComparison.swift in Sources */,
+				8A0000000000000000000005 /* InsightText.swift in Sources */,
+				8A0000000000000000000006 /* InsightLoader.swift in Sources */,
+				8A0000000000000000000007 /* InsightsView.swift in Sources */,
+				8A0000000000000000000008 /* DayDifferenceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -487,6 +539,14 @@
 				6B0000000000000000000003 /* HealthMapping.swift in Sources */,
 				6B0000000000000000000004 /* HealthImporter.swift in Sources */,
 				6B0000000000000000000006 /* HealthImportTests.swift in Sources */,
+				8B0000000000000000000001 /* InsightModels.swift in Sources */,
+				8B0000000000000000000002 /* InsightDays.swift in Sources */,
+				8B0000000000000000000003 /* InsightEngine.swift in Sources */,
+				8B0000000000000000000004 /* DayComparison.swift in Sources */,
+				8B0000000000000000000005 /* InsightText.swift in Sources */,
+				8B0000000000000000000006 /* InsightLoader.swift in Sources */,
+				8B0000000000000000000009 /* InsightTests.swift in Sources */,
+				8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

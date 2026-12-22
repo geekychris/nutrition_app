@@ -17,6 +17,11 @@ struct ContentView: View {
                 .tabItem {
                     Label("Summary", systemImage: "chart.bar")
                 }
+
+            InsightsView()
+                .tabItem {
+                    Label("Insights", systemImage: "lightbulb")
+                }
             
             SettingsView()
                 .tabItem {
