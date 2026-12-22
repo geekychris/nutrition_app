@@ -1,0 +1,272 @@
+import SwiftUI
+import SwiftData
+
+/// The day at a glance: suggestions to accept, quick add, and what is logged.
+struct TodayView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var syncMonitor: SyncMonitor
+    @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
+    @ObservedObject private var settings = SettingsManager.shared
+    @StateObject private var model = TodayViewModel(registeredKinds: WellbeingRegistry.standard.registeredKinds)
+    @State private var editor: EditorSheet?
+
+    private let registry = WellbeingRegistry.standard
+
+    private struct EditorSheet: Identifiable {
+        let id = UUID()
+        let kind: WellbeingKind
+        let request: WellbeingEditorRequest
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    dayHeader
+                }
+
+                if !model.suggestions.isEmpty {
+                    Section("Suggestions") {
+                        ForEach(model.suggestions) { item in
+                            suggestionCard(item)
+                        }
+                        if model.showsConfirmAll {
+                            Button {
+                                model.confirmAll()
+                            } label: {
+                                Text("Confirm all")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityLabel("Confirm all suggestions")
+                        }
+                    }
+                }
+
+                if !model.quickAddKinds.isEmpty {
+                    Section("Quick add") {
+                        quickAddRow
+                    }
+                }
+
+                if !model.confirmed.isEmpty || model.mealTotal != nil {
+                    Section("Day so far") {
+                        ForEach(model.confirmed) { item in
+                            confirmedRow(item)
+                        }
+                        if let total = model.mealTotal {
+                            mealTotalRow(total)
+                        }
+                    }
+                }
+
+                if model.isEmpty {
+                    Text("Nothing here yet, and that's fine.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Today")
+        }
+        .sheet(item: $editor, onDismiss: reload) { sheet in
+            registry[sheet.kind]?.editor(sheet.request)
+        }
+        .alert("Something went wrong", isPresented: errorShown) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.errorMessage ?? "")
+        }
+        .onAppear(perform: reload)
+        .onChange(of: syncMonitor.refreshTrigger) { reload() }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { reload() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+            .receive(on: RunLoop.main)) { _ in reload() }
+    }
+
+    private func reload() {
+        model.reload(context: modelContext)
+    }
+
+    private var errorShown: Binding<Bool> {
+        Binding(get: { model.errorMessage != nil },
+                set: { if !$0 { model.errorMessage = nil } })
+    }
+
+    // MARK: - Day header
+
+    private var dayHeader: some View {
+        HStack {
+            Button {
+                model.goToPreviousDay()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Previous day")
+
+            Text(dayTitle)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+
+            Button {
+                model.goToNextDay()
+            } label: {
+                Image(systemName: "chevron.right")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.borderless)
+            .disabled(!model.canGoForward)
+            .accessibilityLabel("Next day")
+        }
+    }
+
+    private var dayTitle: String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(model.day) { return "Today" }
+        if calendar.isDateInYesterday(model.day) { return "Yesterday" }
+        return model.day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+    }
+
+    // MARK: - Suggestions
+
+    private func suggestionCard(_ item: WellbeingItem) -> some View {
+        let name = "\(item.kind.title), \(summary(of: item))"
+        return VStack(alignment: .leading, spacing: 12) {
+            Group {
+                if let card = registry[item.kind]?.card {
+                    card(item.entry)
+                } else {
+                    entryContent(item)
+                }
+            }
+            .accessibilityElement(children: .combine)
+
+            ViewThatFits(in: .horizontal) {
+                HStack { cardButtons(item, name: name) }
+                VStack(alignment: .leading) { cardButtons(item, name: name) }
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    @ViewBuilder
+    private func cardButtons(_ item: WellbeingItem, name: String) -> some View {
+        Button("Confirm") { model.confirm(item) }
+            .buttonStyle(.borderedProminent)
+            .accessibilityLabel("Confirm \(name)")
+        if model.canEdit(item.kind) {
+            Button("Edit") { edit(item) }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Edit \(name)")
+        }
+        Button("Dismiss") { model.dismiss(item) }
+            .buttonStyle(.bordered)
+            .accessibilityLabel("Dismiss \(name)")
+    }
+
+    // MARK: - Quick add
+
+    private var quickAddRow: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack { quickAddButtons }
+            VStack(alignment: .leading) { quickAddButtons }
+        }
+    }
+
+    private var quickAddButtons: some View {
+        ForEach(model.quickAddKinds) { kind in
+            Button {
+                editor = EditorSheet(kind: kind, request: .add(day: model.day))
+            } label: {
+                QuickAddLabel(kind: kind)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel("Add \(kind.title)")
+        }
+    }
+
+    // MARK: - Day so far
+
+    private func confirmedRow(_ item: WellbeingItem) -> some View {
+        Group {
+            if model.canEdit(item.kind) {
+                Button {
+                    edit(item)
+                } label: {
+                    entryContent(item)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(editRowLabel(item))
+            } else {
+                entryContent(item)
+                    .accessibilityElement(children: .combine)
+            }
+        }
+        .swipeActions {
+            Button(role: .destructive) {
+                model.delete(item)
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+
+    /// The label replaces the row's content, so it has to repeat the source too.
+    private func editRowLabel(_ item: WellbeingItem) -> String {
+        let source = item.entry.sourceName.isEmpty ? "" : ", from \(item.entry.sourceName)"
+        return "Edit \(item.kind.title), \(summary(of: item))\(source)"
+    }
+
+    private func mealTotalRow(_ total: NutritionInfo) -> some View {
+        let title = model.mealCount == 1 ? "1 meal" : "\(model.mealCount) meals"
+        let values = String(format: "C %.0fg · P %.0fg · %.0f kcal",
+                            total.carbohydrates, total.protein, total.calories)
+        return ViewThatFits(in: .horizontal) {
+            HStack {
+                Label(title, systemImage: "fork.knife")
+                Spacer()
+                Text(values).monospacedDigit()
+            }
+            VStack(alignment: .leading) {
+                Label(title, systemImage: "fork.knife")
+                Text(values).monospacedDigit()
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Shared
+
+    private func entryContent(_ item: WellbeingItem) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: item.kind.symbol)
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.kind.title)
+                    .font(.headline)
+                Text(summary(of: item))
+                if !item.entry.sourceName.isEmpty {
+                    Text("From \(item.entry.sourceName)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func summary(of item: WellbeingItem) -> String {
+        WellbeingKind.summary(of: item.entry, unit: settings.measurementUnit)
+    }
+
+    private func edit(_ item: WellbeingItem) {
+        editor = EditorSheet(kind: item.kind, request: .edit(item.entry))
+    }
+}

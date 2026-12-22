@@ -1,0 +1,191 @@
+import Foundation
+import SwiftData
+import Combine
+
+/// One well-being entry as the Today screen shows it.
+struct WellbeingItem: Identifiable {
+    let id: PersistentIdentifier
+    let kind: WellbeingKind
+    let entry: any WellbeingEntry
+    let time: Date
+
+    init(kind: WellbeingKind, entry: any WellbeingEntry, time: Date) {
+        self.id = entry.persistentModelID
+        self.kind = kind
+        self.entry = entry
+        self.time = time
+    }
+}
+
+/// State and actions of the Today screen. Meals are only ever read.
+@MainActor
+final class TodayViewModel: ObservableObject {
+    private let settings: WellbeingSettings
+    private let registeredKinds: Set<WellbeingKind>
+    private let calendar: Calendar
+    private let now: () -> Date
+    private let save: (ModelContext) throws -> Void
+    private var context: ModelContext?
+
+    /// The past day being looked at; nil follows today, also across midnight.
+    private var pinnedDay: Date?
+
+    /// Every entry of the day, of any status and kind.
+    @Published private var items: [WellbeingItem] = []
+    /// Nil when the day has no meals.
+    @Published private(set) var mealTotal: NutritionInfo?
+    @Published private(set) var mealCount = 0
+    @Published var errorMessage: String?
+
+    init(settings: WellbeingSettings = .shared,
+         registeredKinds: Set<WellbeingKind>,
+         calendar: Calendar = .current,
+         now: @escaping () -> Date = Date.init,
+         save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
+        self.settings = settings
+        self.registeredKinds = registeredKinds
+        self.calendar = calendar
+        self.now = now
+        self.save = save
+    }
+
+    // MARK: - Day
+
+    private var today: Date { calendar.startOfDay(for: now()) }
+
+    var day: Date { pinnedDay ?? today }
+
+    var canGoForward: Bool { day < today }
+
+    func goToPreviousDay() {
+        pinnedDay = calendar.date(byAdding: .day, value: -1, to: day)
+        reload()
+    }
+
+    func goToNextDay() {
+        guard canGoForward, let next = calendar.date(byAdding: .day, value: 1, to: day) else { return }
+        pinnedDay = next < today ? next : nil
+        reload()
+    }
+
+    // MARK: - Lists
+
+    private var visible: [WellbeingItem] {
+        items.filter { settings.isEnabled($0.kind) }
+    }
+
+    var suggestions: [WellbeingItem] {
+        visible.filter { $0.entry.status == .suggested }
+    }
+
+    var confirmed: [WellbeingItem] {
+        visible.filter { $0.entry.status == .confirmed }
+    }
+
+    var showsConfirmAll: Bool { suggestions.count >= 2 }
+
+    var quickAddKinds: [WellbeingKind] {
+        WellbeingKind.allCases.filter { registeredKinds.contains($0) && settings.isEnabled($0) }
+    }
+
+    func canEdit(_ kind: WellbeingKind) -> Bool {
+        registeredKinds.contains(kind)
+    }
+
+    var isEmpty: Bool {
+        suggestions.isEmpty && confirmed.isEmpty && mealTotal == nil
+    }
+
+    // MARK: - Loading
+
+    func reload(context: ModelContext) {
+        self.context = context
+        reload()
+    }
+
+    private func reload() {
+        guard let context else { return }
+        let store = WellbeingStore(context: context, calendar: calendar)
+        let from = day
+        let to = calendar.date(byAdding: .day, value: 1, to: from)!
+        do {
+            var loaded: [WellbeingItem] = []
+            loaded += try store.sleep(on: from).map { WellbeingItem(kind: .sleep, entry: $0, time: $0.end) }
+            loaded += try store.activities(on: from).map { WellbeingItem(kind: .activity, entry: $0, time: $0.start) }
+            loaded += try store.sunlight(on: from).map { WellbeingItem(kind: .sunlight, entry: $0, time: $0.day) }
+            loaded += try store.stress(on: from).map { WellbeingItem(kind: .stress, entry: $0, time: $0.day) }
+            loaded += try store.measurements(on: from).map { WellbeingItem(kind: .body, entry: $0, time: $0.timestamp) }
+
+            let meals = try context.fetch(FetchDescriptor<Meal>(
+                predicate: #Predicate { $0.timestamp >= from && $0.timestamp < to }))
+
+            let order = WellbeingKind.allCases
+            items = loaded.sorted {
+                (order.firstIndex(of: $0.kind)!, $0.time) < (order.firstIndex(of: $1.kind)!, $1.time)
+            }
+            mealCount = meals.count
+            mealTotal = meals.isEmpty ? nil : meals.reduce(NutritionInfo.zero) { $0 + $1.totalNutrition }
+        } catch {
+            // Never leave another day's entries under this day's title
+            items = []
+            mealCount = 0
+            mealTotal = nil
+            errorMessage = "Could not load this day: \(error.localizedDescription)"
+        }
+    }
+
+    // MARK: - Actions
+
+    func confirm(_ item: WellbeingItem) {
+        setStatus(.confirmed, of: [item])
+    }
+
+    func dismiss(_ item: WellbeingItem) {
+        setStatus(.dismissed, of: [item])
+    }
+
+    /// Confirms what is on screen only: hidden kinds and other days stay as they are.
+    func confirmAll() {
+        setStatus(.confirmed, of: suggestions)
+    }
+
+    /// An imported entry is kept as dismissed, so a later import cannot suggest it again.
+    func delete(_ item: WellbeingItem) {
+        guard item.entry.externalID.isEmpty else {
+            dismiss(item)
+            return
+        }
+        guard let context else { return }
+        // Drop it first: a deleted model must not be read by the screen
+        items.removeAll { $0.id == item.id }
+        // A context of its own: a delete that fails to save cannot be undone, and
+        // left pending in the shared one the next meal save would commit it.
+        let scratch = ModelContext(context.container)
+        scratch.autosaveEnabled = false
+        scratch.delete(scratch.model(for: item.id))
+        do {
+            try save(scratch)
+        } catch {
+            errorMessage = "Could not delete the entry: \(error.localizedDescription)"
+        }
+        reload()
+    }
+
+    private func setStatus(_ status: EntryStatus, of targets: [WellbeingItem]) {
+        guard let context else { return }
+        let previous = targets.map { $0.entry.statusRaw }
+        for item in targets {
+            item.entry.status = status
+        }
+        do {
+            try save(context)
+        } catch {
+            // No rollback: the context is shared with meals
+            for (item, raw) in zip(targets, previous) {
+                item.entry.statusRaw = raw
+            }
+            errorMessage = "Could not save: \(error.localizedDescription)"
+        }
+        reload()
+    }
+}
