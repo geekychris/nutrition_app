@@ -7,26 +7,29 @@ struct FoodTemplate: Identifiable, Hashable {
     var category: String
 }
 
-struct DrinkTemplate: Identifiable, Hashable {
-    var id = UUID()
-    var name: String
-    var nutritionPer100ml: NutritionInfo
-    var category: String
-    var isAlcoholic: Bool
-    let caffeineMgPer100ml: Double?  // nil = unknown, 0 = none
-    
-    func caffeineMg(forVolumeMl ml: Double) -> Double? {
-        caffeineMgPer100ml.map { $0 * ml / 100 }
-    }
-}
-
 class NutritionDatabase {
     static let shared = NutritionDatabase()
     
     let foods: [FoodTemplate]
     
-    init() {
+    let drinks: [DrinkTemplate]
+    
+    /// `bundle` holds DRINKS.csv: by default the one this class is in, which is the app,
+    /// or the test bundle in the unit tests (they have no host app).
+    init(bundle: Bundle = Bundle(for: NutritionDatabase.self)) {
         self.foods = NutritionDatabase.loadFoodsFromCSV()
+        self.drinks = NutritionDatabase.loadDrinks(from: bundle)
+    }
+    
+    private static func loadDrinks(from bundle: Bundle) -> [DrinkTemplate] {
+        guard let url = bundle.url(forResource: "DRINKS", withExtension: "csv"),
+              let csv = try? String(contentsOf: url, encoding: .utf8) else {
+            print("Error: Could not read DRINKS.csv")
+            return []
+        }
+        let result = DrinkCatalog.parse(csv)
+        result.errors.forEach { print("Warning: DRINKS.csv \($0)") }
+        return result.drinks
     }
     
     private static func loadFoodsFromCSV() -> [FoodTemplate] {
@@ -121,7 +124,7 @@ class NutritionDatabase {
         return loadedFoods
     }
     
-    private static func parseCSVRow(_ row: String) -> [String] {
+    static func parseCSVRow(_ row: String) -> [String] {
         var columns: [String] = []
         var currentColumn = ""
         var insideQuotes = false
@@ -253,42 +256,6 @@ class NutritionDatabase {
         ]
     }
     
-    let drinks: [DrinkTemplate] = [
-        // Non-Alcoholic
-        DrinkTemplate(name: "Water", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 0), category: "Water", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Coffee (Black)", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0.1, calories: 1), category: "Coffee", isAlcoholic: false, caffeineMgPer100ml: 40),
-        DrinkTemplate(name: "Tea (Unsweetened)", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 1), category: "Tea", isAlcoholic: false, caffeineMgPer100ml: 20),
-        DrinkTemplate(name: "Orange Juice", nutritionPer100ml: NutritionInfo(carbohydrates: 10.4, protein: 0.7, calories: 45), category: "Juice", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Apple Juice", nutritionPer100ml: NutritionInfo(carbohydrates: 11.3, protein: 0.1, calories: 46), category: "Juice", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Milk (Whole)", nutritionPer100ml: NutritionInfo(carbohydrates: 5.0, protein: 3.3, calories: 61), category: "Dairy", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Milk (Skim)", nutritionPer100ml: NutritionInfo(carbohydrates: 5.0, protein: 3.4, calories: 34), category: "Dairy", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Almond Milk (Unsweetened)", nutritionPer100ml: NutritionInfo(carbohydrates: 0.3, protein: 0.4, calories: 13), category: "Dairy", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Coca-Cola", nutritionPer100ml: NutritionInfo(carbohydrates: 10.6, protein: 0, calories: 42), category: "Soda", isAlcoholic: false, caffeineMgPer100ml: 10),
-        DrinkTemplate(name: "Sprite", nutritionPer100ml: NutritionInfo(carbohydrates: 10.0, protein: 0, calories: 40), category: "Soda", isAlcoholic: false, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Protein Shake", nutritionPer100ml: NutritionInfo(carbohydrates: 5.0, protein: 8.0, calories: 70), category: "Protein", isAlcoholic: false, caffeineMgPer100ml: nil),
-        
-        // Caffeine values are approximate, checked against USDA FoodData Central where possible.
-        DrinkTemplate(name: "Espresso", nutritionPer100ml: NutritionInfo(carbohydrates: 1.7, protein: 0.1, calories: 9), category: "Coffee", isAlcoholic: false, caffeineMgPer100ml: 210),
-        DrinkTemplate(name: "Latte", nutritionPer100ml: NutritionInfo(carbohydrates: 4.3, protein: 2.8, calories: 43), category: "Coffee", isAlcoholic: false, caffeineMgPer100ml: 36),
-        DrinkTemplate(name: "Decaf Coffee", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0.1, calories: 1), category: "Coffee", isAlcoholic: false, caffeineMgPer100ml: 1),
-        DrinkTemplate(name: "Green Tea", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 1), category: "Tea", isAlcoholic: false, caffeineMgPer100ml: 12),
-        DrinkTemplate(name: "Diet Cola", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 0), category: "Soda", isAlcoholic: false, caffeineMgPer100ml: 13),
-        DrinkTemplate(name: "Energy Drink", nutritionPer100ml: NutritionInfo(carbohydrates: 11, protein: 0, calories: 45), category: "Energy", isAlcoholic: false, caffeineMgPer100ml: 32),
-        
-        // Alcoholic
-        DrinkTemplate(name: "Beer (Regular)", nutritionPer100ml: NutritionInfo(carbohydrates: 3.6, protein: 0.5, calories: 43), category: "Beer", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Beer (Light)", nutritionPer100ml: NutritionInfo(carbohydrates: 2.0, protein: 0.3, calories: 29), category: "Beer", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Wine (Red)", nutritionPer100ml: NutritionInfo(carbohydrates: 2.6, protein: 0.1, calories: 85), category: "Wine", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Wine (White)", nutritionPer100ml: NutritionInfo(carbohydrates: 2.6, protein: 0.1, calories: 82), category: "Wine", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Vodka", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 231), category: "Spirits", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Whiskey", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 250), category: "Spirits", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Rum", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 231), category: "Spirits", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Gin", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 263), category: "Spirits", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Tequila", nutritionPer100ml: NutritionInfo(carbohydrates: 0, protein: 0, calories: 231), category: "Spirits", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Margarita", nutritionPer100ml: NutritionInfo(carbohydrates: 7.0, protein: 0, calories: 153), category: "Cocktail", isAlcoholic: true, caffeineMgPer100ml: 0),
-        DrinkTemplate(name: "Mojito", nutritionPer100ml: NutritionInfo(carbohydrates: 10.0, protein: 0, calories: 143), category: "Cocktail", isAlcoholic: true, caffeineMgPer100ml: 0),
-    ]
-    
     func searchFoods(_ query: String) -> [FoodTemplate] {
         if query.isEmpty {
             return foods
@@ -296,10 +263,8 @@ class NutritionDatabase {
         return foods.filter { $0.name.localizedCaseInsensitiveContains(query) }
     }
     
-    func searchDrinks(_ query: String) -> [DrinkTemplate] {
-        if query.isEmpty {
-            return drinks
-        }
-        return drinks.filter { $0.name.localizedCaseInsensitiveContains(query) }
+    /// `extra` holds the user's saved drinks.
+    func searchDrinks(_ query: String, extra: [DrinkTemplate] = []) -> [DrinkTemplate] {
+        DrinkCatalog.search(query, in: extra + drinks)
     }
 }

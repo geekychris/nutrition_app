@@ -81,11 +81,19 @@ if [ -z "$IPHONE" ]; then
 fi
 echo "scheme=$SCHEME destination=id=$IPHONE"
 
+# XCODE_TESTS: unit (default), ui (UI tests only) or all.
+case "${XCODE_TESTS:-unit}" in
+  unit) TEST_SCOPE=-skip-testing:NutritionTrackerUITests ;;
+  ui) TEST_SCOPE=-only-testing:NutritionTrackerUITests ;;
+  all) TEST_SCOPE="" ;;
+  *) echo "XCODE_TESTS must be unit, ui or all" >&2; exit 2 ;;
+esac
+
 mkdir -p build
 xcodebuild -project NutritionTracker.xcodeproj -scheme "$SCHEME" \
   -destination "id=$IPHONE" -derivedDataPath build/DerivedData \
   -resultBundlePath "build/test-$(date +%s).xcresult" \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" test 2>&1 | tee build/xcodebuild.log
+  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" test ${TEST_SCOPE:+"$TEST_SCOPE"} 2>&1 | tee build/xcodebuild.log
 
 # The Scenario Lab is debug only: build Release too and check that none of it ships.
 xcodebuild -project NutritionTracker.xcodeproj -scheme "$SCHEME" -configuration Release \
