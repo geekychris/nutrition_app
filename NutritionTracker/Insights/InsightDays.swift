@@ -6,6 +6,8 @@ struct DayRecord: Codable, Equatable, Sendable {
     var day: Date
 
     var hasIntake = false
+    /// Any meal, a photo with nothing filled in included.
+    var hasMeal = false
     var unknownCaffeine = false
     var lateCaffeine: Bool?
     var caffeineTotal: Double?
@@ -58,7 +60,11 @@ enum InsightDays {
         var windows: [(from: Date, to: Date, day: Date)] = []
         var previousEnd = Date.distantPast
         for (day, sleep) in nights.sorted(by: { $0.value.start < $1.value.start }) {
-            let from = max(previousEnd, sleep.start.addingTimeInterval(-24 * 3600))
+            var from = max(previousEnd, sleep.start.addingTimeInterval(-24 * 3600))
+            // Without the night before, do not reach back into the previous day.
+            if nights[InsightDays.day(day, adding: -1, calendar: calendar)] == nil {
+                from = max(from, calendar.date(bySettingHour: 5, minute: 0, second: 0, of: day)!)
+            }
             if from < sleep.start { windows.append((from, sleep.start, day)) }
             previousEnd = max(previousEnd, sleep.end)
         }
@@ -92,7 +98,7 @@ enum InsightDays {
             if meal.hasFood { update(day) { $0.hasIntake = true } }
             // A drink on its own is not a meal; a photo with nothing filled in is.
             if meal.hasFood || meal.drinks.isEmpty {
-                update(day) { _ in }
+                update(day) { $0.hasMeal = true }
                 if lastMeals[day].map({ $0.time < meal.time }) ?? true { lastMeals[day] = meal }
             }
             for drink in meal.drinks {

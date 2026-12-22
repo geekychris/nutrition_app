@@ -81,7 +81,7 @@ enum InsightEngine {
         }
 
         let coverage = Coverage(
-            meals: days.filter(\.hasIntake).count,
+            meals: days.filter { $0.hasIntake || $0.hasMeal }.count,
             sleep: days.filter { $0.sleepMinutes != nil }.count,
             activity: days.filter { $0.activeMinutes != nil }.count,
             sunlight: days.filter { $0.sunlight != nil }.count,

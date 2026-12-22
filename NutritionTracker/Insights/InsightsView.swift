@@ -1,22 +1,22 @@
 import SwiftUI
 import SwiftData
+import CoreData
 
 /// What has tended to go with better and worse nights over the last weeks.
 struct InsightsView: View {
     @Environment(\.modelContext) private var modelContext
-    @EnvironmentObject private var syncMonitor: SyncMonitor
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
     @State private var periodDays = 30
     @State private var report: InsightReport?
     @State private var errorMessage: String?
-    @State private var appearances = 0
+    @State private var refreshes = 0
 
     private let text = InsightText()
 
     private struct Request: Hashable {
         let periodDays: Int
-        let refresh: Int
-        let appearances: Int
+        let refreshes: Int
         let disabled: Set<WellbeingKind>
     }
 
@@ -42,9 +42,17 @@ struct InsightsView: View {
             }
             .navigationTitle("Insights")
         }
-        .onAppear { appearances += 1 }
-        .task(id: Request(periodDays: periodDays, refresh: syncMonitor.refreshTrigger,
-                          appearances: appearances, disabled: wellbeingSettings.disabled)) {
+        // Reading the whole store is not free: only when shown again or when data arrives,
+        // not on every tick of SyncMonitor.
+        .onAppear { refreshes += 1 }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { refreshes += 1 }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+            .debounce(for: .seconds(1), scheduler: RunLoop.main)) { _ in
+            refreshes += 1
+        }
+        .task(id: Request(periodDays: periodDays, refreshes: refreshes, disabled: wellbeingSettings.disabled)) {
             await reload()
         }
     }

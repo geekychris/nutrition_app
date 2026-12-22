@@ -128,6 +128,25 @@ final class InsightDayTests: XCTestCase {
         XCTAssertNil(photoOnly?.caffeineTotal, "a photo is not a logged food or drink")
     }
 
+    func testMissingPreviousNightNeverGivesTimesBeforeTheDay() {
+        // No sleep for the 9th: its late coffee and food must not move to the 10th.
+        let days = byDay(InsightInput(
+            meals: [MealEvent(time: at(9, 23, 50), foodCalories: 300, drinks: [coffee(at(9, 23, 50))])],
+            sleeps: [night(at(10, 23, 45))]))
+        XCTAssertEqual(days[at(9)]?.lastCaffeineMinute, 23 * 60 + 50)
+        XCTAssertEqual(days[at(9)]?.lastMealMinute, 23 * 60 + 50)
+        XCTAssertEqual(days[at(9)]?.lateCaffeine, true)
+        XCTAssertEqual(days[at(10)]?.sleepMinutes, 420)
+        XCTAssertNil(days[at(10)]?.lastMealMinute)
+    }
+
+    func testPhotoOnlyMealCountsAsALoggedMeal() {
+        let input = InsightInput(meals: [MealEvent(time: at(10, 12), foodCalories: nil)])
+        let report = InsightEngine.analyse(InsightDays.build(input, calendar: utc),
+                                           periodDays: 30, today: today, calendar: utc)
+        XCTAssertEqual(report.coverage.meals, 1)
+    }
+
     @MainActor
     func testOnlyConfirmedAndEnabledEntries() throws {
         let container = try WellbeingContainerFactory.make(inMemory: true)
@@ -382,6 +401,52 @@ final class DayComparisonTests: XCTestCase {
         meal.lastMealCalories = 700
         guard case .differences = compare(earlier + [meal]) else { return XCTFail("700 is 40% more") }
     }
+
+    func testUnfinishedDayListsOnlyWhatCannotBeUndone() {
+        let earlier = (2...29).map { typical($0) }
+        func unfinished(_ day: DayRecord) -> DayComparisonResult {
+            DayComparison.compare(day: at(29), days: earlier + [day], calendar: utc, inProgress: true)
+        }
+
+        // Only breakfast so far: nothing that has yet to happen is a difference.
+        let breakfast = makeDay(1) {
+            $0.caffeineTotal = 0
+            $0.lastCaffeineMinute = 8 * 60
+            $0.alcoholCount = 0
+            $0.lastMealMinute = 8 * 60
+            $0.lastMealCalories = 100
+            $0.activeMinutes = 0
+        }
+        XCTAssertEqual(unfinished(breakfast), .nothingStoodOut)
+
+        // A big breakfast is not yet the last meal.
+        var big = breakfast
+        big.lastMealCalories = 1500
+        XCTAssertEqual(unfinished(big), .nothingStoodOut)
+
+        var day = breakfast
+        day.lastCaffeineMinute = 21 * 60
+        day.alcoholCount = 2
+        day.stress = 4
+        guard case .differences(let found) = unfinished(day) else { return XCTFail("expected differences") }
+        XCTAssertEqual(found.map(\.factor), [.lateCaffeine, .alcohol, .stress])
+
+        // Stress is how the day is now, so lower counts too.
+        var calm = breakfast
+        calm.stress = 1
+        guard case .differences(let lower) = unfinished(calm) else { return XCTFail("expected lower stress") }
+        XCTAssertEqual(lower.map(\.factor), [.stress])
+    }
+
+    func testDayIsInProgressUntilFiveTheNextMorning() {
+        func inProgress(_ day: Int, now: Date) -> Bool {
+            DayComparison.isInProgress(day: at(day), now: now, calendar: utc)
+        }
+        XCTAssertTrue(inProgress(10, now: at(10, 12)))
+        XCTAssertTrue(inProgress(10, now: at(11, 4, 59)))
+        XCTAssertFalse(inProgress(10, now: at(11, 5)))
+        XCTAssertFalse(inProgress(9, now: at(10, 12)))
+    }
 }
 
 final class InsightTextTests: XCTestCase {
@@ -392,6 +457,17 @@ final class InsightTextTests: XCTestCase {
         Finding(factor: factor, outcome: outcome, difference: difference,
                 withDays: Array(repeating: today, count: 9), withoutDays: Array(repeating: today, count: 17),
                 splitValue: split, companions: companions)
+    }
+
+    func testTwentyFourHourClockTimes() {
+        for identifier in ["en_GB", "en_US@hours=h23", "de_DE"] {
+            let text = InsightText(locale: Locale(identifier: identifier), calendar: utc)
+            let card = text.detail(finding(.lateCaffeine, .sleepMinutes, -40))
+            XCTAssertTrue(card.hasPrefix("On days with caffeine after 15:00,"), "\(identifier): \(card)")
+            let line = text.line(Difference(factor: .lateCaffeine, value: Double(21 * 60 + 10),
+                                            typical: Double(14 * 60), drinkName: "Coke", drinkMinute: 21 * 60 + 10))
+            XCTAssertEqual(line, "Coke at 21:10; you usually have your last caffeine by 14:00.", identifier)
+        }
     }
 
     func testDisplayText() {

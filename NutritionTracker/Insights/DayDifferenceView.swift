@@ -56,11 +56,16 @@ struct DayDifferenceView: View {
 
     private var header: String {
         let date = request.day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
-        let soFar = Calendar.current.isDateInToday(request.day) ? " so far" : ""
+        let soFar = isInProgress ? " so far" : ""
         return (request.isNight ? "Before the night after \(date)" : date) + soFar
     }
 
+    private var isInProgress: Bool {
+        DayComparison.isInProgress(day: request.day, now: Date(), calendar: .current)
+    }
+
     private func load() async {
+        let inProgress = isInProgress
         let container = modelContext.container
         let disabled = WellbeingSettings.shared.disabled
         let day = request.day
@@ -69,7 +74,7 @@ struct DayDifferenceView: View {
             result = try await Task.detached(priority: .userInitiated) {
                 let input = try InsightLoader.load(container: container, disabled: disabled, calendar: calendar)
                 let days = InsightDays.build(input, calendar: calendar)
-                return DayComparison.compare(day: day, days: days, calendar: calendar)
+                return DayComparison.compare(day: day, days: days, calendar: calendar, inProgress: inProgress)
             }.value
         } catch {
             errorMessage = "Could not read your data: \(error.localizedDescription)"

@@ -6,7 +6,16 @@ enum DayComparison {
     static let minimumHistory = 7
     static let maximumDifferences = 3
 
-    static func compare(day: Date, days: [DayRecord], calendar: Calendar) -> DayComparisonResult {
+    /// Whether more can still be logged for `day`: until 05:00 the next morning, as in
+    /// `InsightDays` when there is no night to end the day.
+    static func isInProgress(day: Date, now: Date, calendar: Calendar) -> Bool {
+        calendar.startOfDay(for: now.addingTimeInterval(-5 * 3600)) <= calendar.startOfDay(for: day)
+    }
+
+    /// With `inProgress`, the day is not over: only what the rest of it cannot undo is
+    /// listed (more, or later, than typical; stress as it is now).
+    static func compare(day: Date, days: [DayRecord], calendar: Calendar,
+                        inProgress: Bool = false) -> DayComparisonResult {
         let target = calendar.startOfDay(for: day)
         let start = InsightDays.day(target, adding: -historyDays, calendar: calendar)
         let history = days.filter { $0.day >= start && $0.day < target }
@@ -24,6 +33,10 @@ enum DayComparison {
             hasHistory = true
             guard let value = read(record) else { return }
             compared = true
+            if inProgress, factor != .stress {
+                // Less or earlier may only mean "not yet", and another meal may follow.
+                guard factor != .lastMealSize, value > typical else { return }
+            }
             let size = abs(value - typical)
             guard size >= threshold, size >= share * typical else { return }
             found.append((Difference(factor: factor, value: value, typical: typical,

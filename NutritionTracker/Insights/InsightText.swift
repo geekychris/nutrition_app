@@ -196,7 +196,10 @@ struct InsightText {
         formatter.locale = locale
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
-        formatter.setLocalizedDateFormatFromTemplate(minute % 60 == 0 ? "j" : "jmm")
+        // A 24-hour clock needs the minutes: a bare "15" does not read as a time.
+        let hourPattern = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale) ?? ""
+        let is24Hour = hourPattern.contains("H") || hourPattern.contains("k")
+        formatter.setLocalizedDateFormatFromTemplate(minute % 60 == 0 && !is24Hour ? "j" : "jmm")
         if locale.identifier.hasPrefix("en") {
             formatter.amSymbol = "am"
             formatter.pmSymbol = "pm"
