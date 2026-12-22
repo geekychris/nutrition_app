@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var settings = SettingsManager.shared
+    @ObservedObject private var wellbeing = WellbeingSettings.shared
     
     var body: some View {
         NavigationView {
@@ -39,6 +40,22 @@ struct SettingsView: View {
                         .font(.caption)
                 }
                 
+                Section {
+                    ForEach(WellbeingKind.allCases) { kind in
+                        Toggle(isOn: Binding(
+                            get: { wellbeing.isEnabled(kind) },
+                            set: { wellbeing.setEnabled($0, for: kind) }
+                        )) {
+                            Label(kind.title, systemImage: kind.symbol)
+                        }
+                    }
+                } header: {
+                    Text("Well-being")
+                } footer: {
+                    Text("Kinds you turn off are hidden. Your entries are kept.")
+                        .font(.caption)
+                }
+
                 Section {
                     SecureField("API key (optional)", text: $settings.usdaAPIKey)
                         .textInputAutocapitalization(.never)

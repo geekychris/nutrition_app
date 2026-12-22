@@ -18,7 +18,7 @@ Nutrition Tracker is an iOS app designed to help you track your daily food and d
 
 ### Main Interface
 
-The app has two main tabs:
+The app opens on the **Today** tab. Its other main tabs include:
 
 1. **Meals Tab** (fork.knife icon): View and manage your recorded meals
 2. **Summary Tab** (chart.bar icon): View daily and weekly nutrition summaries
@@ -27,6 +27,16 @@ The app has two main tabs:
 ![img.png](doc_images/img.png)
 ![img_3.png](doc_images/img_3.png)
 ## Using the App
+
+### Today
+
+The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is mandatory.
+
+- **Suggestions**: entries the app already knows about appear as cards. Tap **Confirm** to accept one, or **Dismiss** to hide it. With two or more, **Confirm all** accepts everything shown. **Edit** and the **Quick add** buttons appear for kinds that have an editor (none yet).
+- **Day so far**: your confirmed entries and the day's meal totals. Swipe an entry to delete it; tap it to edit it when an editor is available. Meals are edited on the Meals tab.
+- **Other days**: use the arrows at the top to go back and forward, up to today.
+- **Deleting imported entries**: an entry that came from another source is hidden rather than removed, so it is not suggested again. Entries without an external source are removed for good.
+- **Turning kinds off**: under **Settings > Well-being** you can switch off Sleep, Activity, Sunlight, Stress or Body. Kinds that are off are hidden; your entries are kept.
 
 ### Recording a Meal
 
