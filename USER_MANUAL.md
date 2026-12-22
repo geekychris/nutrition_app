@@ -81,7 +81,7 @@ The app includes foods in these categories:
 5. Check the one-line summary, for example "Grande Oat Latte · … kcal · … mg caffeine", and the drink's time.
 6. **Tap "Save"**.
 
-The numbers are hidden unless you tap **Edit**. Picking another serving after changing a number recalculates from the drink's values. A changed drink that you saved in a meal comes back that way under Recent. The star marks a favorite.
+The numbers are hidden unless you tap **Edit**. Picking another serving after changing a number recalculates from the drink's values. A changed drink that you saved in a meal comes back that way under Recent. The star marks a favorite, which keeps the numbers you had when you starred it or last added it.
 
 #### Online search and your own drinks
 
@@ -92,7 +92,7 @@ The numbers are hidden unless you tap **Edit**. Picking another serving after ch
 
 #### Drink Database Categories
 
-The app includes several hundred drinks: coffee-shop drinks by milk, teas, sodas, energy and sports drinks, juices and smoothies, milks and plant milks, protein shakes, kombucha, water, beers, wines, spirits, cocktails and hard seltzer. Values are per 100 ml and come from USDA FoodData Central, one brand label, the app's earlier list, or stated estimates.
+The app includes several hundred drinks: coffee-shop drinks by milk, teas, sodas, energy and sports drinks, juices and smoothies, milks and plant milks, protein shakes, kombucha, water, beers, wines, spirits, cocktails and hard seltzer. Values are per 100 ml and come from USDA FoodData Central, a retailer's product listing (Celsius), the app's earlier list, or stated estimates (for example craft beer styles, matcha and cold brew).
 
 ### Saving a Meal
 

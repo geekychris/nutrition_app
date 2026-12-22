@@ -98,16 +98,24 @@ final class DrinkLibrary: ObservableObject {
         }
     }
 
-    /// Remembers the serving of a favorite that was added to a meal.
-    func recordUse(_ name: String, volumeMl: Double, servingLabel: String?) {
+    /// Remembers the serving and numbers of a favorite that was added to a meal.
+    func recordUse(_ name: String, volumeMl: Double, servingLabel: String?,
+                   template: DrinkTemplate? = nil) {
         guard let index = favoriteIndex(name) else { return }
-        favorites[index].volumeMl = volumeMl
-        favorites[index].servingLabel = servingLabel
+        var favorite = favorites[index]
+        favorite.volumeMl = volumeMl
+        favorite.servingLabel = servingLabel
+        if let template {
+            favorite.template = template
+        }
+        favorites[index] = favorite
     }
 
     /// The current version of a drink, so data fixes reach old favorites.
+    /// Numbers the user edited are kept.
     func current(_ snapshot: DrinkTemplate, catalog: [DrinkTemplate]) -> DrinkTemplate {
-        saved.first { $0.name == snapshot.name } ?? catalog.first { $0.name == snapshot.name } ?? snapshot
+        if snapshot.userEdited == true { return snapshot }
+        return saved.first { $0.name == snapshot.name } ?? catalog.first { $0.name == snapshot.name } ?? snapshot
     }
 
     /// Saves to My Drinks, replacing one of the same name. A bundled drink's name gets " (saved)".

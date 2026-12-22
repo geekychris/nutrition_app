@@ -258,7 +258,10 @@ struct USDADrinkHit: Decodable {
             servings.append(Serving(label: "Serving", ml: size))
         }
         for measure in (foodMeasures ?? []).sorted(by: { ($0.rank ?? 0) < ($1.rank ?? 0) }) {
+            // FNDDS ranks "1 fl oz" first for most drinks. It is a unit, not a serving, and the
+            // first serving is the one preselected.
             guard let label = measure.disseminationText, label != "Quantity not specified",
+                  !label.hasPrefix("1 fl oz"),
                   let grams = measure.gramWeight, grams > 0 else { continue }
             servings.append(Serving(label: label, ml: grams))
         }

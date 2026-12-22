@@ -145,6 +145,7 @@ extension DrinkTemplate {
                                                    calories: drink.calories * ratio)
         template.caffeineMgPer100ml = drink.caffeineMg.map { $0 * ratio }
         template.alcoholicOverride = drink.isAlcoholic
+        template.userEdited = true
         return template
     }
 }

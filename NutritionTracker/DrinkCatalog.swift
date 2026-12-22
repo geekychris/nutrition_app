@@ -18,6 +18,8 @@ struct DrinkTemplate: Identifiable, Hashable, Codable {
     var servings: [Serving] = []
     var source: String = ""
     var alcoholicOverride: Bool? = nil
+    /// The numbers are what the user recorded, so a catalog drink of the same name must not replace them.
+    var userEdited: Bool? = nil
 
     var id: String { name }
 
@@ -161,7 +163,11 @@ enum DrinkCatalog {
                 || (compactPrefix && joined.dropFirst().contains(where: { $0.hasPrefix(compact) })) { return 3 }
             let allWords = names.flatMap { $0 }
             let everyToken = tokens.allSatisfy { token in
-                allWords.contains { $0.hasPrefix(token) || (token.count >= 4 && $0.contains(token)) }
+                // "lattes" finds "latte".
+                let singular = token.count >= 4 && token.hasSuffix("s") ? String(token.dropLast()) : token
+                return allWords.contains {
+                    $0.hasPrefix(token) || $0 == singular || (token.count >= 4 && $0.contains(token))
+                }
             }
             return everyToken ? 4 : nil
         }

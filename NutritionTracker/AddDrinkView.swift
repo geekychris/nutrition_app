@@ -33,18 +33,19 @@ struct AddDrinkView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
+            // Once per render: it matches up to 200 saved drinks against the catalog.
+            let recents = recents
             List {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty {
-                    browseSections
+                    browseSections(recents)
+                    otherWays
                 } else {
+                    // Above the matches, which can be long enough to bury them.
+                    otherWays
                     Section {
-                        ForEach(NutritionDatabase.shared.searchDrinks(query, extra: library.saved)) { row($0) }
-                    }
-                }
-                Section {
-                    Button("Custom drink") { path.append(.custom(query)) }
-                    Button(query.isEmpty ? "Search online" : "Search online for \"\(query)\"") {
-                        path.append(.online(query))
+                        ForEach(NutritionDatabase.shared.searchDrinks(query, extra: library.saved)) {
+                            row($0, recents: recents)
+                        }
                     }
                 }
             }
@@ -68,23 +69,27 @@ struct AddDrinkView: View {
         RecentDrinks.from(records: drinks + history, catalog: library.saved + catalog)
     }
 
+    private var otherWays: some View {
+        Section {
+            Button("Custom drink") { path.append(.custom(query)) }
+            Button(query.isEmpty ? "Search online" : "Search online for \"\(query)\"") {
+                path.append(.online(query))
+            }
+        }
+    }
+
     private func isName(_ a: String, _ b: String) -> Bool {
         a.caseInsensitiveCompare(b) == .orderedSame
     }
 
     @ViewBuilder
-    private var browseSections: some View {
-        let recents = recents
+    private func browseSections(_ recents: [RecentDrink]) -> some View {
         if !library.favorites.isEmpty {
             Section(header: Text("Favorites")) {
                 ForEach(library.favorites, id: \.template.name) { favorite in
-                    // The last time it was had wins over what was starred.
-                    if let recent = recents.first(where: { isName($0.template.name, favorite.template.name) }) {
-                        quickRow(recent.template, volumeMl: recent.volumeMl, servingLabel: recent.servingLabel)
-                    } else {
-                        quickRow(library.current(favorite.template, catalog: catalog),
-                                 volumeMl: favorite.volumeMl, servingLabel: favorite.servingLabel)
-                    }
+                    // Adding a drink updates its favorite, so this is also how it was last had.
+                    quickRow(library.current(favorite.template, catalog: catalog),
+                             volumeMl: favorite.volumeMl, servingLabel: favorite.servingLabel)
                 }
             }
         }
@@ -99,7 +104,7 @@ struct AddDrinkView: View {
         }
         if !library.saved.isEmpty {
             Section(header: Text("My drinks")) {
-                ForEach(library.saved) { row($0) }
+                ForEach(library.saved) { row($0, recents: recents) }
                     .onDelete { offsets in
                         offsets.map { library.saved[$0].name }.forEach(library.deleteSaved)
                     }
@@ -109,7 +114,7 @@ struct AddDrinkView: View {
             !library.isFavorite(name) && !recents.contains { isName($0.template.name, name) }
         }
         Section(header: Text("Common")) {
-            ForEach(common.compactMap { name in catalog.first { $0.name == name } }) { row($0) }
+            ForEach(common.compactMap { name in catalog.first { $0.name == name } }) { row($0, recents: recents) }
         }
         Section(header: Text("Browse")) {
             ForEach(DrinkCategory.all, id: \.self) { category in
@@ -118,7 +123,7 @@ struct AddDrinkView: View {
         }
     }
 
-    private func row(_ template: DrinkTemplate) -> some View {
+    private func row(_ template: DrinkTemplate, recents: [RecentDrink]) -> some View {
         Button {
             let last = recents.first { isName($0.template.name, template.name) }
             path.append(.drink(template, volumeMl: last?.volumeMl, servingLabel: last?.servingLabel,
@@ -176,7 +181,8 @@ struct AddDrinkView: View {
             DrinkDetailView(draft: DrinkDraft(customNamed: name, time: mealTime),
                             library: library, canSave: true, onAdd: add)
         case let .category(category):
-            List(catalog.filter { $0.category == category }) { row($0) }
+            let recents = recents
+            List(catalog.filter { $0.category == category }) { row($0, recents: recents) }
                 .navigationTitle(category)
         case let .online(text):
             OnlineDrinkSearchView(query: text) { template in
@@ -187,7 +193,9 @@ struct AddDrinkView: View {
 
     private func add(_ draft: DrinkDraft) {
         guard let drink = draft.makeDrink() else { return }
-        library.recordUse(drink.name, volumeMl: drink.volume, servingLabel: draft.servingLabel)
+        // A custom drink that shares a favorite's name has no servings or category to keep.
+        library.recordUse(drink.name, volumeMl: drink.volume, servingLabel: draft.servingLabel,
+                          template: draft.isCustom ? nil : draft.snapshot())
         drinks.append(drink)
         dismiss()
     }

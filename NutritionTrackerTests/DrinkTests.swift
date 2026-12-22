@@ -67,6 +67,11 @@ final class DrinkSearchTests: XCTestCase {
         database.searchDrinks(query).first?.name
     }
 
+    func testPlural() {
+        XCTAssertEqual(first("lattes"), "Latte")
+        XCTAssertEqual(first("oat lattes"), "Oat Latte")
+    }
+
     func testPartialAndSynonym() throws {
         XCTAssertEqual(first("coke"), "Coca-Cola")
         XCTAssertEqual(first("cocacola"), "Coca-Cola")
@@ -275,6 +280,47 @@ final class DrinkLibraryTests: XCTestCase {
         XCTAssertTrue(DrinkLibrary(defaults: defaults).favorites.isEmpty)
     }
 
+    private func editedLatte() throws -> DrinkDraft {
+        var draft = DrinkDraft(template: try bundled("Latte"), time: Date())
+        draft.set(.calories, "300")
+        draft.set(.caffeine, "200")
+        return draft
+    }
+
+    /// The numbers the favorite's row shows and its + button adds, after a restart.
+    private func favoriteNumbers() throws -> [Double?] {
+        let library = DrinkLibrary(defaults: defaults)
+        let favorite = try XCTUnwrap(library.favorites.first)
+        let drink = try XCTUnwrap(DrinkDraft(template: library.current(favorite.template, catalog: database.drinks),
+                                             volumeMl: favorite.volumeMl, servingLabel: favorite.servingLabel,
+                                             time: Date()).makeDrink())
+        return [drink.calories, drink.caffeineMg]
+    }
+
+    func testFavoriteKeepsEditedNumbers() throws {
+        let draft = try editedLatte()
+        DrinkLibrary(defaults: defaults).toggleFavorite(try XCTUnwrap(draft.snapshot()),
+                                                        volumeMl: draft.volumeMl,
+                                                        servingLabel: draft.servingLabel)
+        XCTAssertEqual(try favoriteNumbers(), [300, 200])
+    }
+
+    func testFavoriteFollowsWhatWasLastAdded() throws {
+        let library = DrinkLibrary(defaults: defaults)
+        let latte = try bundled("Latte")
+        let plain = DrinkDraft(template: latte, time: Date())
+        library.toggleFavorite(latte, volumeMl: plain.volumeMl, servingLabel: plain.servingLabel)
+
+        let edited = try editedLatte()
+        library.recordUse("Latte", volumeMl: try XCTUnwrap(edited.volumeMl),
+                          servingLabel: edited.servingLabel, template: edited.snapshot())
+        XCTAssertEqual(try favoriteNumbers(), [300, 200])
+
+        library.recordUse("Latte", volumeMl: try XCTUnwrap(plain.volumeMl),
+                          servingLabel: plain.servingLabel, template: plain.snapshot())
+        XCTAssertEqual(try favoriteNumbers(), [plain.makeDrink()?.calories, plain.makeDrink()?.caffeineMg])
+    }
+
     func testCorruptDataIsAnEmptyLibrary() {
         defaults.set(Data("not json".utf8), forKey: DrinkLibrary.favoritesKey)
         defaults.set(Data("not json".utf8), forKey: DrinkLibrary.savedKey)
@@ -336,7 +382,14 @@ final class DrinkOnlineSearchTests: XCTestCase {
         XCTAssertEqual(latte.caffeineMgPer100ml, 37)
         XCTAssertEqual(latte.alcoholPercent, 0)
         XCTAssertFalse(latte.isAlcoholic)
-        XCTAssertEqual(latte.servings.first, Serving(label: "1 fl oz", ml: 30))
+        XCTAssertFalse(latte.servings.contains { $0.label.hasPrefix("1 fl oz") })
+        // What the detail screen preselects and Save would record.
+        for drink in drinks {
+            let draft = DrinkDraft(template: drink, time: Date())
+            XCTAssertEqual(draft.servingLabel, "1 cup (8 fl oz)", drink.name)
+            XCTAssertEqual(draft.volumeMl, 240, drink.name)
+        }
+        XCTAssertEqual(DrinkDraft(template: latte, time: Date()).makeDrink()?.calories, 65)
         XCTAssertFalse(latte.servings.contains { $0.label == "Quantity not specified" })
 
         let branded = try fixture("usda-branded-drinks")
@@ -353,6 +406,20 @@ final class DrinkOnlineSearchTests: XCTestCase {
         let library = DrinkLibrary(defaults: defaults)
         library.save(hits[0], catalog: database.drinks)
         XCTAssertEqual(database.searchDrinks("example cold", extra: library.saved).first?.name, hits[0].name)
+    }
+
+    /// Some survey drinks list nothing but fluid ounces.
+    func testFluidOunceOnlyResultUsesCategoryServing() async throws {
+        StubProtocol.handler = { _ in (200, Data("""
+            {"foods": [{"fdcId": 1, "description": "Example iced tea", "foodCategory": "Tea",
+              "foodNutrients": [{"nutrientId": 1008, "unitName": "KCAL", "value": 30}],
+              "foodMeasures": [{"disseminationText": "1 fl oz (no ice)", "gramWeight": 30, "rank": 1},
+                               {"disseminationText": "1 fl oz (with ice)", "gramWeight": 23, "rank": 2}]}]}
+            """.utf8)) }
+        let results = try await service.searchDrinks(query: "tea")
+        let drink = try XCTUnwrap(results.first)
+        XCTAssertEqual(drink.servings.first, Serving(label: "Cup", ml: 240))
+        XCTAssertFalse(drink.servings.contains { $0.label.hasPrefix("1 fl oz") })
     }
 
     func testOfflineAndRateLimit() async {
