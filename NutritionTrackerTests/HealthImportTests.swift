@@ -384,6 +384,28 @@ final class HealthImporterTests: XCTestCase {
         XCTAssertEqual(try rows(SunlightEntry.self).map(\.minutes), [15])
     }
 
+    /// NUTRA-22: the measured night must be offered as a replacement, not dropped.
+    func testImportAfterOneTapNightSuggestsReplacement() async throws {
+        let context = container.mainContext
+        // What the one tap on the usual-times card stores.
+        let store = WellbeingStore(context: context, calendar: utc)
+        let offered = try XCTUnwrap(SleepRules.offer(at(10), store: store, now: now) as? SleepEntry)
+        context.insert(offered)
+        try context.save()
+
+        fake.data = HealthSamples(sleep: [sleep(at(9, 23, 42), at(10, 6, 51))])
+        _ = await connected()
+
+        let imported = try nights().filter { $0.source == .appleHealth }
+        XCTAssertEqual(imported.map(\.start), [at(9, 23, 42)], "the Health night was dropped")
+        XCTAssertEqual(imported.map(\.end), [at(10, 6, 51)])
+        XCTAssertEqual(imported.map(\.status), [.suggested])
+        // Nothing is replaced until the user chooses.
+        let manual = try nights().filter { $0.source == .manual }
+        XCTAssertEqual(manual.map(\.start), [at(9, 23)])
+        XCTAssertEqual(manual.map(\.status), [.confirmed])
+    }
+
     func testDisjointSegmentFromSecondSourceInLaterImportAddsNothing() async throws {
         fake.data = HealthSamples(sleep: [sleep(at(9, 23), at(10, 1))])
         let importer = await connected()
