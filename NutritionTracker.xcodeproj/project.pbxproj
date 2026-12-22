@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6A0000000000000000000001 /* HealthDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000001 /* HealthDataSource.swift */; };
+		6A0000000000000000000002 /* HealthKitDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000002 /* HealthKitDataSource.swift */; };
+		6A0000000000000000000003 /* HealthMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000003 /* HealthMapping.swift */; };
+		6A0000000000000000000004 /* HealthImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000004 /* HealthImporter.swift */; };
+		6A0000000000000000000005 /* HealthSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000005 /* HealthSettingsSection.swift */; };
+		6B0000000000000000000001 /* HealthDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000001 /* HealthDataSource.swift */; };
+		6B0000000000000000000002 /* HealthKitDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000002 /* HealthKitDataSource.swift */; };
+		6B0000000000000000000003 /* HealthMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000003 /* HealthMapping.swift */; };
+		6B0000000000000000000004 /* HealthImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000004 /* HealthImporter.swift */; };
+		6B0000000000000000000006 /* HealthImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0000000000000000000006 /* HealthImportTests.swift */; };
 		AA000001000000000000000C /* WellbeingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000C /* WellbeingModels.swift */; };
 		TT0000010000000000000006 /* WellbeingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000C /* WellbeingModels.swift */; };
 		TT0000010000000000000007 /* WellbeingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT0000020000000000000003 /* WellbeingTests.swift */; };
@@ -88,6 +98,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		6C0000000000000000000001 /* HealthDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataSource.swift; sourceTree = "<group>"; };
+		6C0000000000000000000002 /* HealthKitDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitDataSource.swift; sourceTree = "<group>"; };
+		6C0000000000000000000003 /* HealthMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMapping.swift; sourceTree = "<group>"; };
+		6C0000000000000000000004 /* HealthImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImporter.swift; sourceTree = "<group>"; };
+		6C0000000000000000000005 /* HealthSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSettingsSection.swift; sourceTree = "<group>"; };
+		6C0000000000000000000006 /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
 		BB000001000000000000000C /* WellbeingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingModels.swift; sourceTree = "<group>"; };
 		TT0000020000000000000003 /* WellbeingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingTests.swift; sourceTree = "<group>"; };
 		835882E62EAC9B4C000FE45E /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
@@ -214,6 +230,11 @@
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
+				6C0000000000000000000001 /* HealthDataSource.swift */,
+				6C0000000000000000000002 /* HealthKitDataSource.swift */,
+				6C0000000000000000000003 /* HealthMapping.swift */,
+				6C0000000000000000000004 /* HealthImporter.swift */,
+				6C0000000000000000000005 /* HealthSettingsSection.swift */,
 				5D0000000000000000000001 /* ScenarioLab */,
 				BB000001000000000000000A /* Assets.xcassets */,
 			);
@@ -236,6 +257,7 @@
 				TT0000020000000000000003 /* WellbeingTests.swift */,
 				TT0000020000000000000004 /* TodayTests.swift */,
 				5C0000000000000000000007 /* ScenarioTests.swift */,
+				6C0000000000000000000006 /* HealthImportTests.swift */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -425,6 +447,11 @@
 				AA0000010000000000000010 /* WellbeingRegistry.swift in Sources */,
 				AA0000010000000000000011 /* TodayView.swift in Sources */,
 				AA0000010000000000000012 /* QuickAddLabel.swift in Sources */,
+				6A0000000000000000000001 /* HealthDataSource.swift in Sources */,
+				6A0000000000000000000002 /* HealthKitDataSource.swift in Sources */,
+				6A0000000000000000000003 /* HealthMapping.swift in Sources */,
+				6A0000000000000000000004 /* HealthImporter.swift in Sources */,
+				6A0000000000000000000005 /* HealthSettingsSection.swift in Sources */,
 				5A0000000000000000000001 /* Scenario.swift in Sources */,
 				5A0000000000000000000002 /* ScenarioGenerator.swift in Sources */,
 				5A0000000000000000000003 /* ScenarioLoader.swift in Sources */,
@@ -455,6 +482,11 @@
 				5B0000000000000000000003 /* ScenarioLoader.swift in Sources */,
 				5B0000000000000000000004 /* ScenarioSession.swift in Sources */,
 				5B0000000000000000000007 /* ScenarioTests.swift in Sources */,
+				6B0000000000000000000001 /* HealthDataSource.swift in Sources */,
+				6B0000000000000000000002 /* HealthKitDataSource.swift in Sources */,
+				6B0000000000000000000003 /* HealthMapping.swift in Sources */,
+				6B0000000000000000000004 /* HealthImporter.swift in Sources */,
+				6B0000000000000000000006 /* HealthImportTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -596,6 +628,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to photograph meals";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight and blood pressure from Apple Health to suggest entries on the Today screen. It never writes to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -632,6 +665,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to photograph meals";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight and blood pressure from Apple Health to suggest entries on the Today screen. It never writes to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

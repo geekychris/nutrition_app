@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var syncMonitor: SyncMonitor
+    @EnvironmentObject private var health: HealthImporter
     @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
     @ObservedObject private var settings = SettingsManager.shared
     @StateObject private var model = TodayViewModel(registeredKinds: WellbeingRegistry.standard.registeredKinds)
@@ -24,6 +25,12 @@ struct TodayView: View {
             List {
                 Section {
                     dayHeader
+                }
+
+                if health.showsNothingFound {
+                    Text("Nothing found in Apple Health; check Health permissions.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 if !model.suggestions.isEmpty {
@@ -67,6 +74,10 @@ struct TodayView: View {
                 }
             }
             .navigationTitle("Today")
+            .refreshable {
+                await health.importNow()
+                reload()
+            }
         }
         .sheet(item: $editor, onDismiss: reload) { sheet in
             registry[sheet.kind]?.editor(sheet.request)
@@ -78,6 +89,7 @@ struct TodayView: View {
         }
         .onAppear(perform: reload)
         .onChange(of: syncMonitor.refreshTrigger) { reload() }
+        .onChange(of: health.completedImports) { reload() }
         .onChange(of: scenePhase) {
             if scenePhase == .active { reload() }
         }
