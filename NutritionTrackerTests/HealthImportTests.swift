@@ -384,6 +384,26 @@ final class HealthImporterTests: XCTestCase {
         XCTAssertEqual(try rows(SunlightEntry.self).map(\.minutes), [15])
     }
 
+    /// NUTRA-22: a one-tap "usual times" night must not hide the measured night.
+    func testImportAfterOneTapNightIsSuggested() async throws {
+        let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.sleep],
+                                   offers: [.sleep: SleepRules.offer],
+                                   calendar: utc, now: { [unowned self] in self.now })
+        model.reload(context: container.mainContext)
+        model.accept(try XCTUnwrap(model.offers.first))
+        XCTAssertEqual(try nights().map(\.start), [at(9, 23)])
+
+        fake.data = HealthSamples(sleep: [sleep(at(9, 23, 42), at(10, 6, 51))])
+        _ = await connected()
+
+        let imported = try nights().filter { $0.source == .appleHealth }
+        XCTAssertEqual(imported.map(\.status), [.suggested], "the measured night is not offered")
+        XCTAssertEqual(imported.map(\.start), [at(9, 23, 42)])
+        XCTAssertEqual(imported.map(\.end), [at(10, 6, 51)])
+        // Nothing is replaced until the user chooses.
+        XCTAssertEqual(try nights().filter { $0.source == .manual }.map(\.status), [.confirmed])
+    }
+
     func testDisjointSegmentFromSecondSourceInLaterImportAddsNothing() async throws {
         fake.data = HealthSamples(sleep: [sleep(at(9, 23), at(10, 1))])
         let importer = await connected()
