@@ -18,6 +18,18 @@ struct SummaryView: View {
         case daily = "Daily"
         case weekly = "Weekly"
         case sleep = "Sleep"
+        case activity = "Activity"
+        case sunlight = "Sunlight"
+
+        /// The well-being kind the view shows; nil for the meal views.
+        var kind: WellbeingKind? {
+            switch self {
+            case .daily, .weekly: return nil
+            case .sleep: return .sleep
+            case .activity: return .activity
+            case .sunlight: return .sunlight
+            }
+        }
     }
     
     var body: some View {
@@ -43,20 +55,26 @@ struct SummaryView: View {
                             weeklyView
                         case .sleep:
                             SleepHistoryView()
+                        case .activity:
+                            ActivityHistoryView()
+                        case .sunlight:
+                            SunlightHistoryView()
                         }
                     }
                 }
             }
             .navigationTitle("Summary")
-            .onChange(of: wellbeingSettings.isEnabled(.sleep)) { _, enabled in
-                if !enabled && selectedTimeframe == .sleep { selectedTimeframe = .daily }
+            .onChange(of: timeframes) { _, shown in
+                if !shown.contains(selectedTimeframe) { selectedTimeframe = .daily }
             }
         }
         .navigationViewStyle(.stack)
     }
     
     private var timeframes: [Timeframe] {
-        Timeframe.allCases.filter { $0 != .sleep || wellbeingSettings.isEnabled(.sleep) }
+        Timeframe.allCases.filter { timeframe in
+            timeframe.kind.map(wellbeingSettings.isEnabled) ?? true
+        }
     }
 
     private var dailyView: some View {

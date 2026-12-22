@@ -37,7 +37,7 @@ enum WellbeingKind: String, CaseIterable, Identifiable {
         case let activity as ActivityEntry:
             return "\(activity.kind.rawValue.capitalized) · \(activity.durationMinutes) min"
         case let sunlight as SunlightEntry:
-            return "\(sunlight.minutes) min"
+            return SunlightRules.text(minutes: sunlight.minutes, isManual: sunlight.source == .manual)
         case let stress as StressEntry:
             return "Level \(stress.level) of 5"
         case let measurement as BodyMeasurement:
