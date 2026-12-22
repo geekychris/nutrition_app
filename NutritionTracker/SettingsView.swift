@@ -59,6 +59,15 @@ struct SettingsView: View {
                 HealthSettingsSection()
 
                 Section {
+                    Toggle("AI features", isOn: $settings.aiFeaturesEnabled)
+                } header: {
+                    Text("AI features")
+                } footer: {
+                    Text(aiFooter)
+                        .font(.caption)
+                }
+
+                Section {
                     SecureField("API key (optional)", text: $settings.usdaAPIKey)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -103,6 +112,15 @@ struct SettingsView: View {
         .navigationViewStyle(.stack)
     }
     
+    private var aiFooter: String {
+        let base = "Summaries in plain words and typed quick entry use Apple's model on this device. "
+            + "Nothing is sent anywhere."
+        guard case .unavailable(let reason) = WellbeingAssistant.system.provider.availability else {
+            return base
+        }
+        return "\(base) \(reason.message) The app works without it."
+    }
+
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? "?"

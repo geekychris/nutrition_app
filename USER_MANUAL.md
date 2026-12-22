@@ -39,6 +39,7 @@ The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is ma
 - **Sunlight**: one value per day. If Apple Health has a daylight total it is shown (after you confirm it, if it is still a suggestion). Otherwise tap **None**, **About 15 min**, **About 30 min** or **1 hour or more**. Tapping another replaces it. You can also tap the value to edit it, which replaces an imported total too, or swipe to delete it. A day with nothing chosen is "Not logged", not zero.
 - **Other days**: use the arrows at the top to go back and forward, up to today.
 - **Deleting imported entries**: an entry that came from another source is hidden rather than removed, so it is not suggested again. Entries without an external source are removed for good.
+- **Type it** (needs Apple Intelligence, see below): write or dictate with the keyboard what happened, for example "slept badly, walked 30 minutes, coke at 4", and tap **Read**. Each sleep, activity, sunlight or drink becomes a card; nothing is saved until you tap **Add** on it, and **Discard** drops it. The entries are for the day shown (words like "yesterday" are not read). Values you did not give (a time, an amount, a volume) are marked "assumed". An hour without am or pm is read as 7 to 11 in the morning, 12 as noon and 1 to 6 as the afternoon. "This morning", "at lunch", "this afternoon" and "this evening" give a rough time, also marked "assumed". Check each card before adding it. Food, stress and body measurements, and drinks the app does not know, are listed as "Not added".
 - **Turning kinds off**: under **Settings > Well-being** you can switch off Sleep, Activity, Sunlight, Stress or Body. Kinds that are off are hidden; your entries are kept.
 
 ### Recording a Meal
@@ -150,6 +151,8 @@ Switch between views using the segmented control at the top.
 
 ### Insights
 
+**Weekly summary**, at the top, words up to three of the findings for the period you have selected (30 or 90 days) in a few sentences. With Apple Intelligence the on-device model writes it; the app checks that text before showing it: every number must appear in the findings and stay with its own finding, and wording that reads as advice or a cause is refused. Otherwise it shows its own plain text. The check works on wording and cannot catch everything, so go by the cards below, which are the exact figures. The cards below are the exact figures.
+
 The **Insights** tab looks back over the last 30 or 90 days and shows what has tended to go with your sleep and your stress, for example: "On days with caffeine after 3 pm, you slept 40 minutes less on average (9 days vs 17)." At most five are shown, each with the number of days behind it. These are things that happened together in your own data; they do not show that one causes another, and this is not medical advice.
 
 A pattern needs at least 14 usable days, at least 5 on each side, and a difference of at least 30 minutes of sleep or half a point out of five. Until there is enough, the screen says what is missing ("6 more nights to go"). Days without an entry are left out, never counted as zero, and a day with a drink of unknown caffeine is left out of the caffeine comparisons.
@@ -157,6 +160,10 @@ A pattern needs at least 14 usable days, at least 5 on each side, and a differen
 On the **Today** tab, **What was different about this day?** compares a day with your typical day (the middle value of the 28 days before) and lists up to three differences. While the day is still going, only what is already more or later than usual is listed (and stress). For a day with a recorded night there is also **What was different before this night?**
 
 Sleep, activity, sunlight and stress can only be used once they are recorded; this version has no screen for entering stress yet.
+
+### AI features
+
+**Settings > AI features** turns the model's wording and **Type it** on or off (on by default). They need iOS 26 or later and a device with Apple Intelligence turned on; Settings says why when they are unavailable. Everything runs on your device.
 
 ## Tips & Best Practices
 

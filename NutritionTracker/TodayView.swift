@@ -15,6 +15,7 @@ struct TodayView: View {
         dayCards: WellbeingRegistry.standard.dayCards)
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
+    @StateObject private var quickEntry = QuickEntryModel()
 
     private let registry = WellbeingRegistry.standard
 
@@ -63,6 +64,11 @@ struct TodayView: View {
                     registry[item.kind]?.dayCard?(dayCardContext(item))
                 }
 
+                if quickEntry.assistant.canQuickEnter {
+                    QuickEntrySection(model: quickEntry, day: model.day,
+                                      unit: settings.measurementUnit, added: reload)
+                }
+
                 if !model.quickAddKinds.isEmpty {
                     Section("Quick add") {
                         quickAddRow
@@ -103,6 +109,7 @@ struct TodayView: View {
             Text(model.errorMessage ?? "")
         }
         .onAppear(perform: reload)
+        .onChange(of: model.day) { quickEntry.reset() }
         .onChange(of: syncMonitor.refreshTrigger) { reload() }
         .onChange(of: health.completedImports) { reload() }
         .onChange(of: scenePhase) {

@@ -82,6 +82,15 @@ final class ActivityTests: XCTestCase {
         }
     }
 
+    // MARK: - A typed time
+
+    func testLogWithExplicitStart() throws {
+        try ActivityRules.log(UsualActivity(kind: .walk, minutes: 30), day: date(3, 20), start: date(3, 20, 7),
+                              context: context, now: clock, calendar: calendar,
+                              persist: { try $0.save() })
+        XCTAssertEqual(try saved().map(\.start), [date(3, 20, 7)])
+    }
+
     // MARK: - Most used
 
     func testUsualRanksByCountThenRecencyAndCapsAtThree() {

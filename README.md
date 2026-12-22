@@ -19,6 +19,12 @@ A native iOS app for tracking food and drink intake, monitoring macronutrients, 
 - 💾 **Persistent Storage**: All data saved locally on device
 - 🎯 **Auto-Calculations**: Nutrition values calculated automatically based on portions
 
+## On-device AI (optional)
+
+With Apple Intelligence the app can word the Insights findings as a short **Weekly summary** and turn a typed sentence on Today ("slept badly, walked 30 minutes, coke at 4") into entries that you add or discard one by one. It uses Apple's Foundation Models on the device; nothing is sent anywhere.
+
+It needs iOS or iPadOS 26 or later on a device that supports Apple Intelligence, with it turned on. Without that, or with **Settings > AI features** off, the summary is plain template text, typed entry is hidden and everything else works as before.
+
 ## Screenshots
 
 *Add screenshots here when available*

@@ -7,6 +7,7 @@ struct InsightsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
+    @ObservedObject private var settings = SettingsManager.shared
     @State private var periodDays = 30
     @State private var report: InsightReport?
     @State private var errorMessage: String?
@@ -59,6 +60,8 @@ struct InsightsView: View {
 
     @ViewBuilder
     private func content(_ report: InsightReport) -> some View {
+        WeeklySummarySection(report: report, aiEnabled: settings.aiFeaturesEnabled)
+
         if let status = text.status(report) {
             Section {
                 Text(status)
@@ -108,6 +111,36 @@ struct InsightsView: View {
         } catch {
             guard !Task.isCancelled else { return }
             errorMessage = "Could not read your data: \(error.localizedDescription)"
+        }
+    }
+}
+
+/// The findings below in a few sentences. The template shows at once; a model's wording
+/// replaces it only if it passes `SummaryCheck`.
+private struct WeeklySummarySection: View {
+    let report: InsightReport
+    let aiEnabled: Bool
+
+    /// What was worded, so that it is never shown for another report.
+    private struct Key: Hashable {
+        let facts: String
+        let template: String
+        let aiEnabled: Bool
+    }
+
+    @State private var worded: (key: Key, text: String)?
+
+    var body: some View {
+        let request = TemplateAI.request(for: report)
+        let key = Key(facts: request.facts, template: request.template, aiEnabled: aiEnabled)
+        Section("Weekly summary") {
+            Text(worded?.key == key ? worded?.text ?? request.template : request.template)
+                .task(id: key) {
+                    // The row reappears on scrolling; do not ask the model again.
+                    guard worded?.key != key else { return }
+                    let text = await WellbeingAssistant.system.summary(for: report)
+                    if !Task.isCancelled { worded = (key, text) }
+                }
         }
     }
 }
