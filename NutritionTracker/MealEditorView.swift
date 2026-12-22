@@ -10,6 +10,7 @@ struct MealEditorView: View {
     @State private var mealDate = Date()
     @State private var foods: [FoodItem] = []
     @State private var drinks: [Drink] = []
+    @State private var timeLink = DrinkTimeLink()
     @State private var showingAddFood = false
     @State private var showingAddDrink = false
     @State private var mealPhoto: UIImage?
@@ -28,6 +29,9 @@ struct MealEditorView: View {
             _mealDate = State(initialValue: meal.timestamp)
             _foods = State(initialValue: meal.foods ?? [])
             _drinks = State(initialValue: meal.drinks ?? [])
+            var link = DrinkTimeLink()
+            link.track(meal.drinks ?? [], mealTime: meal.timestamp)
+            _timeLink = State(initialValue: link)
             if let photoData = meal.photoData, let image = UIImage(data: photoData) {
                 _mealPhoto = State(initialValue: image)
             }
@@ -106,6 +110,9 @@ struct MealEditorView: View {
                             Text("\(settings.formatVolumeWithUnit(drink.volume)) | C: \(settings.formatNutritionalWeight(drink.nutrition.carbohydrates))\(settings.nutritionalWeightUnit) | P: \(settings.formatNutritionalWeight(drink.nutrition.protein))\(settings.nutritionalWeightUnit) | Cal: \(drink.nutrition.calories, specifier: "%.0f")")
                                 .font(.caption)
                                 .foregroundColor(.secondary)
+                            Text(timeAndCaffeine(drink))
+                                .font(.caption)
+                                .foregroundColor(.secondary)
                         }
                     }
                     .onDelete { indexSet in
@@ -156,7 +163,11 @@ struct MealEditorView: View {
                 AddFoodView(foods: $foods)
             }
             .sheet(isPresented: $showingAddDrink) {
-                AddDrinkView(drinks: $drinks)
+                AddDrinkView(drinks: $drinks, mealTime: mealDate)
+            }
+            // Judge newly added drinks against the meal time they were added at.
+            .onChange(of: drinks.map(\.id)) {
+                timeLink.track(drinks, mealTime: mealDate)
             }
             .sheet(isPresented: $showingImagePicker) {
                 ImagePicker(image: $mealPhoto, sourceType: imageSourceType)
@@ -217,6 +228,18 @@ struct MealEditorView: View {
         return foodTotal + drinkTotal
     }
     
+    /// The drink's time as it will be saved, plus its caffeine when known.
+    private func timeAndCaffeine(_ drink: Drink) -> String {
+        let time = timeLink.time(of: drink, mealTime: mealDate)
+        var text = Calendar.current.isDate(time, inSameDayAs: mealDate)
+            ? time.formatted(date: .omitted, time: .shortened)
+            : time.formatted(.dateTime.month(.abbreviated).day().hour().minute())
+        if let caffeine = drink.caffeineMg {
+            text += " · Caffeine \(String(format: "%.0f", caffeine)) mg"
+        }
+        return text
+    }
+    
     private func saveMeal() {
         print("🚀 saveMeal() called")
         print("📝 Meal name: \(mealName)")
@@ -225,6 +248,11 @@ struct MealEditorView: View {
         // Only re-encode the photo when it changed, so repeated edits don't degrade it.
         // Downscale first: full-resolution camera images bloat the store and CloudKit records.
         let photoData = photoChanged ? mealPhoto.flatMap { Self.encodePhoto($0) } : meal?.photoData
+        
+        // Drink times move only on Save, so Cancel leaves them as they were.
+        var link = timeLink
+        link.track(drinks, mealTime: mealDate)
+        link.apply(mealTime: mealDate, to: drinks)
         
         if let existingMeal = meal {
             // Update existing meal
