@@ -8,6 +8,13 @@ enum WellbeingEditorRequest {
     case edit(any WellbeingEntry)
 }
 
+/// What a plugin's card is given.
+struct WellbeingCardContext {
+    let entry: any WellbeingEntry
+    /// Rates the entry (1-5) and confirms it.
+    let confirmWithQuality: (Int) -> Void
+}
+
 /// What one kind of entry plugs into the Today screen.
 ///
 /// To plug in a kind, append one `WellbeingPlugin` to `WellbeingRegistry.standard`;
@@ -22,20 +29,33 @@ enum WellbeingEditorRequest {
 /// - dismiss itself.
 ///
 /// `card` replaces only the content of a suggestion card (icon and text); the
-/// screen keeps the Confirm, Edit and Dismiss buttons.
+/// screen keeps the Confirm, Edit and Dismiss buttons. A custom card handles its
+/// own accessibility, and any button in it needs `.buttonStyle(.borderless)` or
+/// `.bordered` because it sits in a List row.
+///
+/// `offer` returns an entry that is not inserted, for a day without one. It is
+/// shown as a card with Confirm and "Adjust" (which opens the editor with
+/// `.add(day:)`), never Dismiss, and nothing is stored until it is accepted.
 struct WellbeingPlugin {
     let kind: WellbeingKind
-    var card: ((any WellbeingEntry) -> AnyView)? = nil
+    var card: ((WellbeingCardContext) -> AnyView)? = nil
+    var offer: WellbeingOfferProvider? = nil
     let editor: (WellbeingEditorRequest) -> AnyView
 }
 
 struct WellbeingRegistry {
     let plugins: [WellbeingPlugin]
 
-    static let standard = WellbeingRegistry(plugins: [])
+    static let standard = WellbeingRegistry(plugins: [.sleep])
 
     subscript(kind: WellbeingKind) -> WellbeingPlugin? {
         plugins.first { $0.kind == kind }
+    }
+
+    var offers: [WellbeingKind: WellbeingOfferProvider] {
+        Dictionary(uniqueKeysWithValues: plugins.compactMap { plugin in
+            plugin.offer.map { (plugin.kind, $0) }
+        })
     }
 
     var registeredKinds: Set<WellbeingKind> {

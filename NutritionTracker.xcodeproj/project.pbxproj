@@ -111,6 +111,13 @@
 		8B0000000000000000000006 /* InsightLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000006 /* InsightLoader.swift */; };
 		8B0000000000000000000009 /* InsightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C0000000000000000000009 /* InsightTests.swift */; };
 		8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C000000000000000000000A /* InsightEvaluationTests.swift */; };
+		7A0000000000000000000001 /* SleepLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* SleepLogic.swift */; };
+		7A0000000000000000000002 /* SleepCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000002 /* SleepCard.swift */; };
+		7A0000000000000000000003 /* SleepEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000003 /* SleepEditorView.swift */; };
+		7A0000000000000000000004 /* SleepHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000004 /* SleepHistoryView.swift */; };
+		7A0000000000000000000005 /* SleepPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000005 /* SleepPlugin.swift */; };
+		7B0000000000000000000001 /* SleepLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* SleepLogic.swift */; };
+		7B0000000000000000000006 /* SleepTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000006 /* SleepTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -186,6 +193,12 @@
 		8C0000000000000000000008 /* DayDifferenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDifferenceView.swift; sourceTree = "<group>"; };
 		8C0000000000000000000009 /* InsightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightTests.swift; sourceTree = "<group>"; };
 		8C000000000000000000000A /* InsightEvaluationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightEvaluationTests.swift; sourceTree = "<group>"; };
+		7C0000000000000000000001 /* SleepLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepLogic.swift; sourceTree = "<group>"; };
+		7C0000000000000000000002 /* SleepCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepCard.swift; sourceTree = "<group>"; };
+		7C0000000000000000000003 /* SleepEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepEditorView.swift; sourceTree = "<group>"; };
+		7C0000000000000000000004 /* SleepHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepHistoryView.swift; sourceTree = "<group>"; };
+		7C0000000000000000000005 /* SleepPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepPlugin.swift; sourceTree = "<group>"; };
+		7C0000000000000000000006 /* SleepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -254,6 +267,7 @@
 				BB000001000000000000000E /* WellbeingSettings.swift */,
 				BB000001000000000000000F /* TodayViewModel.swift */,
 				8D0000000000000000000001 /* Insights */,
+				7C0000000000000000000100 /* Sleep */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
@@ -287,6 +301,7 @@
 				6C0000000000000000000006 /* HealthImportTests.swift */,
 				8C0000000000000000000009 /* InsightTests.swift */,
 				8C000000000000000000000A /* InsightEvaluationTests.swift */,
+				7C0000000000000000000006 /* SleepTests.swift */,
 			);
 			path = NutritionTrackerTests;
 			sourceTree = "<group>";
@@ -338,6 +353,18 @@
 				8C0000000000000000000008 /* DayDifferenceView.swift */,
 			);
 			path = Insights;
+			sourceTree = "<group>";
+		};
+		7C0000000000000000000100 /* Sleep */ = {
+			isa = PBXGroup;
+			children = (
+				7C0000000000000000000001 /* SleepLogic.swift */,
+				7C0000000000000000000002 /* SleepCard.swift */,
+				7C0000000000000000000003 /* SleepEditorView.swift */,
+				7C0000000000000000000004 /* SleepHistoryView.swift */,
+				7C0000000000000000000005 /* SleepPlugin.swift */,
+			);
+			path = Sleep;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -510,6 +537,11 @@
 				8A0000000000000000000006 /* InsightLoader.swift in Sources */,
 				8A0000000000000000000007 /* InsightsView.swift in Sources */,
 				8A0000000000000000000008 /* DayDifferenceView.swift in Sources */,
+				7A0000000000000000000001 /* SleepLogic.swift in Sources */,
+				7A0000000000000000000002 /* SleepCard.swift in Sources */,
+				7A0000000000000000000003 /* SleepEditorView.swift in Sources */,
+				7A0000000000000000000004 /* SleepHistoryView.swift in Sources */,
+				7A0000000000000000000005 /* SleepPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -547,6 +579,8 @@
 				8B0000000000000000000006 /* InsightLoader.swift in Sources */,
 				8B0000000000000000000009 /* InsightTests.swift in Sources */,
 				8B000000000000000000000A /* InsightEvaluationTests.swift in Sources */,
+				7B0000000000000000000001 /* SleepLogic.swift in Sources */,
+				7B0000000000000000000006 /* SleepTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
