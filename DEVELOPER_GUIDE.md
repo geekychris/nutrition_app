@@ -463,6 +463,14 @@ TEST_RUNNER_INSIGHTS_FULL=1 xcodebuild -project NutritionTracker.xcodeproj -sche
 
 Run it again after changing the engine, the day rules or the display text, and commit the result.
 
+How the days are split (`InsightEngine`):
+
+- Active minutes and sunlight: at least 30 minutes against less (`activeDayMinutes`, `daylightMinutes`), or at the median when either side would have fewer than 5 days. A median mixes days on both sides of what matters, and the sunlight chips give too few values for it to separate.
+- A day with no activity counts as 0 minutes, for that comparison only, when a confirmed activity was recorded in the 7 days before it (`restDayLookBack`) and no activity suggestion for the day is waiting for review. There is no way to log a rest day.
+- The other measured factors: at the period median.
+
+The 30-minute lines are the same as the Scenario Lab's, so the report cannot show that they are right for real people.
+
 ## Future Enhancements
 
 ### Suggested Features

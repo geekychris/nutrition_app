@@ -20,6 +20,8 @@ struct DayRecord: Codable, Equatable, Sendable {
     var lastMealMinute: Int?
     var lastMealCalories: Double?
     var activeMinutes: Double?
+    /// An activity suggestion for the day is still waiting for review.
+    var activityPending = false
     var sunlight: Double?
     var stress: Double?
 
@@ -161,6 +163,11 @@ enum InsightDays {
         for day in records.keys {
             let next = InsightDays.day(day, adding: 1, calendar: calendar)
             records[day]?.nextStress = stress[next]
+        }
+
+        // A suggestion alone does not make a day.
+        for start in input.pendingActivities {
+            records[assign(start)]?.activityPending = true
         }
 
         return records.values.sorted { $0.day < $1.day }

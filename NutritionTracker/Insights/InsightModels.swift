@@ -49,6 +49,8 @@ struct InsightInput: Codable, Equatable, Sendable {
     var activities: [ActivitySpan] = []
     var sunlight: [DaySunlight] = []
     var stress: [DayStress] = []
+    /// Start times of activity suggestions that have not been reviewed yet.
+    var pendingActivities: [Date] = []
 }
 
 // MARK: - Findings
@@ -81,10 +83,11 @@ struct Finding: Codable, Equatable, Sendable {
     var difference: Double
     var withDays: [Date]
     var withoutDays: [Date]
-    /// The median the days were split at (for a late bedtime, the usual bedtime in
-    /// minutes after midnight); nil for with/without factors.
+    /// The value the days were split at: the median, or a fixed 30 minutes for activity
+    /// and sunlight (for a late bedtime, the usual bedtime in minutes after midnight);
+    /// nil for with/without factors.
     var splitValue: Double?
-    /// True when "high" means at least the median rather than above it.
+    /// True when "high" means at least `splitValue` rather than above it.
     var splitInclusive = false
     var companions: [Companion] = []
 
@@ -99,6 +102,8 @@ struct Coverage: Codable, Equatable, Sendable {
     var sunlight = 0
     var stress = 0
     var unknownCaffeine = 0
+    /// Days with no activity recorded that the activity comparison counts as inactive.
+    var restDays = 0
 }
 
 enum InsightStatus: Codable, Equatable, Sendable {

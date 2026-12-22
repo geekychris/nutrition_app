@@ -36,6 +36,10 @@ enum InsightLoader {
         input.activities = try confirmed(ActivityEntry.self, .activity).map {
             ActivitySpan(start: $0.start, minutes: $0.durationMinutes)
         }
+        if !disabled.contains(.activity) {
+            input.pendingActivities = try context.fetch(FetchDescriptor<ActivityEntry>())
+                .filter { $0.status == .suggested }.map(\.start)
+        }
         let sunlight = Dictionary(grouping: try confirmed(SunlightEntry.self, .sunlight)) {
             calendar.startOfDay(for: $0.day)
         }
