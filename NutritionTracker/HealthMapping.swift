@@ -75,6 +75,27 @@ enum HealthMapping {
             + withoutRepeats(pressures(samples.pressures))
     }
 
+    private static let daylightPrefix = "hk:daylight:"
+
+    /// The day, in `calendar`, that a stored daylight total belongs to. It is stored as
+    /// the midnight of the time zone it was saved in, which after travel falls inside
+    /// another day. An imported row's ID keeps the date itself; other rows count for
+    /// the nearest midnight.
+    static func sunlightDay(externalID: String, stored: Date, calendar: Calendar) -> Date {
+        if externalID.hasPrefix(daylightPrefix) {
+            let parts = externalID.dropFirst(daylightPrefix.count).prefix(10)
+                .split(separator: "-").compactMap { Int($0) }
+            // Midnights of one date are at most 26 hours apart between time zones. Further
+            // off, the ID was written with another calendar.
+            if parts.count == 3,
+               let day = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+               abs(day.timeIntervalSince(stored)) <= 27 * 3600 {
+                return day
+            }
+        }
+        return calendar.startOfDay(for: stored.addingTimeInterval(12 * 3600))
+    }
+
     // MARK: Sleep
 
     /// A stretch of sleep from one source.
@@ -233,7 +254,7 @@ enum HealthMapping {
             let minutes = Int(total.minutes.rounded())
             guard minutes > 0 else { return nil }
             let day = calendar.startOfDay(for: total.day)
-            return HealthCandidate(externalID: "hk:daylight:\(dayKey(day, calendar))",
+            return HealthCandidate(externalID: daylightPrefix + dayKey(day, calendar),
                                    sourceName: "Apple Health",
                                    start: day, end: calendar.date(byAdding: .day, value: 1, to: day)!,
                                    value: .daylight(minutes: minutes))

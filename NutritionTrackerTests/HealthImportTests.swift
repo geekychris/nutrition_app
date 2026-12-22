@@ -229,6 +229,8 @@ final class HealthMappingTests: XCTestCase {
 private final class FakeHealth: HealthDataSource {
     var isAvailable = true
     var data = HealthSamples()
+    /// Daylight is summed per local day, so it depends on the calendar asking.
+    var daylight: ((Calendar) -> [DaylightTotal])?
     var error: Error?
     var ranges: [(from: Date, to: Date)] = []
     var accessRequests = 0
@@ -240,7 +242,9 @@ private final class FakeHealth: HealthDataSource {
         // Give a concurrent import the chance to start while this one is running.
         for _ in 0..<5 { await Task.yield() }
         if let error { throw error }
-        return data
+        var result = data
+        if let daylight { result.daylight = daylight(calendar) }
+        return result
     }
 }
 
@@ -508,6 +512,96 @@ final class HealthImporterTests: XCTestCase {
                                              DaylightTotal(day: at(-20), minutes: 20)])
         _ = await connected()
         XCTAssertEqual(try rows(SunlightEntry.self).map(\.day), [at(-20)])
+    }
+
+    private func zone(_ name: String) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: name)!
+        return calendar
+    }
+
+    private func march(_ day: Int, _ hour: Int = 0, in calendar: Calendar) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 3, day: day, hour: hour))!
+    }
+
+    /// Daylight for March 5-9, 50 to 90 minutes, as the calendar asking would sum it.
+    private func daylightByDay(_ calendar: Calendar) -> [DaylightTotal] {
+        (5...9).map { DaylightTotal(day: march($0, in: calendar), minutes: Double($0 * 10)) }
+    }
+
+    /// Imports at home, then again after a change of time zone, and expects the same rows.
+    private func assertTravelAddsNothing(from home: String, to away: String,
+                                         file: StaticString = #filePath, line: UInt = #line) async throws {
+        let origin = zone(home)
+        let destination = zone(away)
+        container = try WellbeingContainerFactory.make(inMemory: true)
+        defaults.removePersistentDomain(forName: suite)
+        func time(_ day: Int, _ hour: Int) -> Date { march(day, hour, in: origin) }
+        fake.data = HealthSamples(
+            sleep: [sleep(time(5, 23), time(6, 7)), sleep(time(8, 23), time(9, 7)),
+                    sleep(time(9, 14), time(9, 14).addingTimeInterval(1800))],
+            workouts: [workout(time(9, 8), time(9, 9))],
+            weights: [WeightSample(uuid: UUID(), date: time(9, 7), kg: 70, sourceName: "Scale")],
+            pressures: [pressure(time(9, 8), 120, systolic: true), pressure(time(9, 8), 80, systolic: false)])
+        fake.daylight = { [unowned self] in self.daylightByDay($0) }
+        now = time(10, 12)
+        func importIn(_ calendar: Calendar) async {
+            await HealthImporter(source: fake, container: container, defaults: defaults, calendar: calendar,
+                                 now: { [unowned self] in self.now }).connect()
+        }
+        await importIn(origin)
+        let first = try everyID()
+        XCTAssertEqual(first.count, 11, "\(home)", file: file, line: line)
+
+        await importIn(destination)
+        await importIn(destination)
+
+        let trip = "\(home) to \(away)"
+        XCTAssertEqual(try everyID(), first, trip, file: file, line: line)
+        let sunlight = try rows(SunlightEntry.self).sorted { $0.externalID < $1.externalID }
+        XCTAssertEqual(sunlight.map(\.externalID), (5...9).map { "hk:daylight:2026-03-0\($0)" },
+                       trip, file: file, line: line)
+        XCTAssertEqual(sunlight.map(\.minutes), [50, 60, 70, 80, 90], trip, file: file, line: line)
+    }
+
+    func testReimportAfterTravelCreatesNothingNew() async throws {
+        try await assertTravelAddsNothing(from: "America/New_York", to: "America/Los_Angeles")
+        try await assertTravelAddsNothing(from: "America/Los_Angeles", to: "America/New_York")
+        // More than 12 hours apart, both ways, and across the date line.
+        try await assertTravelAddsNothing(from: "Asia/Tokyo", to: "America/Los_Angeles")
+        try await assertTravelAddsNothing(from: "America/Los_Angeles", to: "Asia/Tokyo")
+        try await assertTravelAddsNothing(from: "Pacific/Auckland", to: "Pacific/Honolulu")
+        try await assertTravelAddsNothing(from: "Pacific/Honolulu", to: "Pacific/Auckland")
+    }
+
+    /// A manual entry has no ID to read its date from: the nearest midnight stands for it.
+    func testManualSunlightStillCountsAfterTravel() async throws {
+        for (home, away) in [("America/New_York", "America/Los_Angeles"),
+                             ("America/Los_Angeles", "America/New_York")] {
+            container = try WellbeingContainerFactory.make(inMemory: true)
+            defaults.removePersistentDomain(forName: suite)
+            let origin = zone(home)
+            let destination = zone(away)
+            container.mainContext.insert(SunlightEntry(day: march(8, in: origin), minutes: 15, calendar: origin))
+            try container.mainContext.save()
+            fake.daylight = { [unowned self] in self.daylightByDay($0) }
+            now = march(10, 12, in: destination)
+            await HealthImporter(source: fake, container: container, defaults: defaults, calendar: destination,
+                                 now: { [unowned self] in self.now }).connect()
+            let stored = try rows(SunlightEntry.self)
+            XCTAssertEqual(stored.map(\.minutes).sorted(), [15, 50, 60, 70, 90], "\(home) to \(away)")
+        }
+    }
+
+    /// A calendar change rewrites the date in an ID; the stored instant still matches.
+    func testReimportAfterCalendarChangeCreatesNothingNew() async throws {
+        fake.daylight = { [unowned self] in self.daylightByDay($0) }
+        _ = await connected()
+        var buddhist = Calendar(identifier: .buddhist)
+        buddhist.timeZone = utc.timeZone
+        await HealthImporter(source: fake, container: container, defaults: defaults, calendar: buddhist,
+                             now: { [unowned self] in self.now }).importNow()
+        XCTAssertEqual(try rows(SunlightEntry.self).count, 5)
     }
 
     func testUnavailableNotConnectedAndFailing() async throws {

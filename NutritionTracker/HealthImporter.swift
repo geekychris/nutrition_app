@@ -212,7 +212,10 @@ final class HealthImporter: ObservableObject {
                     calendar.startOfDay(for: $0.start))
             }
         rows += try context.fetch(FetchDescriptor<SunlightEntry>(predicate: #Predicate { $0.day >= from }))
-            .map { row($0, .daylight, $0.day, $0.day, calendar.startOfDay(for: $0.day)) }
+            .map {
+                row($0, .daylight, $0.day, $0.day, HealthMapping.sunlightDay(
+                    externalID: $0.externalID, stored: $0.day, calendar: calendar))
+            }
         rows += try context.fetch(FetchDescriptor<BodyMeasurement>(predicate: #Predicate { $0.timestamp >= from }))
             .map {
                 row($0, $0.kind == .weight ? .weight : .bloodPressure, $0.timestamp, $0.timestamp,
