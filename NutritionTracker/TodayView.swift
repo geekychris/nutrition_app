@@ -185,7 +185,7 @@ struct TodayView: View {
             if let card = registry[item.kind]?.card {
                 card(WellbeingCardContext(entry: item.entry,
                                           confirmWithQuality: { model.confirm(item, quality: $0) },
-                                          isReplacement: item.replaces != nil))
+                                          replaces: item.replaces))
             } else {
                 entryContent(item)
                     .accessibilityElement(children: .combine)

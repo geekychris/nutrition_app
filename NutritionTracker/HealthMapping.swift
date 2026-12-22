@@ -312,13 +312,17 @@ struct ExistingEntry {
     var isImported: Bool
     /// Set for a confirmed night the user logged.
     var manualNight: ManualNight? = nil
+    /// The user changed its times, so a short one is not an outgrown nap.
+    var isRetimed = false
 }
 
 enum ManualNight {
     /// One tap on the usual times: a measured night may be offered in its place.
     case usualTimes
-    /// Typed or changed by the user: nothing imported takes its day.
+    /// Typed by the user: the measured night of the same stretch is not imported.
     case byHand
+    /// A one-tap night the user re-timed: nothing imported takes its day.
+    case corrected
 }
 
 enum HealthReconciler {
@@ -336,7 +340,7 @@ enum HealthReconciler {
         /// A decided sleep of nap length never stands for a night: the user decided
         /// on the short sleep, not on the hours that arrived later.
         func isOutgrown(_ row: ExistingEntry, by c: HealthCandidate) -> Bool {
-            guard c.type == .sleep, row.status != .suggested else { return false }
+            guard c.type == .sleep, row.status != .suggested, !row.isRetimed else { return false }
             let stored = row.end.timeIntervalSince(row.start)
             let found = c.end.timeIntervalSince(c.start)
             return stored < 180 * 60 && found >= 180 * 60 && found > 2 * stored
@@ -383,7 +387,11 @@ enum HealthReconciler {
             let night = isFullNight(candidate)
             let day = candidate.day(in: calendar)
             if existing.contains(where: { row in
-                if night, row.manualNight == .byHand, row.day == day { return true }
+                if night, row.day == day {
+                    if row.manualNight == .corrected { return true }
+                    if row.manualNight == .byHand,
+                       SleepRules.isSameStretch(candidate.start, candidate.end, row.start, row.end) { return true }
+                }
                 if night, row.manualNight == .usualTimes { return false }
                 return row.status != .suggested && matches(candidate, row)
             }) {

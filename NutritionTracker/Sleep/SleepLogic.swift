@@ -82,16 +82,58 @@ enum SleepRules {
         }
     }
 
-    /// The nights that give way when the user settles on `entry` for its day: imports
-    /// and one-tap nights. Another night typed by hand stays.
+    /// Sleeps this close belong to one night, as in `HealthMapping`'s sessions.
+    private static let sameNightGap: TimeInterval = 60 * 60
+
+    /// The times overlap or nearly touch.
+    static func isSameStretch(_ aStart: Date, _ aEnd: Date, _ bStart: Date, _ bEnd: Date) -> Bool {
+        max(aStart, bStart).timeIntervalSince(min(aEnd, bEnd)) <= sameNightGap
+    }
+
+    /// Whether settling on `entry` leaves no place for `other`. Only imports and
+    /// one-tap nights give way, and a separate sleep of the same date stays.
+    private static func displaces(_ entry: SleepEntry, _ other: SleepEntry, calendar: Calendar) -> Bool {
+        guard entry.persistentModelID != other.persistentModelID,
+              isFullNight(entry) || entry.isRetimed,
+              other.day(in: calendar) == entry.day(in: calendar),
+              other.source == .appleHealth ? isFullNight(other) : other.isUsualTimes else { return false }
+        // A corrected one-tap night is the night of its day, and an import chosen for
+        // a one-tap day takes the guess's place, wherever the times fall.
+        if entry.source == .manual && entry.isRetimed { return true }
+        if entry.source == .appleHealth && other.isUsualTimes { return true }
+        return isSameStretch(entry.start, entry.end, other.start, other.end)
+    }
+
+    /// The nights that give way when the user settles on `entry`.
     static func superseded(by entry: SleepEntry, among entries: [SleepEntry],
                            calendar: Calendar) -> [SleepEntry] {
-        guard isFullNight(entry) else { return [] }
-        return entries.filter {
-            $0.persistentModelID != entry.persistentModelID && $0.status != .dismissed
-                && $0.day(in: calendar) == entry.day(in: calendar)
-                && ($0.source == .appleHealth ? isFullNight($0) : $0.isUsualTimes)
+        entries.filter { $0.status != .dismissed && displaces(entry, $0, calendar: calendar) }
+    }
+
+    /// Brings back what `retirer` had retired, unless another logged night also
+    /// takes its place. Does not save; returns how to undo.
+    static func release(retiredBy retirer: UUID, among entries: [SleepEntry],
+                        calendar: Calendar) -> () -> Void {
+        var undo: [() -> Void] = []
+        for row in entries where row.retiredBy == retirer && row.status == .dismissed {
+            let before = (status: row.statusRaw, by: row.retiredBy, was: row.retiredStatusRaw)
+            undo.append {
+                row.statusRaw = before.status
+                row.retiredBy = before.by
+                row.retiredStatusRaw = before.was
+            }
+            if let next = entries.first(where: {
+                $0.id != retirer && $0.source == .manual && $0.status == .confirmed
+                    && displaces($0, row, calendar: calendar)
+            }) {
+                row.retiredBy = next.id
+            } else {
+                row.statusRaw = row.retiredStatusRaw
+                row.retiredBy = nil
+                row.retiredStatusRaw = ""
+            }
         }
+        return { undo.forEach { $0() } }
     }
 
     /// The user's own rating and note move to the night that takes over.
@@ -197,15 +239,33 @@ enum SleepRules {
 
         /// Dismisses the nights `entry` supersedes and saves; a failed save undoes that.
         func settle(_ entry: SleepEntry) throws {
-            let others = superseded(by: entry, among: try store.sleep(on: entry.day(in: calendar)),
-                                    calendar: calendar)
-            let statuses = others.map(\.statusRaw)
-            carryOver(from: others, to: entry)
-            others.forEach { $0.status = .dismissed }
+            // Its times may have moved off a night it had retired.
+            let restore = release(retiredBy: entry.id,
+                                  among: try context.fetch(FetchDescriptor<SleepEntry>()),
+                                  calendar: calendar)
+            var others: [SleepEntry] = []
+            var statuses: [String] = []
             do {
+                others = superseded(by: entry, among: try store.sleep(on: entry.day(in: calendar)),
+                                    calendar: calendar)
+                statuses = others.map(\.statusRaw)
+                carryOver(from: others, to: entry)
+                for other in others {
+                    // Choosing an import is final; a logged night can still be taken back.
+                    if entry.source == .manual {
+                        other.retiredBy = entry.id
+                        other.retiredStatusRaw = other.statusRaw
+                    }
+                    other.status = .dismissed
+                }
                 try persist(context)
             } catch {
-                for (other, raw) in zip(others, statuses) { other.statusRaw = raw }
+                for (other, raw) in zip(others, statuses) {
+                    other.statusRaw = raw
+                    other.retiredBy = nil
+                    other.retiredStatusRaw = ""
+                }
+                restore()
                 throw error
             }
         }
@@ -226,16 +286,19 @@ enum SleepRules {
 
         let previous = (start: entry.start, end: entry.end, asleep: entry.asleepMinutes,
                         quality: entry.quality, note: entry.note, status: entry.statusRaw,
-                        usual: entry.isUsualTimes)
+                        usual: entry.isUsualTimes, retimed: entry.isRetimed)
         let sameStart = calendar.isDate(start, equalTo: entry.start, toGranularity: .minute)
         let sameEnd = calendar.isDate(end, equalTo: entry.end, toGranularity: .minute)
         let wasConfirmed = entry.status == .confirmed
+        // Asked before the times change: was this the night, by one tap or by measurement?
+        let wasNight = entry.isUsualTimes || (entry.source == .appleHealth && isFullNight(entry))
         if !sameStart { entry.start = start }
         if !sameEnd { entry.end = end }
         // An imported night keeps its measured asleep time unless its times change.
         if !sameStart || !sameEnd {
             entry.asleepMinutes = elapsedMinutes(start: entry.start, end: entry.end)
             entry.isUsualTimes = false
+            if wasNight { entry.isRetimed = true }
         }
         entry.quality = quality
         entry.note = note
@@ -255,6 +318,7 @@ enum SleepRules {
             entry.note = previous.note
             entry.statusRaw = previous.status
             entry.isUsualTimes = previous.usual
+            entry.isRetimed = previous.retimed
             throw error
         }
     }
@@ -272,6 +336,13 @@ enum SleepRules {
         }
         let source = entry.sourceName.isEmpty ? "" : " (\(entry.sourceName))"
         return "Slept \(entry.asleepMinutes / 60)h \(entry.asleepMinutes % 60)m, \(start) to \(end)\(source)"
+    }
+
+    /// The logged times a replacement is compared with.
+    static func loggedText(_ entry: SleepEntry, locale: Locale = .current,
+                           timeZone: TimeZone = .current) -> String {
+        let style = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: timeZone)
+        return "You logged \(entry.start.formatted(style)) to \(entry.end.formatted(style))."
     }
 
     // MARK: - History

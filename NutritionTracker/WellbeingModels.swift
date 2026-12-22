@@ -75,6 +75,13 @@ final class SleepEntry: WellbeingEntry {
     /// Stored by one tap on the usual times and not changed since: a measured night
     /// may be offered in its place.
     var isUsualTimes: Bool = false
+    /// The user changed the times of a one-tap or imported night: it stays that
+    /// night, however short it became.
+    var isRetimed: Bool = false
+    /// The logged night that took this one's place, and the status to return to if
+    /// that night is deleted or moved away.
+    var retiredBy: UUID?
+    var retiredStatusRaw: String = ""
 
     init(start: Date, end: Date, asleepMinutes: Int, quality: Int? = nil, note: String = "",
          source: WellbeingSource = .manual, sourceName: String = "", externalID: String = "",

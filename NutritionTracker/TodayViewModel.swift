@@ -224,6 +224,7 @@ final class TodayViewModel: ObservableObject {
             return
         }
         guard let context else { return }
+        let sleepID = (item.entry as? SleepEntry)?.id
         // Drop it first: a deleted model must not be read by the screen
         items.removeAll { $0.id == item.id }
         // A context of its own: a delete that fails to save cannot be undone, and
@@ -233,10 +234,24 @@ final class TodayViewModel: ObservableObject {
         scratch.delete(scratch.model(for: item.id))
         do {
             try save(scratch)
+            if let sleepID { restoreNights(retiredBy: sleepID, context: context) }
         } catch {
             errorMessage = "Could not delete the entry: \(error.localizedDescription)"
         }
         reload()
+    }
+
+    /// Nights a deleted entry had taken the place of come back.
+    private func restoreNights(retiredBy id: UUID, context: ModelContext) {
+        var undo: () -> Void = {}
+        do {
+            let all = try context.fetch(FetchDescriptor<SleepEntry>())
+            undo = SleepRules.release(retiredBy: id, among: all, calendar: calendar)
+            try save(context)
+        } catch {
+            undo()
+            errorMessage = "Could not restore the replaced night: \(error.localizedDescription)"
+        }
     }
 
     private func setStatus(_ status: EntryStatus, of targets: [WellbeingItem],

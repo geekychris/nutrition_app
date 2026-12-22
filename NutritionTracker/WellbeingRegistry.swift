@@ -13,8 +13,8 @@ struct WellbeingCardContext {
     let entry: any WellbeingEntry
     /// Rates the entry (1-5) and confirms it.
     let confirmWithQuality: (Int) -> Void
-    /// Confirming the entry replaces one already logged.
-    var isReplacement = false
+    /// The logged entry that confirming this one would replace.
+    var replaces: (any WellbeingEntry)?
 }
 
 /// What one kind of entry plugs into the Today screen.

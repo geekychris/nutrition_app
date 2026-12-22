@@ -211,9 +211,12 @@ final class HealthImporter: ObservableObject {
         rows += try context.fetch(FetchDescriptor<SleepEntry>(predicate: #Predicate { $0.end >= from }))
             .map {
                 var result = row($0, .sleep, $0.start, $0.end, $0.day(in: calendar))
+                result.isRetimed = $0.isRetimed
                 if $0.source == .manual && $0.status == .confirmed {
-                    // A short sleep typed by hand may be a nap, so it holds no day.
-                    if $0.isUsualTimes {
+                    // A short sleep typed by hand may be a nap, so it holds no night.
+                    if $0.isRetimed {
+                        result.manualNight = .corrected
+                    } else if $0.isUsualTimes {
                         result.manualNight = .usualTimes
                     } else if SleepRules.isFullNight($0) {
                         result.manualNight = .byHand
