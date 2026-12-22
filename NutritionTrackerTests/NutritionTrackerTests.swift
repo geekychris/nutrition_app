@@ -1,6 +1,7 @@
 import XCTest
 import SwiftData
 import SwiftUI
+import SQLite3
 
 // These tests compile Models, SettingsManager, DataManager and NutritionDatabase
 // straight into the test bundle (no host app), so no @testable import is needed.
@@ -157,5 +158,277 @@ final class NutritionDatabaseTests: XCTestCase {
         XCTAssertEqual(hits.map(\.name), ["Mojito"])
         XCTAssertTrue(hits[0].isAlcoholic)
         XCTAssertTrue(db.searchDrinks("zzzz-no-such-drink-zzzz").isEmpty)
+    }
+}
+
+// MARK: - Caffeine and drink times (NUTRA-11)
+
+private func drink(_ name: String = "d", at time: Date = Date(), caffeine: Double? = nil) -> Drink {
+    Drink(name: name, volume: 100, nutrition: .zero, isAlcoholic: false, timestamp: time, caffeineMg: caffeine)
+}
+
+private func template(_ name: String) throws -> DrinkTemplate {
+    try XCTUnwrap(NutritionDatabase.shared.drinks.first { $0.name == name }, name)
+}
+
+final class CaffeineTests: XCTestCase {
+    func testCaffeineScalesWithVolume() throws {
+        XCTAssertEqual(try template("Coffee (Black)").caffeineMg(forVolumeMl: 250), 100)
+        XCTAssertEqual(try XCTUnwrap(template("Espresso").caffeineMg(forVolumeMl: 30)), 63, accuracy: 1e-9)
+        XCTAssertNil(try template("Protein Shake").caffeineMg(forVolumeMl: 250))
+        XCTAssertEqual(try template("Water").caffeineMg(forVolumeMl: 250), 0)
+    }
+
+    func testTemplateCaffeineValues() throws {
+        let expected: [String: Double] = [
+            "Coffee (Black)": 40, "Espresso": 210, "Latte": 36, "Decaf Coffee": 1,
+            "Tea (Unsweetened)": 20, "Green Tea": 12, "Coca-Cola": 10, "Diet Cola": 13, "Energy Drink": 32,
+        ]
+        for (name, mg) in expected {
+            XCTAssertEqual(try template(name).caffeineMgPer100ml, mg, name)
+        }
+        let none = ["Water", "Orange Juice", "Apple Juice", "Milk (Whole)", "Milk (Skim)",
+                    "Almond Milk (Unsweetened)", "Sprite"]
+            + NutritionDatabase.shared.drinks.filter(\.isAlcoholic).map(\.name)
+        for name in none {
+            XCTAssertEqual(try template(name).caffeineMgPer100ml, 0, name)
+        }
+        XCTAssertNil(try template("Protein Shake").caffeineMgPer100ml)
+    }
+
+    func testParseCaffeineBlankZeroAndInvalid() {
+        for (text, mg) in [("", nil), ("  ", nil), ("0", 0), ("12,5", 12.5), (" 63 ", 63)] as [(String, Double?)] {
+            let parsed = Drink.parseCaffeine(text)
+            XCTAssertTrue(parsed.valid, text)
+            XCTAssertEqual(parsed.mg, mg, text)
+        }
+        for text in ["-1", "abc", "inf", "nan"] {
+            XCTAssertFalse(Drink.parseCaffeine(text).valid, text)
+        }
+    }
+
+    func testUnknownAndZeroCaffeineAreDistinctAndTotalled() throws {
+        let context = try makeContext()
+        context.insert(drink("unknown"))
+        context.insert(drink("none", caffeine: 0))
+        try context.save()
+        let saved = try ModelContext(context.container).fetch(FetchDescriptor<Drink>())
+        XCTAssertEqual(saved.count, 2)
+        XCTAssertNil(try XCTUnwrap(saved.first { $0.name == "unknown" }).caffeineMg)
+        XCTAssertEqual(saved.first { $0.name == "none" }?.caffeineMg, 0)
+
+        let some = Meal(name: "a", drinks: [drink(), drink(caffeine: 0), drink(caffeine: 63)])
+        let none = Meal(name: "b", drinks: [drink(), drink(caffeine: 0)])
+        let more = Meal(name: "c", drinks: [drink(caffeine: 40)])
+        XCTAssertEqual(some.totalCaffeineMg, 63)
+        XCTAssertEqual(none.totalCaffeineMg, 0)
+        XCTAssertEqual(DailySummary(date: Date(), dateString: "today", meals: [some, none, more]).totalCaffeineMg, 103)
+    }
+}
+
+final class DrinkTimeTests: XCTestCase {
+    func testDrinkTimeFollowsMealTime() {
+        let mealTime = day(0, hour: 12)
+        let exact = drink(at: mealTime)
+        let close = drink(at: mealTime.addingTimeInterval(20))
+        var link = DrinkTimeLink()
+        link.track([exact, close], mealTime: mealTime)
+        XCTAssertEqual(link.following, [exact.id, close.id])
+
+        let newTime = day(-1, hour: 23).addingTimeInterval(59 * 60) // the previous day, across midnight
+        XCTAssertEqual(link.time(of: exact, mealTime: newTime), newTime)
+        link.apply(mealTime: newTime, to: [exact, close])
+        XCTAssertEqual(exact.timestamp, newTime)
+        XCTAssertEqual(close.timestamp, newTime)
+    }
+
+    func testChangedDrinkTimeIsKept() {
+        let mealTime = day(0, hour: 12)
+        let later = day(0, hour: 13)
+        let custom = drink(at: later)
+        var link = DrinkTimeLink()
+        link.track([custom], mealTime: mealTime)
+        link.apply(mealTime: day(0, hour: 9), to: [custom])
+        XCTAssertEqual(custom.timestamp, later)
+
+        // The meal time passes through the drink's own time and moves on again.
+        link.track([custom], mealTime: later)
+        link.apply(mealTime: day(0, hour: 15), to: [custom])
+        XCTAssertEqual(custom.timestamp, later)
+        XCTAssertTrue(link.following.isEmpty)
+    }
+
+    func testApplyWithUneditedMealTimeDoesNotRewrite() {
+        let mealTime = day(0, hour: 12)
+        let original = mealTime.addingTimeInterval(20)
+        let close = drink(at: original)
+        var link = DrinkTimeLink()
+        link.track([close], mealTime: mealTime)
+        link.apply(mealTime: mealTime, to: [close])
+        XCTAssertEqual(close.timestamp, original)
+    }
+
+    func testCloneCopiesCaffeineAndUsesNewMealTime() throws {
+        let context = try makeContext()
+        let mealTime = day(-1, hour: 8)
+        let custom = day(-1, hour: 10)
+        let meal = Meal(name: "Breakfast", timestamp: mealTime)
+        context.insert(meal)
+        let drinks = [drink("unknown", at: mealTime), drink("none", at: mealTime, caffeine: 0),
+                      drink("espresso", at: custom, caffeine: 63)]
+        let food = FoodItem(name: "Egg", weight: 50, nutrition: .zero, timestamp: mealTime)
+        for d in drinks { context.insert(d); d.meal = meal }
+        context.insert(food)
+        food.meal = meal
+        meal.drinks = drinks
+        meal.foods = [food]
+        try context.save()
+
+        let now = day(0, hour: 9)
+        DataManager(modelContext: context).cloneMeal(meal, at: now)
+
+        let meals = try context.fetch(FetchDescriptor<Meal>())
+        XCTAssertEqual(meals.count, 2)
+        let clone = try XCTUnwrap(meals.first { $0.id != meal.id })
+        XCTAssertEqual(clone.timestamp, now)
+        XCTAssertEqual(clone.foods?.map(\.timestamp), [now])
+        let copies = try XCTUnwrap(clone.drinks)
+        XCTAssertEqual(copies.map(\.timestamp), [now, now, now])
+        XCTAssertNil(try XCTUnwrap(copies.first { $0.name == "unknown" }).caffeineMg)
+        XCTAssertEqual(copies.first { $0.name == "none" }?.caffeineMg, 0)
+        XCTAssertEqual(copies.first { $0.name == "espresso" }?.caffeineMg, 63)
+
+        XCTAssertEqual(meal.timestamp, mealTime)
+        XCTAssertEqual(food.timestamp, mealTime)
+        XCTAssertEqual(drinks.map(\.timestamp), [mealTime, mealTime, custom])
+        XCTAssertEqual(drinks.map(\.caffeineMg), [nil, 0, 63])
+    }
+}
+
+/// The meals schema as it was before `Drink.caffeineMg`. The nested classes keep the
+/// entity names, so a store written with these is what an existing install has on disk.
+private enum PreCaffeineSchema {
+    @Model
+    final class FoodItem {
+        var id: UUID = UUID()
+        var name: String = ""
+        var weight: Double = 0
+        var carbohydrates: Double = 0
+        var protein: Double = 0
+        var calories: Double = 0
+        var timestamp: Date = Date()
+        var meal: Meal?
+        init() {}
+    }
+
+    @Model
+    final class Drink {
+        var id: UUID = UUID()
+        var name: String = ""
+        var volume: Double = 0
+        var carbohydrates: Double = 0
+        var protein: Double = 0
+        var calories: Double = 0
+        var isAlcoholic: Bool = false
+        var timestamp: Date = Date()
+        var meal: Meal?
+        init() {}
+    }
+
+    @Model
+    final class Meal {
+        var id: UUID = UUID()
+        var name: String = ""
+        @Relationship(deleteRule: .cascade, inverse: \PreCaffeineSchema.FoodItem.meal)
+        var foods: [PreCaffeineSchema.FoodItem]? = []
+        @Relationship(deleteRule: .cascade, inverse: \PreCaffeineSchema.Drink.meal)
+        var drinks: [PreCaffeineSchema.Drink]? = []
+        var timestamp: Date = Date()
+        var photoData: Data?
+        init() {}
+    }
+}
+
+final class CaffeineMigrationTests: XCTestCase {
+    private var directory: URL!
+
+    override func setUpWithError() throws {
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try FileManager.default.removeItem(at: directory)
+    }
+
+    private var mealsURL: URL { directory.appendingPathComponent("meals.store") }
+    private let drinkTime = Date(timeIntervalSinceReferenceDate: 800_000_000.5)
+
+    /// In its own function so the container is released before the store is reopened.
+    private func writeOldStore() throws {
+        try autoreleasepool {
+            let schema = Schema([PreCaffeineSchema.Meal.self, PreCaffeineSchema.FoodItem.self,
+                                 PreCaffeineSchema.Drink.self])
+            let config = ModelConfiguration(schema: schema, url: mealsURL, cloudKitDatabase: .none)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: [config]))
+            let meal = PreCaffeineSchema.Meal()
+            meal.name = "Lunch"
+            let food = PreCaffeineSchema.FoodItem()
+            food.name = "Rice"
+            let old = PreCaffeineSchema.Drink()
+            old.name = "Cola"
+            old.volume = 330
+            old.timestamp = drinkTime
+            context.insert(meal)
+            context.insert(food)
+            context.insert(old)
+            food.meal = meal
+            old.meal = meal
+            try context.save()
+        }
+    }
+
+    private func open() throws -> ModelContext {
+        ModelContext(try WellbeingContainerFactory.make(
+            mealsURL: mealsURL, wellbeingURL: directory.appendingPathComponent("wellbeing.store"),
+            mealsCloudKit: .none))
+    }
+
+    private func drinkColumns() throws -> [String] {
+        var db: OpaquePointer?
+        defer { sqlite3_close(db) }
+        XCTAssertEqual(sqlite3_open_v2(mealsURL.path, &db, SQLITE_OPEN_READONLY, nil), SQLITE_OK)
+        sqlite3_busy_timeout(db, 5000) // Core Data may still be closing the store.
+        var statement: OpaquePointer?
+        defer { sqlite3_finalize(statement) }
+        XCTAssertEqual(sqlite3_prepare_v2(db, "PRAGMA table_info(ZDRINK)", -1, &statement, nil), SQLITE_OK)
+        var names: [String] = []
+        while sqlite3_step(statement) == SQLITE_ROW {
+            names.append(String(cString: sqlite3_column_text(statement, 1)))
+        }
+        return names
+    }
+
+    func testStoreFromBeforeCaffeineStillOpens() throws {
+        try writeOldStore()
+        XCTAssertTrue(try drinkColumns().contains("ZVOLUME"))
+        XCTAssertFalse(try drinkColumns().contains("ZCAFFEINEMG"))
+
+        try autoreleasepool {
+            let context = try open()
+            let meal = try XCTUnwrap(context.fetch(FetchDescriptor<Meal>()).first)
+            XCTAssertEqual(meal.name, "Lunch")
+            XCTAssertEqual(meal.foods?.map(\.name), ["Rice"])
+            let old = try XCTUnwrap(meal.drinks?.first)
+            XCTAssertEqual(old.name, "Cola")
+            XCTAssertEqual(old.volume, 330)
+            XCTAssertEqual(old.timestamp, drinkTime)
+            XCTAssertNil(old.caffeineMg)
+            old.caffeineMg = 0
+            try context.save()
+        }
+
+        XCTAssertTrue(try drinkColumns().contains("ZCAFFEINEMG"))
+        XCTAssertEqual(try open().fetch(FetchDescriptor<Drink>()).map(\.caffeineMg), [0])
     }
 }

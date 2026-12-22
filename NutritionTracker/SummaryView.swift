@@ -116,6 +116,11 @@ struct SummaryView: View {
                             }
                         }
                         
+                        if summary.totalCaffeineMg > 0 {
+                            Text("Caffeine \(summary.totalCaffeineMg, specifier: "%.0f") mg")
+                                .font(.caption)
+                        }
+                        
                         Text("\(summary.meals.count) meal\(summary.meals.count == 1 ? "" : "s")")
                             .font(.caption)
                             .foregroundColor(.secondary)
