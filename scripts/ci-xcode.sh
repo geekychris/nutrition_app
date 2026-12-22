@@ -86,3 +86,20 @@ xcodebuild -project NutritionTracker.xcodeproj -scheme "$SCHEME" \
   -destination "id=$IPHONE" -derivedDataPath build/DerivedData \
   -resultBundlePath "build/test-$(date +%s).xcresult" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" test 2>&1 | tee build/xcodebuild.log
+
+# The Scenario Lab is debug only: build Release too and check that none of it ships.
+xcodebuild -project NutritionTracker.xcodeproj -scheme "$SCHEME" -configuration Release \
+  -destination "id=$IPHONE" -derivedDataPath build/DerivedData \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build/xcodebuild-release.log
+
+DEBUG_APP=build/DerivedData/Build/Products/Debug-iphonesimulator/NutritionTracker.app
+RELEASE_APP=build/DerivedData/Build/Products/Release-iphonesimulator/NutritionTracker.app
+scenario_files() { find "$1" -name '*.scenario.json' | wc -l | tr -d ' '; }
+fail() { echo "Scenario Lab check: $1" >&2; exit 1; }
+# The Debug checks come first so that the Release ones cannot pass just by looking in the wrong way.
+[ "$(scenario_files "$DEBUG_APP")" = 13 ] || fail "the Debug app does not hold the 13 scenario files"
+grep -rqa ScenarioLab "$DEBUG_APP" || fail "the Lab was not found in the Debug app"
+[ -d "$RELEASE_APP" ] || fail "no Release app at $RELEASE_APP"
+[ "$(scenario_files "$RELEASE_APP")" = 0 ] || fail "the Release app holds scenario files"
+if grep -rqa -e ScenarioLab -e ScenarioGenerator "$RELEASE_APP"; then fail "the Release app holds Lab code"; fi
+echo "Scenario Lab check: present in Debug, absent from Release"

@@ -12,6 +12,12 @@ This directory contains helper scripts for building, deploying, and extending th
 | `increment_build.sh` | Increment build number | Before each new release |
 | `add_nutrition_data.py` | Add nutrition data from CSV | Extending the food/drink database |
 
+## CI gate
+
+`ci-xcode.sh` runs the unit tests, then builds the Release configuration and fails if the
+debug-only Scenario Lab (`NutritionTracker/ScenarioLab/`) or its `*.scenario.json` files are in
+the Release app. A new built-in scenario means updating the file count in the script.
+
 ## Usage
 
 ### 1. Archive for Distribution
