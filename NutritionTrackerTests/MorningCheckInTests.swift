@@ -205,6 +205,21 @@ final class MorningCheckInTests: XCTestCase {
         XCTAssertTrue(makeModel().isShown)
     }
 
+    func testSleepOffAsksNoNight() throws {
+        wellbeing.setEnabled(false, for: .sleep)
+        let empty = makeModel()
+        XCTAssertNil(empty.night)
+        XCTAssertFalse(empty.isShown)
+
+        try addEverything()
+        let model = makeModel()
+        XCTAssertNil(model.night)
+        XCTAssertTrue(model.isShown)
+        model.done(context: context)
+        XCTAssertFalse(model.isShown)
+        XCTAssertEqual(try stored(SleepEntry.self).count, 0)
+    }
+
     // MARK: - Chips
 
     func testChipsNeedFourDaysAndNotYesterday() throws {
