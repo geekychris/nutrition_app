@@ -128,10 +128,17 @@
 		9A0000000000000000000008 /* SunlightCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000008 /* SunlightCard.swift */; };
 		9A0000000000000000000009 /* SunlightEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000009 /* SunlightEditorView.swift */; };
 		9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000010 /* SunlightHistoryView.swift */; };
+		57A000000000000000000001 /* StressLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000001 /* StressLogic.swift */; };
+		57A000000000000000000002 /* StressPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000002 /* StressPlugin.swift */; };
+		57A000000000000000000003 /* StressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000003 /* StressCard.swift */; };
+		57A000000000000000000004 /* StressEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000004 /* StressEditorView.swift */; };
+		57A000000000000000000005 /* StressHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000005 /* StressHistoryView.swift */; };
 		9B0000000000000000000001 /* ActivityLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000001 /* ActivityLogic.swift */; };
 		9B0000000000000000000006 /* SunlightLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000006 /* SunlightLogic.swift */; };
 		9B0000000000000000000011 /* ActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000011 /* ActivityTests.swift */; };
 		9B0000000000000000000012 /* SunlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000012 /* SunlightTests.swift */; };
+		57B000000000000000000001 /* StressLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000001 /* StressLogic.swift */; };
+		57B000000000000000000006 /* StressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000006 /* StressTests.swift */; };
 		4A0000000000000000000001 /* AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000001 /* AITypes.swift */; };
 		4A0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
 		4A0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
@@ -270,6 +277,12 @@
 		9C0000000000000000000010 /* SunlightHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightHistoryView.swift; sourceTree = "<group>"; };
 		9C0000000000000000000011 /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
 		9C0000000000000000000012 /* SunlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightTests.swift; sourceTree = "<group>"; };
+		57C000000000000000000001 /* StressLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressLogic.swift; sourceTree = "<group>"; };
+		57C000000000000000000002 /* StressPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressPlugin.swift; sourceTree = "<group>"; };
+		57C000000000000000000003 /* StressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressCard.swift; sourceTree = "<group>"; };
+		57C000000000000000000004 /* StressEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressEditorView.swift; sourceTree = "<group>"; };
+		57C000000000000000000005 /* StressHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressHistoryView.swift; sourceTree = "<group>"; };
+		57C000000000000000000006 /* StressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressTests.swift; sourceTree = "<group>"; };
 		4C0000000000000000000001 /* AITypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITypes.swift; sourceTree = "<group>"; };
 		4C0000000000000000000002 /* WellbeingAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingAI.swift; sourceTree = "<group>"; };
 		4C0000000000000000000003 /* TemplateAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateAI.swift; sourceTree = "<group>"; };
@@ -374,6 +387,7 @@
 				7C0000000000000000000100 /* Sleep */,
 				9C0000000000000000000100 /* Activity */,
 				9C0000000000000000000200 /* Sunlight */,
+				57C000000000000000000100 /* Stress */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
 				BB0000010000000000000012 /* QuickAddLabel.swift */,
@@ -416,6 +430,7 @@
 				7C0000000000000000000006 /* SleepTests.swift */,
 				9C0000000000000000000011 /* ActivityTests.swift */,
 				9C0000000000000000000012 /* SunlightTests.swift */,
+				57C000000000000000000006 /* StressTests.swift */,
 				4C0000000000000000000009 /* FakeWellbeingAI.swift */,
 				4C0000000000000000000010 /* WellbeingAITests.swift */,
 				4C0000000000000000000011 /* QuickEntryTests.swift */,
@@ -517,6 +532,18 @@
 				9C0000000000000000000010 /* SunlightHistoryView.swift */,
 			);
 			path = Sunlight;
+			sourceTree = "<group>";
+		};
+		57C000000000000000000100 /* Stress */ = {
+			isa = PBXGroup;
+			children = (
+				57C000000000000000000001 /* StressLogic.swift */,
+				57C000000000000000000002 /* StressPlugin.swift */,
+				57C000000000000000000003 /* StressCard.swift */,
+				57C000000000000000000004 /* StressEditorView.swift */,
+				57C000000000000000000005 /* StressHistoryView.swift */,
+			);
+			path = Stress;
 			sourceTree = "<group>";
 		};
 		4D0000000000000000000001 /* AI */ = {
@@ -746,6 +773,11 @@
 				9A0000000000000000000008 /* SunlightCard.swift in Sources */,
 				9A0000000000000000000009 /* SunlightEditorView.swift in Sources */,
 				9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */,
+				57A000000000000000000001 /* StressLogic.swift in Sources */,
+				57A000000000000000000002 /* StressPlugin.swift in Sources */,
+				57A000000000000000000003 /* StressCard.swift in Sources */,
+				57A000000000000000000004 /* StressEditorView.swift in Sources */,
+				57A000000000000000000005 /* StressHistoryView.swift in Sources */,
 				4A0000000000000000000001 /* AITypes.swift in Sources */,
 				4A0000000000000000000002 /* WellbeingAI.swift in Sources */,
 				4A0000000000000000000003 /* TemplateAI.swift in Sources */,
@@ -803,6 +835,8 @@
 				9B0000000000000000000006 /* SunlightLogic.swift in Sources */,
 				9B0000000000000000000011 /* ActivityTests.swift in Sources */,
 				9B0000000000000000000012 /* SunlightTests.swift in Sources */,
+				57B000000000000000000001 /* StressLogic.swift in Sources */,
+				57B000000000000000000006 /* StressTests.swift in Sources */,
 				4B0000000000000000000001 /* AITypes.swift in Sources */,
 				4B0000000000000000000002 /* WellbeingAI.swift in Sources */,
 				4B0000000000000000000003 /* TemplateAI.swift in Sources */,

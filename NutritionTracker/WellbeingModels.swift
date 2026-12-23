@@ -194,13 +194,22 @@ final class StressEntry: WellbeingEntry {
     var day: Date = Date()  // start of the day
     var level: Int = 3  // 1-5
     var note: String = ""
+    var tagsRaw: String = ""  // comma-separated StressTag raw values
+    /// When the level was last tapped on the card.
+    var answeredAt: Date?
 
-    init(day: Date, level: Int, note: String = "",
+    var tags: [StressTag] {
+        get { tagsRaw.split(separator: ",").compactMap { StressTag(rawValue: String($0)) } }
+        set { tagsRaw = StressTag.allCases.filter(newValue.contains).map(\.rawValue).joined(separator: ",") }
+    }
+
+    init(day: Date, level: Int, note: String = "", tags: [StressTag] = [],
          source: WellbeingSource = .manual, sourceName: String = "", externalID: String = "",
          status: EntryStatus = .confirmed, calendar: Calendar = .current) {
         self.day = calendar.startOfDay(for: day)
         self.level = level
         self.note = note
+        self.tags = tags
         self.sourceRaw = source.rawValue
         self.sourceName = sourceName
         self.externalID = externalID
@@ -215,6 +224,7 @@ final class StressEntry: WellbeingEntry {
         day = other.day
         level = other.level
         note = other.note
+        tagsRaw = other.tagsRaw
     }
 }
 

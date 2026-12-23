@@ -39,7 +39,9 @@ enum WellbeingKind: String, CaseIterable, Identifiable {
         case let sunlight as SunlightEntry:
             return SunlightRules.text(minutes: sunlight.minutes, isManual: sunlight.source == .manual)
         case let stress as StressEntry:
-            return "Level \(stress.level) of 5"
+            return ([StressRules.label(stress.level)]
+                    + (stress.tags.isEmpty ? [] : [stress.tags.map(\.label).joined(separator: ", ")]))
+                .joined(separator: " · ")
         case let measurement as BodyMeasurement:
             return summary(of: measurement, unit: unit)
         default:

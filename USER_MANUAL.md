@@ -32,11 +32,12 @@ The app opens on the **Today** tab. The other tabs are Meals, Summary and Settin
 
 The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is mandatory.
 
-- **Suggestions**: entries the app already knows about appear as cards. Tap **Confirm** to accept one, or **Dismiss** to hide it. With two or more, **Confirm all** accepts everything shown. **Edit** and the **Quick add** buttons appear for kinds that have an editor: Sleep, Activity and Sunlight. Imported workouts and daylight from Apple Health appear here too.
+- **Suggestions**: entries the app already knows about appear as cards. Tap **Confirm** to accept one, or **Dismiss** to hide it. With two or more, **Confirm all** accepts everything shown. **Edit** and the **Quick add** buttons appear for kinds that have an editor: Sleep, Activity and Sunlight. Stress has **Edit** but no Quick add button. Imported workouts and daylight from Apple Health appear here too.
 - **Day so far**: your confirmed entries and the day's meal totals. Swipe an entry to delete it; tap it to edit it when an editor is available. Meals are edited on the Meals tab.
 - **Activity**: once you have logged or confirmed an activity, chips show the three you do most often with their usual length, such as **Walk 30 min**. One tap logs it. On today it is taken to have just ended; on a past day it is put at your usual time, or noon. If Apple Health is already suggesting the same workout for that time, the tap confirms that one instead of adding a second.
 - **Adding or changing an activity**: tap **Activity** under Quick add, or tap an activity under Day so far. Choose the kind (walk, run, cycle, strength, swim, yoga or other), start, duration, an optional intensity from 1 to 3, and a note.
 - **Sunlight**: one value per day. If Apple Health has a daylight total it is shown (after you confirm it, if it is still a suggestion). Otherwise tap **None**, **About 15 min**, **About 30 min** or **1 hour or more**. Tapping another replaces it. You can also tap the value to edit it, which replaces an imported total too, or swipe to delete it. A day with nothing chosen is "Not logged", not zero.
+- **Stress**: from 5 pm a card asks "How stressful was today?". Tap a level from 1 (calm) to 5 (very stressful) and it is saved; tap another to change it. You can then tap any of the tags (work, family, health, money, travel, other) and add a short note, or skip both. A day left unanswered can be filled in until noon the next day, on a card marked "Yesterday"; after that the card is gone and the day stays blank. To change or remove a recorded day, tap it under **Day so far**, or swipe to delete it. There are no notifications.
 - **Other days**: use the arrows at the top to go back and forward, up to today.
 - **Deleting imported entries**: an entry that came from another source is hidden rather than removed, so it is not suggested again. Entries without an external source are removed for good.
 - **Type it** (needs Apple Intelligence, see below): write or dictate with the keyboard what happened, for example "slept badly, walked 30 minutes, coke at 4", and tap **Read**. Each sleep, activity, sunlight or drink becomes a card; nothing is saved until you tap **Add** on it, and **Discard** drops it. The entries are for the day shown (words like "yesterday" are not read). Values you did not give (a time, an amount, a volume) are marked "assumed". An hour without am or pm is read as 7 to 11 in the morning, 12 as noon and 1 to 6 as the afternoon. "This morning", "at lunch", "this afternoon" and "this evening" give a rough time, also marked "assumed". Check each card before adding it. Food, stress and body measurements, and drinks the app does not know, are listed as "Not added". Typed entry knows the built-in drinks by their names, plus a few short words such as "coke" or "beer"; it does not look in My Drinks or at the other names that drink search accepts.
@@ -113,7 +114,7 @@ In the **Meals tab**, you'll see:
 
 ### Viewing Summaries
 
-The **Summary tab** has two views of your meals, **Daily** and **Weekly**, plus **Sleep**, **Activity** and **Sunlight** (each shown while that kind is turned on):
+The **Summary tab** has two views of your meals, **Daily** and **Weekly**, plus **Sleep**, **Activity**, **Sunlight** and **Stress** (each shown while that kind is turned on):
 
 #### Daily View
 
@@ -146,6 +147,10 @@ Active minutes per week for the last 8 weeks, by kind. Only confirmed activities
 
 Daily time in daylight over 7 or 30 days, with the average of the days that have a value. A day without one shows "—" and does not count as zero.
 
+#### Stress View
+
+The stress level of each day over **7 days** or **30 days**, with the average of the recorded days, how many days that is, a chart and a list with any tags. A day with nothing recorded is shown as "—" and left out of the average; it is not counted as calm.
+
 Switch between views using the segmented control at the top.
 
 ### Insights
@@ -158,7 +163,7 @@ A pattern needs at least 14 usable days, at least 5 on each side, and a differen
 
 On the **Today** tab, **What was different about this day?** compares a day with your typical day (the middle value of the 28 days before) and lists up to three differences. While the day is still going, only what is already more or later than usual is listed (and stress). For a day with a recorded night there is also **What was different before this night?**
 
-Sleep, activity, sunlight and stress can only be used once they are recorded; this version has no screen for entering stress yet.
+Sleep, activity, sunlight and stress can only be used once they are recorded.
 
 ### AI features
 

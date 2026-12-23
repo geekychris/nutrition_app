@@ -20,6 +20,7 @@ struct SummaryView: View {
         case sleep = "Sleep"
         case activity = "Activity"
         case sunlight = "Sunlight"
+        case stress = "Stress"
 
         /// The well-being kind the view shows; nil for the meal views.
         var kind: WellbeingKind? {
@@ -28,6 +29,7 @@ struct SummaryView: View {
             case .sleep: return .sleep
             case .activity: return .activity
             case .sunlight: return .sunlight
+            case .stress: return .stress
             }
         }
     }
@@ -59,6 +61,8 @@ struct SummaryView: View {
                             ActivityHistoryView()
                         case .sunlight:
                             SunlightHistoryView()
+                        case .stress:
+                            StressHistoryView()
                         }
                     }
                 }
