@@ -244,6 +244,7 @@ See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md#future-enhancements) for full list.
 - No network connections
 - No data collection or analytics
 - No third-party services
+- With your permission, reads from Apple Health: sleep, workouts, steps, time in daylight, weight, blood pressure, State of Mind, heart rate variability and resting heart rate. It is kept on the device and never written back to Apple Health
 
 ## License
 

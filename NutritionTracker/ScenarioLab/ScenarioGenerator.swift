@@ -397,6 +397,35 @@ enum ScenarioGenerator {
         return data
     }
 
+    /// What Apple Health would have held for the planted stress levels, with margins that
+    /// make the answer exact: HRV is well below the usual 45 ms on levels 4 and 5 only.
+    /// Kept out of `GeneratedData`, so it moves none of the other data. `today` gets a low
+    /// reading of its own, so that the suggestion can be seen.
+    static func stressSignals(_ data: GeneratedData, seed: UInt64, today: LocalDay,
+                              timeZone: TimeZone) -> StressSignals {
+        var signals = StressSignals()
+        for record in data.stress where record.day < today {
+            let index = record.day.year * 10_000 + record.day.month * 100 + record.day.day
+            var hrv = SplitMix64(seed: seed, concern: "hrv", day: index)
+            var heart = SplitMix64(seed: seed, concern: "restingHR", day: index)
+            var mood = SplitMix64(seed: seed, concern: "mood", day: index)
+            let isHigh = record.level >= 4
+            let date = record.day.date(in: timeZone)
+            signals.hrv.append(DailyReading(
+                day: date, value: 45 * (isHigh ? hrv.uniform(0.5, 0.6) : hrv.uniform(0.9, 1.1))))
+            signals.restingHeartRate.append(DailyReading(
+                day: date, value: 60 + (isHigh ? heart.uniform(7, 10) : heart.uniform(-2, 2))))
+            if mood.uniform() < 0.25 {
+                signals.moods.append(MoodSample(
+                    uuid: UUID(), date: date, valence: 0.4 * Double(3 - record.level),
+                    labels: isHigh ? [.stressed] : [], isDailyMood: true, sourceName: "Scenario Lab"))
+            }
+        }
+        signals.hrv.append(DailyReading(day: today.date(in: timeZone), value: 45 * 0.55))
+        signals.restingHeartRate.append(DailyReading(day: today.date(in: timeZone), value: 68))
+        return signals
+    }
+
     /// Applied last: per category, exactly `round(share * days with entries)` days lose theirs.
     private static func dropMissing(from data: inout GeneratedData, scenario: Scenario) {
         func drop<Record>(_ records: inout [Record], _ category: DataCategory,

@@ -30,6 +30,7 @@ struct LoadedScenario {
     let container: ModelContainer
     let answerKey: AnswerKey
     let counts: RecordCounts
+    let stressSuggestion: StressSuggestion?
 }
 
 /// The Lab's state. It only ever writes to containers it makes itself: in memory, with
@@ -49,9 +50,14 @@ final class ScenarioSession: ObservableObject {
         let data = ScenarioGenerator.generate(scenario, endDay: endDay, timeZone: timeZone)
         let container = try WellbeingContainerFactory.make(inMemory: true)
         try ScenarioLoader.load(data, into: container.mainContext, calendar: calendar)
+        let today = scenario.endDate.flatMap { LocalDay($0) } ?? endDay
+        let signals = ScenarioGenerator.stressSignals(data, seed: scenario.seed, today: today,
+                                                      timeZone: calendar.timeZone)
+        let suggestion = try ScenarioLoader.loadSuggestion(signals, today: today, into: container.mainContext,
+                                                           calendar: calendar)
         previous = loaded?.container
-        loaded = LoadedScenario(scenario: scenario, container: container,
-                                answerKey: data.answerKey, counts: RecordCounts(data))
+        loaded = LoadedScenario(scenario: scenario, container: container, answerKey: data.answerKey,
+                                counts: RecordCounts(data), stressSuggestion: suggestion)
     }
 
     func leave() {

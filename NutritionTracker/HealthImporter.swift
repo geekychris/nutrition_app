@@ -13,7 +13,12 @@ final class HealthImporter: ObservableObject {
         static let nothingFound = "health.lastFoundNothing"
         static let preferredSleepSource = "health.preferredSleepSource"
         static let sleepSources = "health.seenSleepSources"
+        static let requestedReadTypes = "health.requestedReadTypes"
     }
+
+    /// Goes up when `HealthKitDataSource.readTypes` grows. 2 added State of Mind, heart
+    /// rate variability and resting heart rate.
+    private static let readTypesVersion = 2
 
     /// How far back the first import goes, and the furthest any import goes.
     private static let historyDays = 30
@@ -41,6 +46,7 @@ final class HealthImporter: ObservableObject {
     @Published private(set) var preferredSleepSource: String?
     /// Sleep sources seen so far: bundle identifier to name.
     @Published private(set) var sleepSources: [String: String]
+    @Published private var requestedReadTypes: Int
 
     init(source: any HealthDataSource, container: ModelContainer, defaults: UserDefaults = .standard,
          calendar: Calendar = .current, now: @escaping () -> Date = Date.init) {
@@ -54,11 +60,17 @@ final class HealthImporter: ObservableObject {
         nothingFound = defaults.bool(forKey: Key.nothingFound)
         preferredSleepSource = defaults.string(forKey: Key.preferredSleepSource)
         sleepSources = defaults.dictionary(forKey: Key.sleepSources) as? [String: String] ?? [:]
+        requestedReadTypes = defaults.integer(forKey: Key.requestedReadTypes)
     }
 
     var isAvailable: Bool { source.isAvailable }
 
     var showsNothingFound: Bool { isAvailable && isConnected && nothingFound }
+
+    /// Connected before the app read the stress types: they are not queried until asked for.
+    var needsAccessUpdate: Bool {
+        isAvailable && isConnected && requestedReadTypes < Self.readTypesVersion
+    }
 
     /// Asks for read access (a no-op once answered), then imports. The only place that asks.
     func connect() async {
@@ -71,6 +83,10 @@ final class HealthImporter: ObservableObject {
         }
         isConnected = true
         defaults.set(true, forKey: Key.connected)
+        requestedReadTypes = Self.readTypesVersion
+        defaults.set(Self.readTypesVersion, forKey: Key.requestedReadTypes)
+        // A run in progress started without the new types.
+        if running != nil { runAgain = true }
         await importNow()
     }
 
@@ -106,21 +122,36 @@ final class HealthImporter: ObservableObject {
         let today = calendar.startOfDay(for: time)
         let found = Set(defaults.stringArray(forKey: Key.foundTypes) ?? [])
         var firstDays: [HealthEntryType: Date] = [:]
-        for type in HealthEntryType.allCases {
+        // Stress has no window of its own: only today and yesterday are suggested.
+        for type in HealthEntryType.allCases where type != .stress {
             firstDays[type] = firstDay(today: today, time: time, found: found.contains(type.rawValue))
         }
         let firstDay = firstDays.values.min()!
         do {
             // One day earlier, so that a night starting the evening before is whole.
             let samples = try await source.samples(from: day(firstDay, adding: -1), to: time, calendar: calendar)
+            var signals: StressSignals?
+            var stressError: Error?
+            if requestedReadTypes >= Self.readTypesVersion {
+                do {
+                    // Yesterday's usual values need the 30 days before it.
+                    let from = day(today, adding: -(StressSuggestionRules.baselineDays + 1))
+                    signals = try await source.stressSignals(from: from, to: time, calendar: calendar)
+                } catch {
+                    stressError = error
+                }
+            }
             // No suspension from here on: nothing may change between reading and writing.
             remember(samples.sleep)
-            let types = try write(samples, firstDays: firstDays, today: today)
+            let types = try write(samples, signals: signals, firstDays: firstDays, today: today)
+            let empty = samples.isEmpty && (signals?.isEmpty ?? true)
             lastImport = time
-            lastError = nil
-            nothingFound = samples.isEmpty
+            lastError = stressError.map {
+                "Could not read stress data from Apple Health: \($0.localizedDescription)"
+            }
+            nothingFound = empty
             defaults.set(time, forKey: Key.lastImport)
-            defaults.set(samples.isEmpty, forKey: Key.nothingFound)
+            defaults.set(empty, forKey: Key.nothingFound)
             defaults.set(found.union(types.map(\.rawValue)).sorted(), forKey: Key.foundTypes)
         } catch {
             lastError = "Could not import from Apple Health: \(error.localizedDescription)"
@@ -153,17 +184,24 @@ final class HealthImporter: ObservableObject {
     }
 
     /// Stores what falls inside each type's window, and returns the types found there.
-    private func write(_ samples: HealthSamples, firstDays: [HealthEntryType: Date],
-                       today: Date) throws -> Set<HealthEntryType> {
+    private func write(_ samples: HealthSamples, signals: StressSignals?,
+                       firstDays: [HealthEntryType: Date], today: Date) throws -> Set<HealthEntryType> {
         let firstDay = firstDays.values.min()!
         let found = HealthMapping.candidates(from: samples, preferredSleepSource: preferredSleepSource,
                                              calendar: calendar)
             .filter { $0.day(in: calendar) >= firstDays[$0.type]! }
         let context = container.mainContext
         let store = WellbeingStore(context: context, calendar: calendar)
-        let resolved = HealthReconciler.resolve(
-            found, existing: try existing(in: context, from: day(firstDay, adding: -2)), calendar: calendar)
         let yesterday = day(today, adding: -1)
+        let stress = signals.map { signals in
+            [yesterday, today].compactMap { day in
+                StressSuggestionRules.suggestion(for: day, signals: signals, calendar: calendar)
+                    .map { HealthMapping.stressCandidate($0, day: day, calendar: calendar) }
+            }
+        } ?? []
+        let resolved = HealthReconciler.resolve(
+            found + stress, existing: try existing(in: context, from: day(firstDay, adding: -2)),
+            calendar: calendar)
 
         for candidate in resolved {
             // A replacement is always the user's call, however old the night is.
@@ -192,6 +230,12 @@ final class HealthImporter: ObservableObject {
                 try store.upsertSuggestion(BodyMeasurement(
                     kind: .bloodPressure, timestamp: candidate.start, systolic: systolic, diastolic: diastolic,
                     source: .appleHealth, sourceName: name, externalID: id), status: status)
+            case let .stress(level, evidence):
+                // How someone felt is theirs to say: never confirmed for them.
+                try store.upsertSuggestion(StressEntry(
+                    day: candidate.start, level: level, evidence: evidence, source: .appleHealth,
+                    sourceName: name, externalID: id, status: .suggested, calendar: calendar),
+                    status: .suggested)
             }
         }
         return Set(found.map(\.type))
@@ -227,6 +271,11 @@ final class HealthImporter: ObservableObject {
             .map {
                 row($0, $0.kind == .weight ? .weight : .bloodPressure, $0.timestamp, $0.timestamp,
                     calendar.startOfDay(for: $0.timestamp))
+            }
+        rows += try context.fetch(FetchDescriptor<StressEntry>(predicate: #Predicate { $0.day >= from }))
+            .map {
+                row($0, .stress, $0.day, $0.day, HealthMapping.stressDay(
+                    externalID: $0.externalID, stored: $0.day, calendar: calendar))
             }
         return rows
     }

@@ -10,6 +10,13 @@ struct StressCard: View {
             Section(prompt.isYesterday ? "Stress · Yesterday" : "Stress") {
                 Text(prompt.isYesterday ? "How stressful was yesterday?" : "How stressful was today?")
                 levels(prompt)
+                if prompt.level == nil, let suggested = prompt.suggestedLevel {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Suggested: \(StressRules.label(suggested)). Tap \(suggested) to confirm, or another level.")
+                        StressEvidenceView(evidence: prompt.evidence)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
                 if let level = prompt.level {
                     Text(StressRules.label(level))
                         .foregroundStyle(.secondary)
@@ -30,13 +37,14 @@ struct StressCard: View {
         VStack(spacing: 4) {
             HStack {
                 ForEach(1...5, id: \.self) { level in
-                    selectable(prompt.level == level) {
+                    let isSuggested = prompt.level == nil && prompt.suggestedLevel == level
+                    selectable(prompt.level == level, isHighlighted: isSuggested) {
                         setLevel(level, prompt)
                     } label: {
                         Text("\(level)")
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .accessibilityLabel("Stress: \(StressRules.label(level))")
+                    .accessibilityLabel("Stress: \(StressRules.label(level))\(isSuggested ? ", suggested" : "")")
                 }
             }
             // Five across leaves no room for larger digits: they would be clipped.
@@ -82,13 +90,16 @@ struct StressCard: View {
     }
 
     @ViewBuilder
-    private func selectable(_ isSelected: Bool, action: @escaping () -> Void,
+    private func selectable(_ isSelected: Bool, isHighlighted: Bool = false, action: @escaping () -> Void,
                             @ViewBuilder label: () -> some View) -> some View {
         let button = Button(action: action, label: label)
         if isSelected {
             button
                 .buttonStyle(.borderedProminent)
                 .accessibilityAddTraits(.isSelected)
+        } else if isHighlighted {
+            // Stands out, but is not an answer yet.
+            button.buttonStyle(.borderedProminent)
         } else {
             button.buttonStyle(.bordered)
         }

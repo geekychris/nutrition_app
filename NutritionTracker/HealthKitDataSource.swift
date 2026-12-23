@@ -17,7 +17,10 @@ struct HealthKitDataSource: HealthDataSource {
         HKQuantityType(.timeInDaylight),
         HKQuantityType(.bodyMass),
         HKQuantityType(.bloodPressureSystolic),
-        HKQuantityType(.bloodPressureDiastolic)
+        HKQuantityType(.bloodPressureDiastolic),
+        HKObjectType.stateOfMindType(),
+        HKQuantityType(.heartRateVariabilitySDNN),
+        HKQuantityType(.restingHeartRate)
     ]
 
     func requestReadAccess() async throws {
@@ -63,6 +66,42 @@ struct HealthKitDataSource: HealthDataSource {
 
         result.daylight = try await daylight(from: from, to: to, predicate: predicate, calendar: calendar)
         return result
+    }
+
+    func stressSignals(from: Date, to: Date, calendar: Calendar) async throws -> StressSignals {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        var result = StressSignals()
+        result.moods = try await fetch(.stateOfMind(predicate)).map {
+            Self.mood(from: $0, sourceName: $0.sourceRevision.source.name)
+        }
+        result.hrv = try await dailyMeans(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli),
+                                          from: from, to: to, predicate: predicate, calendar: calendar)
+        result.restingHeartRate = try await dailyMeans(.restingHeartRate,
+                                                       unit: .count().unitDivided(by: .minute()),
+                                                       from: from, to: to, predicate: predicate,
+                                                       calendar: calendar)
+        return result
+    }
+
+    private func dailyMeans(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from: Date, to: Date,
+                            predicate: NSPredicate, calendar: Calendar) async throws -> [DailyReading] {
+        let query = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(identifier), predicate: predicate),
+            options: .discreteAverage,
+            anchorDate: calendar.startOfDay(for: from),
+            intervalComponents: DateComponents(day: 1))
+        do {
+            let collection = try await query.result(for: store)
+            var readings: [DailyReading] = []
+            collection.enumerateStatistics(from: from, to: to) { statistics, _ in
+                if let mean = statistics.averageQuantity() {
+                    readings.append(DailyReading(day: statistics.startDate, value: mean.doubleValue(for: unit)))
+                }
+            }
+            return readings
+        } catch let error as HKError where error.code == .errorNoData {
+            return []
+        }
     }
 
     private func fetch<S: HKSample>(_ predicate: HKSamplePredicate<S>) async throws -> [S] {
@@ -114,6 +153,20 @@ struct HealthKitDataSource: HealthDataSource {
         case .asleepREM: return .rem
         default: return nil
         }
+    }
+
+    static func mood(from sample: HKStateOfMind, sourceName: String) -> MoodSample {
+        let labels = sample.labels.compactMap { label -> MoodLabel? in
+            switch label {
+            case .stressed: return .stressed
+            case .anxious: return .anxious
+            case .overwhelmed: return .overwhelmed
+            case .worried: return .worried
+            default: return nil
+            }
+        }
+        return MoodSample(uuid: sample.uuid, date: sample.startDate, valence: sample.valence,
+                          labels: Set(labels), isDailyMood: sample.kind == .dailyMood, sourceName: sourceName)
     }
 
     static func kind(for type: HKWorkoutActivityType) -> ActivityKind {

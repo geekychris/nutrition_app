@@ -65,5 +65,19 @@ enum ScenarioLoader {
         }
         try context.save()
     }
+
+    /// Stores today's suggestion as the Health import would, if the signals give one.
+    static func loadSuggestion(_ signals: StressSignals, today: LocalDay, into context: ModelContext,
+                               calendar: Calendar) throws -> StressSuggestion? {
+        let gregorian = LocalDay.calendar(calendar.timeZone)
+        let day = today.date(minutes: 12 * 60, in: calendar.timeZone)
+        guard let suggestion = StressSuggestionRules.suggestion(for: day, signals: signals,
+                                                                calendar: gregorian) else { return nil }
+        context.insert(StressEntry(day: day, level: suggestion.level, evidence: suggestion.evidence,
+                                   source: .appleHealth, sourceName: sourceName,
+                                   status: .suggested, calendar: gregorian))
+        try context.save()
+        return suggestion
+    }
 }
 #endif

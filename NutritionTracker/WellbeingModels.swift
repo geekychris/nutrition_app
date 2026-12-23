@@ -197,18 +197,21 @@ final class StressEntry: WellbeingEntry {
     var tagsRaw: String = ""  // comma-separated StressTag raw values
     /// When the level was last tapped on the card.
     var answeredAt: Date?
+    /// What a suggestion from Apple Health rests on; empty for everything else.
+    var evidence: String = ""
 
     var tags: [StressTag] {
         get { tagsRaw.split(separator: ",").compactMap { StressTag(rawValue: String($0)) } }
         set { tagsRaw = StressTag.allCases.filter(newValue.contains).map(\.rawValue).joined(separator: ",") }
     }
 
-    init(day: Date, level: Int, note: String = "", tags: [StressTag] = [],
+    init(day: Date, level: Int, note: String = "", evidence: String = "", tags: [StressTag] = [],
          source: WellbeingSource = .manual, sourceName: String = "", externalID: String = "",
          status: EntryStatus = .confirmed, calendar: Calendar = .current) {
         self.day = calendar.startOfDay(for: day)
         self.level = level
         self.note = note
+        self.evidence = evidence
         self.tags = tags
         self.sourceRaw = source.rawValue
         self.sourceName = sourceName
@@ -225,6 +228,7 @@ final class StressEntry: WellbeingEntry {
         level = other.level
         note = other.note
         tagsRaw = other.tagsRaw
+        evidence = other.evidence
     }
 }
 

@@ -198,7 +198,9 @@ final class HealthMappingTests: XCTestCase {
         let expected: Set<HKObjectType> = [
             HKCategoryType(.sleepAnalysis), HKObjectType.workoutType(), HKQuantityType(.stepCount),
             HKQuantityType(.timeInDaylight), HKQuantityType(.bodyMass),
-            HKQuantityType(.bloodPressureSystolic), HKQuantityType(.bloodPressureDiastolic)
+            HKQuantityType(.bloodPressureSystolic), HKQuantityType(.bloodPressureDiastolic),
+            HKObjectType.stateOfMindType(), HKQuantityType(.heartRateVariabilitySDNN),
+            HKQuantityType(.restingHeartRate)
         ]
         XCTAssertEqual(HealthKitDataSource.readTypes, expected)
         XCTAssertFalse(HealthKitDataSource.readTypes.contains { $0 is HKCorrelationType })
@@ -234,6 +236,15 @@ private final class FakeHealth: HealthDataSource {
     var error: Error?
     var ranges: [(from: Date, to: Date)] = []
     var accessRequests = 0
+    var stress = StressSignals()
+    var stressError: Error?
+    var stressRanges: [(from: Date, to: Date)] = []
+
+    func stressSignals(from: Date, to: Date, calendar: Calendar) async throws -> StressSignals {
+        stressRanges.append((from, to))
+        if let stressError { throw stressError }
+        return stress
+    }
 
     func requestReadAccess() async throws { accessRequests += 1 }
 
@@ -843,6 +854,105 @@ final class HealthImporterTests: XCTestCase {
         _ = await (one, two)
         XCTAssertEqual(fake.ranges.count, 1)
         XCTAssertEqual(try everyID().count, 7)
+    }
+
+    // MARK: NUTRA-21: stress suggestions
+
+    /// Eight usual days, then low HRV on March 8, 9 and 10. Readings are at noon, so they
+    /// keep their date in the other zones used here.
+    private func lowVariability(_ low: Double = 28) -> StressSignals {
+        StressSignals(hrv: (-1...7).map { DailyReading(day: at($0, 12), value: 45) }
+                      + (8...10).map { DailyReading(day: at($0, 12), value: low) })
+    }
+
+    private func stressRows() throws -> [StressEntry] {
+        try rows(StressEntry.self).sorted { $0.day < $1.day }
+    }
+
+    func testStressImportAndReimport() async throws {
+        fake.stress = lowVariability()
+        let importer = await connected()
+        XCTAssertEqual(fake.stressRanges.last?.from, at(-21))
+        var stored = try stressRows()
+        // Yesterday and today only, whatever older days look like.
+        XCTAssertEqual(stored.map(\.externalID), ["hk:stress:2026-03-09", "hk:stress:2026-03-10"])
+        XCTAssertEqual(stored.map(\.status), [.suggested, .suggested])
+        XCTAssertEqual(stored.map(\.source), [.appleHealth, .appleHealth])
+        XCTAssertEqual(stored.map(\.level), [4, 4])
+        XCTAssertEqual(stored.last?.evidence, "Possibly stressed\nHRV 28 ms vs your usual 45")
+
+        await importer.importNow()
+        var tokyo = Calendar(identifier: .gregorian)
+        tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        await HealthImporter(source: fake, container: container, defaults: defaults, calendar: tokyo,
+                             now: { [unowned self] in self.now }).importNow()
+        XCTAssertEqual(try stressRows().count, 2)
+
+        fake.stress = lowVariability(20)
+        await importer.importNow()
+        stored = try stressRows()
+        XCTAssertEqual(stored.count, 2)
+        XCTAssertEqual(stored.last?.evidence, "Possibly stressed\nHRV 20 ms vs your usual 45")
+        XCTAssertNil(importer.lastError)
+    }
+
+    func testStressRespectsDecisions() async throws {
+        let manual = StressEntry(day: at(10), level: 2, calendar: utc)
+        container.mainContext.insert(manual)
+        try container.mainContext.save()
+        fake.stress = lowVariability()
+        let importer = await connected()
+        // The check-in for today stands; only yesterday is suggested.
+        XCTAssertEqual(try stressRows().map(\.externalID), ["hk:stress:2026-03-09", ""])
+
+        let yesterday = try XCTUnwrap(stressRows().first)
+        for status in [EntryStatus.dismissed, .confirmed] {
+            yesterday.status = status
+            try container.mainContext.save()
+            fake.stress = lowVariability(status == .dismissed ? 20 : 15)
+            await importer.importNow()
+            XCTAssertEqual(try stressRows().count, 2)
+            XCTAssertEqual(yesterday.status, status)
+            XCTAssertEqual(yesterday.evidence, "Possibly stressed\nHRV 28 ms vs your usual 45")
+        }
+        XCTAssertEqual(manual.level, 2)
+    }
+
+    func testStressDeniedOrFailing() async throws {
+        // Denied access looks like no data.
+        let denied = await connected()
+        XCTAssertTrue(try stressRows().isEmpty)
+        XCTAssertNil(denied.lastError)
+        XCTAssertTrue(denied.nothingFound)
+
+        fake.stress = lowVariability()
+        await denied.importNow()
+        XCTAssertFalse(denied.nothingFound)
+
+        fake.data = everything
+        fake.stressError = FakeError()
+        now = at(11, 12)
+        await denied.importNow()
+        XCTAssertFalse(try nights().isEmpty)
+        XCTAssertEqual(denied.lastImport, now)
+        XCTAssertEqual(denied.lastError?.hasPrefix("Could not read stress data"), true)
+    }
+
+    func testAlreadyConnectedIsAskedExplicitly() async throws {
+        defaults.set(true, forKey: "health.connected")
+        fake.stress = lowVariability()
+        let importer = makeImporter()
+        XCTAssertTrue(importer.needsAccessUpdate)
+        await importer.importNow()
+        XCTAssertTrue(fake.stressRanges.isEmpty)
+        XCTAssertEqual(fake.accessRequests, 0)
+        XCTAssertTrue(try stressRows().isEmpty)
+
+        await importer.connect()
+        XCTAssertEqual(fake.accessRequests, 1)
+        XCTAssertFalse(importer.needsAccessUpdate)
+        XCTAssertFalse(makeImporter().needsAccessUpdate)
+        XCTAssertEqual(try stressRows().count, 2)
     }
 
     func testImportWritesOnlyToItsContainer() async throws {

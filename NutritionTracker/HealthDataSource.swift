@@ -63,6 +63,40 @@ struct HealthSamples {
     }
 }
 
+/// The State of Mind labels that speak of stress; the others are not read.
+enum MoodLabel: CaseIterable {
+    case stressed, anxious, overwhelmed, worried
+}
+
+/// One State of Mind log.
+struct MoodSample {
+    var uuid: UUID
+    var date: Date
+    /// -1 (very unpleasant) to 1 (very pleasant).
+    var valence: Double
+    var labels: Set<MoodLabel>
+    /// How the whole day felt, as opposed to one moment.
+    var isDailyMood: Bool
+    var sourceName: String
+}
+
+/// One day's mean of a measurement, already merged across sources.
+struct DailyReading {
+    var day: Date
+    var value: Double
+}
+
+/// What a stress suggestion is made from. Nothing of it is stored.
+struct StressSignals {
+    var moods: [MoodSample] = []
+    /// Heart-rate variability (SDNN) in milliseconds.
+    var hrv: [DailyReading] = []
+    /// Resting heart rate in beats per minute.
+    var restingHeartRate: [DailyReading] = []
+
+    var isEmpty: Bool { moods.isEmpty && hrv.isEmpty && restingHeartRate.isEmpty }
+}
+
 protocol HealthDataSource {
     /// False where there is no HealthKit store (for example on a Mac).
     var isAvailable: Bool { get }
@@ -70,4 +104,6 @@ protocol HealthDataSource {
     /// a denied type simply returns no samples.
     func requestReadAccess() async throws
     func samples(from: Date, to: Date, calendar: Calendar) async throws -> HealthSamples
+    /// Asked for separately, so that a failure here never blocks the other types.
+    func stressSignals(from: Date, to: Date, calendar: Calendar) async throws -> StressSignals
 }

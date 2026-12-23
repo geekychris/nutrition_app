@@ -10,6 +10,10 @@ private final class DaylightSource: HealthDataSource {
 
     func requestReadAccess() async throws {}
 
+    func stressSignals(from: Date, to: Date, calendar: Calendar) async throws -> StressSignals {
+        StressSignals()
+    }
+
     func samples(from: Date, to: Date, calendar: Calendar) async throws -> HealthSamples {
         HealthSamples(daylight: [DaylightTotal(day: day, minutes: minutes)])
     }
