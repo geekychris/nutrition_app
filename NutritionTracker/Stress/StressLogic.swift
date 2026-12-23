@@ -19,6 +19,9 @@ struct StressPrompt: Equatable {
     var level: Int? = nil
     var tags: [StressTag] = []
     var note = ""
+    /// From a suggestion waiting for an answer; `level` is then nil.
+    var suggestedLevel: Int? = nil
+    var evidence = ""
 }
 
 /// One calendar day of history; nil level = missed.
@@ -95,13 +98,19 @@ enum StressRules {
         func recorded(_ day: Date) throws -> StressEntry? {
             value(of: try rows(on: day, store: store)).flatMap { $0.status == .confirmed ? $0 : nil }
         }
-        func prompt(_ day: Date, _ entry: StressEntry?) -> StressPrompt {
-            StressPrompt(day: day, isYesterday: day != today, level: entry?.level,
-                         tags: entry?.tags ?? [], note: entry?.note ?? "")
+        func prompt(_ day: Date, _ entry: StressEntry?) throws -> StressPrompt {
+            var result = StressPrompt(day: day, isYesterday: day != today, level: entry?.level,
+                                      tags: entry?.tags ?? [], note: entry?.note ?? "")
+            if entry == nil, let suggested = value(of: try rows(on: day, store: store)),
+               suggested.status == .suggested, suggested.source == .appleHealth {
+                result.suggestedLevel = suggested.level
+                result.evidence = suggested.evidence
+            }
+            return result
         }
 
         if shownDay == today, hour >= eveningHour {
-            return prompt(today, try recorded(today))
+            return try prompt(today, try recorded(today))
         }
         guard hour < lateAnswerHour, shownDay == today || shownDay == yesterday else { return nil }
         let entry = try recorded(yesterday)
@@ -109,7 +118,7 @@ enum StressRules {
         if let entry, !(entry.answeredAt.map { calendar.isDate($0, inSameDayAs: now) } ?? false) {
             return nil
         }
-        return prompt(yesterday, entry)
+        return try prompt(yesterday, entry)
     }
 
     static func dayCard(_ day: Date, store: WellbeingStore, now: Date) throws -> WellbeingDayCard {

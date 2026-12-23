@@ -11,6 +11,8 @@ struct StressEditorView: View {
     @State private var level: Int?
     @State private var tags: Set<StressTag> = []
     @State private var note = ""
+    /// Set while the pre-filled level is still only a suggestion.
+    @State private var evidence = ""
     @State private var loaded = false
     @State private var errorMessage: String?
 
@@ -27,6 +29,11 @@ struct StressEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if !evidence.isEmpty {
+                    Section("Suggested from Apple Health") {
+                        StressEvidenceView(evidence: evidence)
+                    }
+                }
                 Section("Stress on \(day.formatted(date: .abbreviated, time: .omitted))") {
                     ForEach(1...5, id: \.self) { option in
                         row(StressRules.label(option), isSelected: level == option) {
@@ -101,6 +108,7 @@ struct StressEditorView: View {
                 level = entry.level
                 tags = Set(entry.tags)
                 note = entry.note
+                if entry.status == .suggested { evidence = entry.evidence }
             }
         } catch {
             errorMessage = error.localizedDescription

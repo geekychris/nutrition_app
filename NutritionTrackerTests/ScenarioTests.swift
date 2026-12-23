@@ -249,6 +249,32 @@ final class ScenarioGeneratorTests: XCTestCase {
         XCTAssertEqual(try builtIn("sparse-logger").missingShare, 0.6)
     }
 
+    func testHealthSignalsMatchPlantedStress() throws {
+        for builtInScenario in try builtIns() {
+            let data = generate(complete(builtInScenario))
+            func signals() -> StressSignals {
+                ScenarioGenerator.stressSignals(data, seed: builtInScenario.seed, today: fixedEndDay,
+                                                timeZone: utcZone)
+            }
+            let made = signals()
+            XCTAssertEqual(made.hrv.map(\.value), signals().hrv.map(\.value))
+            XCTAssertEqual(made.moods.map(\.date), signals().moods.map(\.date))
+            // Scenarios with their own end date have days after the fixed "today".
+            let records = data.stress.filter { $0.day < fixedEndDay }
+            for (index, record) in records.enumerated() where index >= StressSuggestionRules.minimumDays {
+                let day = record.day.date(in: utcZone)
+                let hrvOnly = StressSignals(hrv: made.hrv, restingHeartRate: made.restingHeartRate)
+                let hint = StressSuggestionRules.suggestion(for: day, signals: hrvOnly, calendar: utc)
+                XCTAssertEqual(hint != nil, record.level >= 4, "\(builtInScenario.id) \(record.day)")
+            }
+            for mood in made.moods {
+                let record = try XCTUnwrap(records.first { $0.day.date(in: utcZone) == mood.date })
+                XCTAssertEqual(StressSuggestionRules.level(valence: mood.valence, labels: mood.labels),
+                               record.level, builtInScenario.id)
+            }
+        }
+    }
+
     func testNewUserHasSixDays() throws {
         let data = generate(try builtIn("new-user"))
         XCTAssertEqual(data.sleeps.count, 6)
@@ -418,7 +444,12 @@ final class ScenarioLoadingTests: XCTestCase {
         XCTAssertEqual(try count(SleepEntry.self, in: context), loaded.counts.sleeps)
         XCTAssertEqual(try count(ActivityEntry.self, in: context), loaded.counts.activities)
         XCTAssertEqual(try count(SunlightEntry.self, in: context), loaded.counts.sunlight)
-        XCTAssertEqual(try count(StressEntry.self, in: context), loaded.counts.stress)
+        // Plus today's suggestion from the made-up Health signals.
+        XCTAssertEqual(try count(StressEntry.self, in: context), loaded.counts.stress + 1)
+        XCTAssertEqual(loaded.stressSuggestion?.level, 4)
+        XCTAssertEqual(loaded.stressSuggestion?.evidence.contains("HRV"), true)
+        let suggested = try context.fetch(FetchDescriptor<StressEntry>()).filter { $0.status == .suggested }
+        XCTAssertEqual(suggested.map(\.source), [.appleHealth])
         XCTAssertEqual(try count(BodyMeasurement.self, in: context), loaded.counts.measurements)
 
         let drinks = try context.fetch(FetchDescriptor<Drink>())
@@ -429,6 +460,14 @@ final class ScenarioLoadingTests: XCTestCase {
         })
         let stored = try XCTUnwrap(drinks.first { $0.timestamp == late.time })
         XCTAssertEqual(stored.caffeineMg, late.caffeineMg)
+    }
+
+    func testNewUserGetsNoStressSuggestion() throws {
+        let session = ScenarioSession()
+        try load(session, try builtIn("new-user"))
+        let loaded = try XCTUnwrap(session.loaded)
+        XCTAssertNil(loaded.stressSuggestion)
+        XCTAssertEqual(try count(StressEntry.self, in: loaded.container.mainContext), loaded.counts.stress)
     }
 
     func testEveryLabStoreIsInMemoryWithoutCloudKit() throws {

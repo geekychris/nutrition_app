@@ -129,6 +129,8 @@
 		9A0000000000000000000009 /* SunlightEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000009 /* SunlightEditorView.swift */; };
 		9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000010 /* SunlightHistoryView.swift */; };
 		57A000000000000000000001 /* StressLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000001 /* StressLogic.swift */; };
+		57A000000000000000000007 /* StressSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000007 /* StressSuggestion.swift */; };
+		57A000000000000000000008 /* StressEvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000008 /* StressEvidenceView.swift */; };
 		57A000000000000000000002 /* StressPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000002 /* StressPlugin.swift */; };
 		57A000000000000000000003 /* StressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000003 /* StressCard.swift */; };
 		57A000000000000000000004 /* StressEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000004 /* StressEditorView.swift */; };
@@ -139,6 +141,8 @@
 		9B0000000000000000000012 /* SunlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0000000000000000000012 /* SunlightTests.swift */; };
 		57B000000000000000000001 /* StressLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000001 /* StressLogic.swift */; };
 		57B000000000000000000006 /* StressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000006 /* StressTests.swift */; };
+		57B000000000000000000007 /* StressSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000007 /* StressSuggestion.swift */; };
+		57B000000000000000000009 /* StressSuggestionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C000000000000000000009 /* StressSuggestionTests.swift */; };
 		4A0000000000000000000001 /* AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000001 /* AITypes.swift */; };
 		4A0000000000000000000002 /* WellbeingAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000002 /* WellbeingAI.swift */; };
 		4A0000000000000000000003 /* TemplateAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0000000000000000000003 /* TemplateAI.swift */; };
@@ -278,11 +282,14 @@
 		9C0000000000000000000011 /* ActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTests.swift; sourceTree = "<group>"; };
 		9C0000000000000000000012 /* SunlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunlightTests.swift; sourceTree = "<group>"; };
 		57C000000000000000000001 /* StressLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressLogic.swift; sourceTree = "<group>"; };
+		57C000000000000000000007 /* StressSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressSuggestion.swift; sourceTree = "<group>"; };
+		57C000000000000000000008 /* StressEvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressEvidenceView.swift; sourceTree = "<group>"; };
 		57C000000000000000000002 /* StressPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressPlugin.swift; sourceTree = "<group>"; };
 		57C000000000000000000003 /* StressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressCard.swift; sourceTree = "<group>"; };
 		57C000000000000000000004 /* StressEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressEditorView.swift; sourceTree = "<group>"; };
 		57C000000000000000000005 /* StressHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressHistoryView.swift; sourceTree = "<group>"; };
 		57C000000000000000000006 /* StressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressTests.swift; sourceTree = "<group>"; };
+		57C000000000000000000009 /* StressSuggestionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressSuggestionTests.swift; sourceTree = "<group>"; };
 		4C0000000000000000000001 /* AITypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITypes.swift; sourceTree = "<group>"; };
 		4C0000000000000000000002 /* WellbeingAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingAI.swift; sourceTree = "<group>"; };
 		4C0000000000000000000003 /* TemplateAI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateAI.swift; sourceTree = "<group>"; };
@@ -431,6 +438,7 @@
 				9C0000000000000000000011 /* ActivityTests.swift */,
 				9C0000000000000000000012 /* SunlightTests.swift */,
 				57C000000000000000000006 /* StressTests.swift */,
+				57C000000000000000000009 /* StressSuggestionTests.swift */,
 				4C0000000000000000000009 /* FakeWellbeingAI.swift */,
 				4C0000000000000000000010 /* WellbeingAITests.swift */,
 				4C0000000000000000000011 /* QuickEntryTests.swift */,
@@ -538,6 +546,8 @@
 			isa = PBXGroup;
 			children = (
 				57C000000000000000000001 /* StressLogic.swift */,
+				57C000000000000000000007 /* StressSuggestion.swift */,
+				57C000000000000000000008 /* StressEvidenceView.swift */,
 				57C000000000000000000002 /* StressPlugin.swift */,
 				57C000000000000000000003 /* StressCard.swift */,
 				57C000000000000000000004 /* StressEditorView.swift */,
@@ -774,6 +784,8 @@
 				9A0000000000000000000009 /* SunlightEditorView.swift in Sources */,
 				9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */,
 				57A000000000000000000001 /* StressLogic.swift in Sources */,
+				57A000000000000000000007 /* StressSuggestion.swift in Sources */,
+				57A000000000000000000008 /* StressEvidenceView.swift in Sources */,
 				57A000000000000000000002 /* StressPlugin.swift in Sources */,
 				57A000000000000000000003 /* StressCard.swift in Sources */,
 				57A000000000000000000004 /* StressEditorView.swift in Sources */,
@@ -837,6 +849,8 @@
 				9B0000000000000000000012 /* SunlightTests.swift in Sources */,
 				57B000000000000000000001 /* StressLogic.swift in Sources */,
 				57B000000000000000000006 /* StressTests.swift in Sources */,
+				57B000000000000000000007 /* StressSuggestion.swift in Sources */,
+				57B000000000000000000009 /* StressSuggestionTests.swift in Sources */,
 				4B0000000000000000000001 /* AITypes.swift in Sources */,
 				4B0000000000000000000002 /* WellbeingAI.swift in Sources */,
 				4B0000000000000000000003 /* TemplateAI.swift in Sources */,
@@ -1002,7 +1016,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to photograph meals";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight and blood pressure from Apple Health to suggest entries on the Today screen. It never writes to Apple Health.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight, blood pressure, State of Mind, heart rate variability and resting heart rate from Apple Health to suggest entries, including your stress level, on the Today screen. It never writes to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1039,7 +1053,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to photograph meals";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight and blood pressure from Apple Health to suggest entries on the Today screen. It never writes to Apple Health.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutritionTracker reads sleep, workouts, steps, time in daylight, weight, blood pressure, State of Mind, heart rate variability and resting heart rate from Apple Health to suggest entries, including your stress level, on the Today screen. It never writes to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

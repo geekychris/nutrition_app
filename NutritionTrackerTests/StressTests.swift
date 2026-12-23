@@ -275,4 +275,48 @@ final class StressTests: XCTestCase {
         settings.setEnabled(false, for: .stress)
         XCTAssertTrue(model.dayCards.isEmpty)
     }
+
+    // MARK: - Suggestions from Apple Health (NUTRA-21)
+
+    private let evidence = "Possibly stressed\nHRV 28 ms vs your usual 45"
+
+    @discardableResult
+    private func suggest(_ day: Int, status: EntryStatus = .suggested) throws -> StressEntry {
+        let entry = StressEntry(day: date(day), level: 4, evidence: evidence, source: .appleHealth,
+                                externalID: "hk:stress:2026-03-\(day)", status: status, calendar: calendar)
+        try store.save(entry)
+        return entry
+    }
+
+    func testCheckInPrefillsFromSuggestion() throws {
+        for (day, now, level) in [(20, date(20, 18), 4), (19, date(20, 9), 2)] {
+            try suggest(day)
+            var asked = try XCTUnwrap(prompt(20, at: now))
+            XCTAssertNil(asked.level)
+            XCTAssertEqual(asked.suggestedLevel, 4)
+            XCTAssertEqual(asked.evidence, evidence)
+
+            try setLevel(level, day, at: now)
+
+            let rows = try saved().filter { StressRules.dayOf($0, calendar: calendar) == date(day) }
+            XCTAssertEqual(rows.map(\.status), [.confirmed])
+            XCTAssertEqual(rows.map(\.level), [level])
+            XCTAssertEqual(rows.map(\.externalID), ["hk:stress:2026-03-\(day)"])
+            asked = try XCTUnwrap(prompt(20, at: now))
+            XCTAssertEqual(asked.level, level)
+            XCTAssertNil(asked.suggestedLevel)
+        }
+    }
+
+    func testDismissedSuggestionDoesNotPrefill() throws {
+        try suggest(20, status: .dismissed)
+        XCTAssertEqual(try prompt(20, at: date(20, 18)), StressPrompt(day: date(20), isYesterday: false))
+    }
+
+    func testEditorSaveConfirmsSuggestion() throws {
+        try suggest(20)
+        try save(2)
+        XCTAssertEqual(try saved().map(\.status), [.confirmed])
+        XCTAssertEqual(try saved().map(\.level), [2])
+    }
 }

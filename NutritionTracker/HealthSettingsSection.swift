@@ -36,6 +36,18 @@ struct HealthSettingsSection: View {
         }
         .disabled(health.isImporting)
 
+        if health.needsAccessUpdate {
+            VStack(alignment: .leading, spacing: 4) {
+                Button("Allow stress data from Apple Health") {
+                    Task { await health.connect() }
+                }
+                .buttonStyle(.borderless)
+                Text("Adds State of Mind, heart rate variability and resting heart rate, to suggest your stress level.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+
         HStack {
             Text("Last import")
             Spacer()

@@ -187,6 +187,21 @@ final class WellbeingUpsertTests: XCTestCase {
         XCTAssertEqual(updated.id, id)
     }
 
+    func testUpsertCopiesStressEvidenceOnlyWhileSuggested() throws {
+        let store = try makeStore()
+        func entry(_ evidence: String) -> StressEntry {
+            StressEntry(day: Date(), level: 4, evidence: evidence, externalID: "s", status: .suggested)
+        }
+        try store.upsertSuggestion(entry("first"))
+        try store.upsertSuggestion(entry("second"))
+        let row = try XCTUnwrap(store.context.fetch(FetchDescriptor<StressEntry>()).first)
+        XCTAssertEqual(row.evidence, "second")
+        row.status = .confirmed
+        try store.save(row)
+        try store.upsertSuggestion(entry("third"))
+        XCTAssertEqual(row.evidence, "second")
+    }
+
     func testUpsertNeverOverwritesConfirmed() throws {
         try assertProtected(.confirmed)
     }

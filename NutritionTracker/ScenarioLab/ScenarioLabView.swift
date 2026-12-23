@@ -113,6 +113,9 @@ struct ScenarioLabView: View {
                      + String(format: "%+.1f (noise %.1f)", effect.delta, effect.noise))
                     .font(.callout)
             }
+            LabeledContent("Stress suggestion today",
+                           value: loaded.stressSuggestion?.evidence
+                               ?? "None (fewer than 7 days of HRV, or no signal)")
         }
         Section("Records") {
             LabeledContent("Meals", value: "\(loaded.counts.meals)")

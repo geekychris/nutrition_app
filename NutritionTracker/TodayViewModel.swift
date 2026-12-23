@@ -145,7 +145,10 @@ final class TodayViewModel: ObservableObject {
 
     /// Replacements are a choice between two nights, so "Confirm all" leaves them out.
     private var confirmable: [WellbeingItem] {
-        suggestions.filter { replaced(by: $0) == nil }
+        suggestions.filter {
+            // A bulk tap must not turn a guess about feelings into a record.
+            replaced(by: $0) == nil && !($0.entry is StressEntry && $0.entry.source == .appleHealth)
+        }
     }
 
     var showsConfirmAll: Bool { confirmable.count >= 2 }

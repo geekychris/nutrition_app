@@ -93,6 +93,41 @@ final class TodayTests: XCTestCase {
         XCTAssertEqual(model.confirmed.map(\.kind), [.sleep])
     }
 
+    @discardableResult
+    private func addHealthStress() throws -> StressEntry {
+        let entry = StressEntry(day: date(10), level: 4, evidence: "Possibly stressed", source: .appleHealth,
+                                externalID: "hk:stress:2026-03-10", status: .suggested, calendar: calendar)
+        try WellbeingStore(context: context, calendar: calendar).save(entry)
+        return entry
+    }
+
+    func testConfirmingHealthStressSuggestion() throws {
+        try addHealthStress()
+        let model = makeModel()
+        model.confirm(try XCTUnwrap(model.suggestions.first))
+        XCTAssertEqual(try stored(StressEntry.self).map(\.status), [.confirmed])
+        XCTAssertEqual(model.confirmed.map(\.kind), [.stress])
+    }
+
+    func testDismissingHealthStressSuggestion() throws {
+        try addHealthStress()
+        let model = makeModel()
+        model.dismiss(try XCTUnwrap(model.suggestions.first))
+        XCTAssertEqual(try stored(StressEntry.self).map(\.status), [.dismissed])
+    }
+
+    func testConfirmAllSkipsHealthStress() throws {
+        try addHealthStress()
+        try addSleep()
+        XCTAssertFalse(makeModel().showsConfirmAll)
+        try addSunlight()
+        let model = makeModel()
+        XCTAssertTrue(model.showsConfirmAll)
+        model.confirmAll()
+        XCTAssertEqual(model.confirmed.count, 2)
+        XCTAssertEqual(model.suggestions.map(\.kind), [.stress])
+    }
+
     func testDismissPersists() throws {
         try addSleep()
         let model = makeModel()

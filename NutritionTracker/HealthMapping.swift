@@ -3,7 +3,7 @@ import Foundation
 // Pure mapping from Apple Health samples to the entries the app stores.
 
 enum HealthEntryType: String, CaseIterable {
-    case sleep, activity, daylight, weight, bloodPressure
+    case sleep, activity, daylight, weight, bloodPressure, stress
 }
 
 /// One entry the import would like to store.
@@ -14,6 +14,7 @@ struct HealthCandidate: Equatable {
         case daylight(minutes: Int)
         case weight(kg: Double)
         case bloodPressure(systolic: Int, diastolic: Int)
+        case stress(level: Int, evidence: String)
     }
 
     var externalID: String
@@ -31,6 +32,7 @@ struct HealthCandidate: Equatable {
         case .daylight: return .daylight
         case .weight: return .weight
         case .bloodPressure: return .bloodPressure
+        case .stress: return .stress
         }
     }
 
@@ -84,8 +86,30 @@ enum HealthMapping {
     /// another day. An imported row's ID keeps the date itself; other rows count for
     /// the nearest midnight.
     static func sunlightDay(externalID: String, stored: Date, calendar: Calendar) -> Date {
-        if externalID.hasPrefix(daylightPrefix) {
-            let parts = externalID.dropFirst(daylightPrefix.count).prefix(10)
+        dayInID(externalID, prefix: daylightPrefix, stored: stored, calendar: calendar)
+    }
+
+    private static let stressPrefix = "hk:stress:"
+
+    /// Like `sunlightDay`, for a stored stress level.
+    static func stressDay(externalID: String, stored: Date, calendar: Calendar) -> Date {
+        dayInID(externalID, prefix: stressPrefix, stored: stored, calendar: calendar)
+    }
+
+    /// The one suggestion a day can have from Apple Health.
+    static func stressCandidate(_ suggestion: StressSuggestion, day: Date,
+                                calendar: Calendar) -> HealthCandidate {
+        let start = calendar.startOfDay(for: day)
+        return HealthCandidate(externalID: stressPrefix + dayKey(start, calendar),
+                               sourceName: suggestion.sourceName,
+                               start: start, end: calendar.date(byAdding: .day, value: 1, to: start)!,
+                               value: .stress(level: suggestion.level, evidence: suggestion.evidence))
+    }
+
+    private static func dayInID(_ externalID: String, prefix: String, stored: Date,
+                                calendar: Calendar) -> Date {
+        if externalID.hasPrefix(prefix) {
+            let parts = externalID.dropFirst(prefix.count).prefix(10)
                 .split(separator: "-").compactMap { Int($0) }
             // Midnights of one date are at most 26 hours apart between time zones. Further
             // off, the ID was written with another calendar.
@@ -337,7 +361,7 @@ enum HealthReconciler {
             guard c.type == row.type, !isOutgrown(row, by: c) else { return false }
             switch c.type {
             case .sleep, .activity: return mostlyOverlap(c.start, c.end, row.start, row.end)
-            case .daylight: return c.day(in: calendar) == row.day
+            case .daylight, .stress: return c.day(in: calendar) == row.day
             case .weight, .bloodPressure: return abs(c.start.timeIntervalSince(row.start)) <= 60
             }
         }
