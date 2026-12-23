@@ -3,6 +3,7 @@ import SwiftUI
 /// "How stressful was today?": one tap saves; tags and a note are optional.
 struct StressCard: View {
     let context: WellbeingDayCardContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         if case .stress(let prompt?) = context.content {
@@ -38,6 +39,8 @@ struct StressCard: View {
                     .accessibilityLabel("Stress: \(StressRules.label(level))")
                 }
             }
+            // Five across leaves no room for larger digits: they would be clipped.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             HStack {
                 Text(StressRules.label(1))
                 Spacer()
@@ -50,7 +53,11 @@ struct StressCard: View {
     }
 
     private func tags(_ prompt: StressPrompt) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 90))]) {
+        // Several columns cut the names short at accessibility text sizes.
+        let columns = dynamicTypeSize.isAccessibilitySize
+            ? [GridItem(.flexible())]
+            : [GridItem(.adaptive(minimum: 90))]
+        return LazyVGrid(columns: columns) {
             ForEach(StressTag.allCases) { tag in
                 selectable(prompt.tags.contains(tag)) {
                     context.perform { model, _, now, persist in
@@ -59,7 +66,6 @@ struct StressCard: View {
                     }
                 } label: {
                     Text(tag.label)
-                        .lineLimit(1)
                         .frame(maxWidth: .infinity, minHeight: 32)
                 }
             }
