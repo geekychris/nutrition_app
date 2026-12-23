@@ -131,7 +131,20 @@ final class TodayViewModel: ObservableObject {
         items.filter { $0.kind == kind }
     }
 
-    var showsConfirmAll: Bool { suggestions.count >= 2 }
+    /// The manual night that confirming this suggested import would replace; nil for
+    /// any other item.
+    func replaced(by item: WellbeingItem) -> SleepEntry? {
+        guard let sleep = item.entry as? SleepEntry else { return nil }
+        return SleepRules.replaceable(by: sleep, among: items.compactMap { $0.entry as? SleepEntry },
+                                      calendar: calendar)
+    }
+
+    /// Replacements are a choice between two nights, so "Confirm all" leaves them out.
+    private var confirmable: [WellbeingItem] {
+        suggestions.filter { replaced(by: $0) == nil }
+    }
+
+    var showsConfirmAll: Bool { confirmable.count >= 2 }
 
     var quickAddKinds: [WellbeingKind] {
         WellbeingKind.allCases.filter { registeredKinds.contains($0) && settings.isEnabled($0) }
@@ -208,8 +221,14 @@ final class TodayViewModel: ObservableObject {
         reload()
     }
 
+    /// For a replacement, this also retires the manual night.
     func confirm(_ item: WellbeingItem) {
-        setStatus(.confirmed, of: [item])
+        guard let manual = replaced(by: item), let sleep = item.entry as? SleepEntry else {
+            setStatus(.confirmed, of: [item])
+            return
+        }
+        let undo = SleepRules.supersede([manual], with: sleep)
+        setStatus(.confirmed, of: [item], onFailure: undo)
     }
 
     /// One tap on a rating: stores it and confirms.
@@ -219,7 +238,11 @@ final class TodayViewModel: ObservableObject {
         } else if let sleep = item.entry as? SleepEntry {
             let previous = sleep.quality
             sleep.quality = quality
-            setStatus(.confirmed, of: [item]) { sleep.quality = previous }
+            let undo = replaced(by: item).map { SleepRules.supersede([$0], with: sleep) }
+            setStatus(.confirmed, of: [item]) {
+                undo?()
+                sleep.quality = previous
+            }
         } else {
             confirm(item)
         }
@@ -246,7 +269,7 @@ final class TodayViewModel: ObservableObject {
 
     /// Confirms what is on screen only: hidden kinds and other days stay as they are.
     func confirmAll() {
-        setStatus(.confirmed, of: suggestions)
+        setStatus(.confirmed, of: confirmable)
     }
 
     /// An imported entry is kept as dismissed, so a later import cannot suggest it again.

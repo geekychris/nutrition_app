@@ -166,7 +166,9 @@ final class HealthImporter: ObservableObject {
         let yesterday = day(today, adding: -1)
 
         for candidate in resolved {
-            let status: EntryStatus = candidate.day(in: calendar) >= yesterday ? .suggested : .confirmed
+            // A replacement is always the user's call, however old the night is.
+            let status: EntryStatus = candidate.replacesManual || candidate.day(in: calendar) >= yesterday
+                ? .suggested : .confirmed
             let name = candidate.sourceName
             let id = candidate.externalID
             switch candidate.value {
@@ -205,7 +207,12 @@ final class HealthImporter: ObservableObject {
         }
         var rows: [ExistingEntry] = []
         rows += try context.fetch(FetchDescriptor<SleepEntry>(predicate: #Predicate { $0.end >= from }))
-            .map { row($0, .sleep, $0.start, $0.end, $0.day(in: calendar)) }
+            .map {
+                var night = row($0, .sleep, $0.start, $0.end, $0.day(in: calendar))
+                night.isManualNight = $0.source == .manual && $0.status == .confirmed && SleepRules.isMainSleep($0)
+                night.isReplaceable = night.isManualNight && $0.fromUsualTimes != false
+                return night
+            }
         rows += try context.fetch(FetchDescriptor<ActivityEntry>(predicate: #Predicate { $0.start >= from }))
             .map {
                 row($0, .activity, $0.start, $0.start.addingTimeInterval(Double($0.durationMinutes) * 60),

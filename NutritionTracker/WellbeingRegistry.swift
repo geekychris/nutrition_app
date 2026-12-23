@@ -13,6 +13,8 @@ struct WellbeingCardContext {
     let entry: any WellbeingEntry
     /// Rates the entry (1-5) and confirms it.
     let confirmWithQuality: (Int) -> Void
+    /// The stored entry that confirming this one would replace.
+    var replaces: (any WellbeingEntry)? = nil
 }
 
 /// What a plugin's card for the shown day is given.

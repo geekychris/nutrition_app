@@ -21,6 +21,8 @@ struct HealthCandidate: Equatable {
     var start: Date
     var end: Date
     var value: Value
+    /// Set by reconciling: a manual night of this day is stored, so the user is asked.
+    var replacesManual = false
 
     var type: HealthEntryType {
         switch value {
@@ -310,11 +312,17 @@ struct ExistingEntry {
     var day: Date
     var status: EntryStatus
     var isImported: Bool
+    /// A confirmed manual night, long enough to be the day's main sleep.
+    var isManualNight = false
+    /// A manual night the user did not time by hand: an import may offer to replace it.
+    var isReplaceable = false
 }
 
 enum HealthReconciler {
     /// Gives each candidate the `externalID` of the imported row that already holds the
-    /// same event, and drops those the user has decided on or logged by hand.
+    /// same event, and drops those the user has decided on or logged by hand. A night is
+    /// not dropped for a manual one from the usual times: it is marked to be offered
+    /// as a replacement, as is one that would be a second night beside a manual one.
     static func resolve(_ candidates: [HealthCandidate], existing: [ExistingEntry],
                         calendar: Calendar) -> [HealthCandidate] {
         /// A decided sleep of nap length never stands for a night: the user decided
@@ -364,8 +372,17 @@ enum HealthReconciler {
                 result.externalID = id
                 return result
             }
-            if existing.contains(where: { $0.status != .suggested && matches(candidate, $0) }) {
+            var isNight = false
+            if case let .sleep(asleepMinutes, isNap) = candidate.value {
+                isNight = !isNap && asleepMinutes >= InsightDays.minimumMainSleep
+            }
+            if existing.contains(where: {
+                $0.status != .suggested && !(isNight && $0.isReplaceable) && matches(candidate, $0)
+            }) {
                 return nil
+            }
+            result.replacesManual = isNight && existing.contains {
+                $0.isManualNight && $0.day == candidate.day(in: calendar)
             }
             // An outgrown row keeps its ID, so the night needs another one.
             if taken.contains(result.externalID) || existing.contains(where: { sameID(candidate, $0) }) {
