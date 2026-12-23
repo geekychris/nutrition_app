@@ -300,7 +300,9 @@ final class TodayTests: XCTestCase {
         XCTAssertEqual(text(SleepEntry(start: date(9, 23), end: date(10, 7), asleepMinutes: 450)), "7 h 30 min")
         XCTAssertEqual(text(ActivityEntry(kind: .walk, start: date(10, 8), durationMinutes: 30)), "Walk · 30 min")
         XCTAssertEqual(text(SunlightEntry(day: date(10), minutes: 25)), "25 min")
-        XCTAssertEqual(text(StressEntry(day: date(10), level: 3)), "Level 3 of 5")
+        XCTAssertEqual(text(StressEntry(day: date(10), level: 3)), "Somewhat stressful")
+        XCTAssertEqual(text(StressEntry(day: date(10), level: 3, tags: [.money, .work])),
+                       "Somewhat stressful · Work, Money")
         let weight = BodyMeasurement(kind: .weight, timestamp: date(10), weightKg: 70.5)
         XCTAssertEqual(text(weight), "70.5 kg")
         XCTAssertEqual(text(weight, .imperial), "155.4 lb")

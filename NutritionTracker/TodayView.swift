@@ -12,7 +12,8 @@ struct TodayView: View {
     @StateObject private var model = TodayViewModel(
         registeredKinds: WellbeingRegistry.standard.registeredKinds,
         offers: WellbeingRegistry.standard.offers,
-        dayCards: WellbeingRegistry.standard.dayCards)
+        dayCards: WellbeingRegistry.standard.dayCards,
+        withoutQuickAdd: WellbeingRegistry.standard.withoutQuickAdd)
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
     @StateObject private var quickEntry = QuickEntryModel()

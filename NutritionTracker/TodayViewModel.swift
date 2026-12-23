@@ -27,6 +27,7 @@ enum WellbeingDayCard: Equatable {
     /// The day's entries are all it needs.
     case entries
     case usualActivities([UsualActivity])
+    case stress(StressPrompt?)
 }
 
 typealias WellbeingDayCardProvider =
@@ -48,6 +49,7 @@ struct WellbeingDayCardItem: Identifiable {
 final class TodayViewModel: ObservableObject {
     private let settings: WellbeingSettings
     private let registeredKinds: Set<WellbeingKind>
+    private let withoutQuickAdd: Set<WellbeingKind>
     private let offerProviders: [WellbeingKind: WellbeingOfferProvider]
     private let dayCardProviders: [WellbeingKind: WellbeingDayCardProvider]
     private let calendar: Calendar
@@ -72,6 +74,7 @@ final class TodayViewModel: ObservableObject {
          registeredKinds: Set<WellbeingKind>,
          offers: [WellbeingKind: WellbeingOfferProvider] = [:],
          dayCards: [WellbeingKind: WellbeingDayCardProvider] = [:],
+         withoutQuickAdd: Set<WellbeingKind> = [],
          calendar: Calendar = .current,
          now: @escaping () -> Date = Date.init,
          save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
@@ -79,6 +82,7 @@ final class TodayViewModel: ObservableObject {
         self.registeredKinds = registeredKinds
         self.offerProviders = offers
         self.dayCardProviders = dayCards
+        self.withoutQuickAdd = withoutQuickAdd
         self.calendar = calendar
         self.now = now
         self.save = save
@@ -147,7 +151,9 @@ final class TodayViewModel: ObservableObject {
     var showsConfirmAll: Bool { confirmable.count >= 2 }
 
     var quickAddKinds: [WellbeingKind] {
-        WellbeingKind.allCases.filter { registeredKinds.contains($0) && settings.isEnabled($0) }
+        WellbeingKind.allCases.filter {
+            registeredKinds.contains($0) && !withoutQuickAdd.contains($0) && settings.isEnabled($0)
+        }
     }
 
     func canEdit(_ kind: WellbeingKind) -> Bool {
@@ -175,7 +181,7 @@ final class TodayViewModel: ObservableObject {
             loaded += try store.sleep(on: from).map { WellbeingItem(kind: .sleep, entry: $0, time: $0.end) }
             loaded += try store.activities(on: from).map { WellbeingItem(kind: .activity, entry: $0, time: $0.start) }
             loaded += try SunlightRules.rows(on: from, store: store).map { WellbeingItem(kind: .sunlight, entry: $0, time: $0.day) }
-            loaded += try store.stress(on: from).map { WellbeingItem(kind: .stress, entry: $0, time: $0.day) }
+            loaded += try StressRules.rows(on: from, store: store).map { WellbeingItem(kind: .stress, entry: $0, time: $0.day) }
             loaded += try store.measurements(on: from).map { WellbeingItem(kind: .body, entry: $0, time: $0.timestamp) }
 
             let meals = try context.fetch(FetchDescriptor<Meal>(
