@@ -11,7 +11,19 @@ struct NutritionTrackerApp: App {
         let container: ModelContainer
         do {
             // Meals (CloudKit) and well-being (local only) live in separate stores
+            #if DEBUG
+            // UI tests: an in-memory store and an empty drink library, so real data is untouched.
+            if ProcessInfo.processInfo.arguments.contains("-uiTesting") {
+                let suite = "uiTesting"
+                UserDefaults().removePersistentDomain(forName: suite)
+                DrinkLibrary.shared = DrinkLibrary(defaults: UserDefaults(suiteName: suite) ?? .standard)
+                container = try WellbeingContainerFactory.make(inMemory: true)
+            } else {
+                container = try WellbeingContainerFactory.make()
+            }
+            #else
             container = try WellbeingContainerFactory.make()
+            #endif
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }

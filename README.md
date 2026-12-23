@@ -13,7 +13,7 @@ A native iOS app for tracking food and drink intake, monitoring macronutrients, 
 ## Features
 
 - 📊 **Track Meals**: Record meals with multiple food items and drinks
-- 🗄️ **Nutrition Database**: 50+ foods and 20+ drinks with nutritional data
+- 🗄️ **Nutrition Database**: Foods plus several hundred drinks, with serving sizes, recents, favorites and USDA online search
 - 🔍 **Smart Search**: Auto-complete suggestions as you type
 - 📈 **Analytics**: Daily and weekly summaries with interactive charts
 - 💾 **Persistent Storage**: All data saved locally on device
@@ -165,9 +165,10 @@ The app includes a built-in nutrition database with:
 - **Dairy**: Milk, cheese, yogurt
 - **Nuts**: Almonds, peanuts, walnuts
 
-### Drinks (20+ items)
-- **Non-Alcoholic**: Water, coffee, tea, juices, sodas
-- **Alcoholic**: Beer, wine, spirits, cocktails
+### Drinks (`dataset/DRINKS.csv`)
+- Coffee, tea, sodas, energy and sports drinks, juices, milks, beer, wine, spirits, cocktails and more
+- Each row has per-100 ml values, synonyms, serving sizes and its source
+- Generated: edit `scripts/drinks_manifest.csv`, then run `python3 -I scripts/build_drinks.py surveyDownload.json` (the USDA FNDDS download; see the script's header)
 
 All values are per 100g (foods) or 100ml (drinks).
 

@@ -1,166 +1,201 @@
+import SwiftData
 import SwiftUI
 
+/// Pick a drink: favorites and recents first, or search, then a serving.
 struct AddDrinkView: View {
     @Binding var drinks: [Drink]
     let mealTime: Date
     @Environment(\.dismiss) var dismiss
+    @Environment(\.modelContext) private var modelContext
     @ObservedObject var settings = SettingsManager.shared
-    
-    @State private var name = ""
-    @State private var volumeInput = "" // In the user's display unit (ml or fl oz)
-    @State private var carbs = ""
-    @State private var protein = ""
-    @State private var calories = ""
-    @State private var isAlcoholic = false
-    @State private var caffeine = "" // Blank means unknown
-    @State private var time: Date
-    @State private var showingSuggestions = false
-    @State private var searchResults: [DrinkTemplate] = []
-    
+    @ObservedObject private var library = DrinkLibrary.shared
+
+    @State private var query = ""
+    @State private var path: [Route] = []
+    @State private var history: [Drink] = []
+
+    private enum Route: Hashable {
+        case drink(DrinkTemplate, volumeMl: Double?, servingLabel: String?, canSave: Bool)
+        case custom(String)
+        case category(String)
+        case online(String)
+    }
+
+    private static let common = ["Coffee (Black)", "Latte", "Cappuccino", "Tea (Unsweetened)",
+                                 "Water", "Coca-Cola", "Beer (Regular)", "Wine (Red)"]
+
+    private var catalog: [DrinkTemplate] { NutritionDatabase.shared.drinks }
+
     init(drinks: Binding<[Drink]>, mealTime: Date) {
         _drinks = drinks
         self.mealTime = mealTime
-        _time = State(initialValue: mealTime)
     }
-    
+
     var body: some View {
-        NavigationView {
-            Form {
-                Section(header: Text("Drink Details")) {
-                    TextField("Name (e.g., Beer)", text: $name)
-                        .onChange(of: name) { oldValue, newValue in
-                            searchResults = NutritionDatabase.shared.searchDrinks(newValue)
-                            showingSuggestions = !newValue.isEmpty && !searchResults.isEmpty
-                        }
-                    
-                    if showingSuggestions {
-                        ForEach(searchResults.prefix(5)) { template in
-                            Button(action: {
-                                selectDrink(template)
-                            }) {
-                                HStack {
-                                    VStack(alignment: .leading) {
-                                        HStack {
-                                            Text(template.name)
-                                                .foregroundColor(.primary)
-                                            if template.isAlcoholic {
-                                                Text("🍺")
-                                                    .font(.caption)
-                                            }
-                                        }
-                                        Text("\(template.category) • \(template.nutritionPer100ml.calories, specifier: "%.0f") cal/100ml")
-                                            .font(.caption)
-                                            .foregroundColor(.secondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                }
-                            }
+        NavigationStack(path: $path) {
+            // Once per render: it matches up to 200 saved drinks against the catalog.
+            let recents = recents
+            List {
+                if query.trimmingCharacters(in: .whitespaces).isEmpty {
+                    browseSections(recents)
+                    otherWays
+                } else {
+                    // Above the matches, which can be long enough to bury them.
+                    otherWays
+                    Section {
+                        ForEach(NutritionDatabase.shared.searchDrinks(query, extra: library.saved)) {
+                            row($0, recents: recents)
                         }
                     }
-                    
-                    HStack {
-                        TextField(settings.measurementUnit.volumeUnit, text: $volumeInput)
-                            .onChange(of: volumeInput) { _, _ in
-                                recalculateNutrition()
-                            }
-                        .keyboardType(.decimalPad)
-                        
-                        Text(settings.measurementUnit.volumeUnit)
-                            .foregroundColor(.secondary)
-                    }
-                    DatePicker("Time", selection: $time, displayedComponents: [.date, .hourAndMinute])
-                    Toggle("Alcoholic", isOn: $isAlcoholic)
                 }
-                
-                Section(header: Text("Nutrition Information")) {
-                    TextField("Carbohydrates (g)", text: $carbs)
-                        .keyboardType(.decimalPad)
-                    TextField("Protein (g)", text: $protein)
-                        .keyboardType(.decimalPad)
-                    TextField("Calories (kcal)", text: $calories)
-                        .keyboardType(.decimalPad)
-                    TextField("Caffeine (mg, optional)", text: $caffeine)
-                        .keyboardType(.decimalPad)
-                }
-                
-                Button("Add Drink") {
-                    addDrink()
-                }
-                .disabled(!isValid)
             }
             .navigationTitle("Add Drink")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: "Search drinks")
+            .autocorrectionDisabled()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
             }
+            .navigationDestination(for: Route.self) { destination($0) }
+            .onAppear { history = (try? modelContext.fetch(RecentDrinks.descriptor)) ?? [] }
         }
     }
-    
-    /// Volume in ml parsed from the input field, converting from fl oz when imperial.
-    private var volumeMl: Double? {
-        guard let value = Double(volumeInput.replacingOccurrences(of: ",", with: ".")) else { return nil }
-        return settings.measurementUnit == .imperial ? settings.fluidOuncesToMl(value) : value
+
+    /// From saved meals and the meal being edited.
+    private var recents: [RecentDrink] {
+        RecentDrinks.from(records: drinks + history, catalog: library.saved + catalog)
     }
-    
-    private var isValid: Bool {
-        !name.isEmpty &&
-        (volumeMl ?? 0) > 0 &&
-        Double(carbs) != nil &&
-        Double(protein) != nil &&
-        Double(calories) != nil &&
-        Drink.parseCaffeine(caffeine).valid
-    }
-    
-    private func selectDrink(_ template: DrinkTemplate) {
-        name = template.name
-        isAlcoholic = template.isAlcoholic
-        showingSuggestions = false
-        
-        if (volumeMl ?? 0) <= 0 {
-            // Default to 100 ml (or a round fl oz amount)
-            volumeInput = settings.measurementUnit == .imperial ? "3.4" : "100"
-        }
-        recalculateNutrition()
-    }
-    
-    private func recalculateNutrition() {
-        // Find if current name matches a template
-        if let template = NutritionDatabase.shared.drinks.first(where: { $0.name == name }),
-           let volumeVal = volumeMl, volumeVal > 0 {
-            let ratio = volumeVal / 100.0
-            carbs = String(format: "%.1f", template.nutritionPer100ml.carbohydrates * ratio)
-            protein = String(format: "%.1f", template.nutritionPer100ml.protein * ratio)
-            calories = String(format: "%.0f", template.nutritionPer100ml.calories * ratio)
-            caffeine = template.caffeineMg(forVolumeMl: volumeVal).map { String(format: "%.0f", $0) } ?? ""
+
+    private var otherWays: some View {
+        Section {
+            Button("Custom drink") { path.append(.custom(query)) }
+            Button(query.isEmpty ? "Search online" : "Search online for \"\(query)\"") {
+                path.append(.online(query))
+            }
         }
     }
-    
-    private func addDrink() {
-        guard let volumeVal = volumeMl,
-              let carbsVal = Double(carbs),
-              let proteinVal = Double(protein),
-              let caloriesVal = Double(calories) else {
-            return
+
+    private func isName(_ a: String, _ b: String) -> Bool {
+        a.caseInsensitiveCompare(b) == .orderedSame
+    }
+
+    @ViewBuilder
+    private func browseSections(_ recents: [RecentDrink]) -> some View {
+        if !library.favorites.isEmpty {
+            Section(header: Text("Favorites")) {
+                ForEach(library.favorites, id: \.template.name) { favorite in
+                    // Adding a drink updates its favorite, so this is also how it was last had.
+                    quickRow(library.current(favorite.template, catalog: catalog),
+                             volumeMl: favorite.volumeMl, servingLabel: favorite.servingLabel)
+                }
+            }
         }
-        
-        let drink = Drink(
-            name: name,
-            volume: volumeVal,
-            nutrition: NutritionInfo(
-                carbohydrates: carbsVal,
-                protein: proteinVal,
-                calories: caloriesVal
-            ),
-            isAlcoholic: isAlcoholic,
-            timestamp: time,
-            caffeineMg: Drink.parseCaffeine(caffeine).mg
-        )
-        
+        // Each drink has one row: a favorite is not repeated under Recent or Common.
+        let others = recents.filter { !library.isFavorite($0.template.name) }
+        if !others.isEmpty {
+            Section(header: Text("Recent")) {
+                ForEach(others, id: \.template.name) {
+                    quickRow($0.template, volumeMl: $0.volumeMl, servingLabel: $0.servingLabel)
+                }
+            }
+        }
+        if !library.saved.isEmpty {
+            Section(header: Text("My drinks")) {
+                ForEach(library.saved) { row($0, recents: recents) }
+                    .onDelete { offsets in
+                        offsets.map { library.saved[$0].name }.forEach(library.deleteSaved)
+                    }
+            }
+        }
+        let common = Self.common.filter { name in
+            !library.isFavorite(name) && !recents.contains { isName($0.template.name, name) }
+        }
+        Section(header: Text("Common")) {
+            ForEach(common.compactMap { name in catalog.first { $0.name == name } }) { row($0, recents: recents) }
+        }
+        Section(header: Text("Browse")) {
+            ForEach(DrinkCategory.all, id: \.self) { category in
+                NavigationLink(category, value: Route.category(category))
+            }
+        }
+    }
+
+    private func row(_ template: DrinkTemplate, recents: [RecentDrink]) -> some View {
+        Button {
+            let last = recents.first { isName($0.template.name, template.name) }
+            path.append(.drink(template, volumeMl: last?.volumeMl, servingLabel: last?.servingLabel,
+                               canSave: false))
+        } label: {
+            label(template, detail: "\(template.category) • \(String(format: "%.0f", template.nutritionPer100ml.calories)) kcal/100 ml")
+        }
+        .accessibilityIdentifier("drinkRow.\(template.name)")
+    }
+
+    /// A favorite or recent drink: the plus button adds it with its last serving in one tap.
+    private func quickRow(_ template: DrinkTemplate, volumeMl: Double?, servingLabel: String?) -> some View {
+        let draft = DrinkDraft(template: template, volumeMl: volumeMl,
+                               servingLabel: servingLabel, time: mealTime)
+        let serving = draft.servingLabel ?? draft.volumeMl.map { settings.formatVolumeWithUnit($0) } ?? ""
+        return HStack {
+            Button {
+                path.append(.drink(template, volumeMl: volumeMl, servingLabel: servingLabel, canSave: false))
+            } label: {
+                label(template, detail: draft.summary(settings))
+            }
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("drinkRow.\(template.name)")
+            Button {
+                add(draft)
+            } label: {
+                Image(systemName: "plus.circle.fill").font(.title2)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Add \(serving) \(template.name)")
+            .accessibilityIdentifier("quickAdd.\(template.name)")
+        }
+    }
+
+    private func label(_ template: DrinkTemplate, detail: String) -> some View {
+        VStack(alignment: .leading) {
+            Text(template.name)
+                .foregroundColor(.primary)
+            Text(detail)
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private func destination(_ route: Route) -> some View {
+        switch route {
+        case let .drink(template, volumeMl, servingLabel, canSave):
+            DrinkDetailView(draft: DrinkDraft(template: template, volumeMl: volumeMl,
+                                              servingLabel: servingLabel, time: mealTime),
+                            library: library, canSave: canSave, onAdd: add)
+        case let .custom(name):
+            DrinkDetailView(draft: DrinkDraft(customNamed: name, time: mealTime),
+                            library: library, canSave: true, onAdd: add)
+        case let .category(category):
+            let recents = recents
+            List(catalog.filter { $0.category == category }) { row($0, recents: recents) }
+                .navigationTitle(category)
+        case let .online(text):
+            OnlineDrinkSearchView(query: text) { template in
+                path.append(.drink(template, volumeMl: nil, servingLabel: nil, canSave: true))
+            }
+        }
+    }
+
+    private func add(_ draft: DrinkDraft) {
+        guard let drink = draft.makeDrink() else { return }
+        // A custom drink that shares a favorite's name has no servings or category to keep.
+        library.recordUse(drink.name, volumeMl: drink.volume, servingLabel: draft.servingLabel,
+                          template: draft.isCustom ? nil : draft.snapshot())
         drinks.append(drink)
         dismiss()
     }
