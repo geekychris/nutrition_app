@@ -36,7 +36,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Measurements")
                 } footer: {
-                    Text("Choose your preferred measurement system. Food weights and drink volumes are shown in this unit; carbs and protein are always in grams.")
+                    Text("Choose your preferred measurement system. Food weights, drink volumes and body weight are shown in this unit; carbs and protein are always in grams.")
                         .font(.caption)
                 }
                 
@@ -55,6 +55,8 @@ struct SettingsView: View {
                     Text("Kinds you turn off are hidden. Your entries are kept.")
                         .font(.caption)
                 }
+
+                CheckInSettingsSection()
 
                 HealthSettingsSection()
 

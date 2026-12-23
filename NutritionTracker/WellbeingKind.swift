@@ -53,9 +53,7 @@ enum WellbeingKind: String, CaseIterable, Identifiable {
         switch measurement.kind {
         case .weight:
             guard let kg = measurement.weightKg else { return "—" }
-            return unit == .imperial
-                ? String(format: "%.1f lb", kg * 2.20462)
-                : String(format: "%.1f kg", kg)
+            return unit.formatBodyWeightWithUnit(kg: kg)
         case .bloodPressure:
             guard let systolic = measurement.systolic, let diastolic = measurement.diastolic else { return "—" }
             return "\(systolic)/\(diastolic)"

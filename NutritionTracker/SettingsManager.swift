@@ -18,6 +18,34 @@ enum MeasurementUnit: String, CaseIterable, Codable {
         case .imperial: return "fl oz"
         }
     }
+
+    // MARK: Body weight (stored in kg; the helpers above are for food)
+
+    static let kilogramsPerPound = 0.45359237
+
+    var bodyWeightUnit: String {
+        switch self {
+        case .metric: return "kg"
+        case .imperial: return "lb"
+        }
+    }
+
+    func bodyWeight(fromKg kg: Double) -> Double {
+        self == .imperial ? kg / Self.kilogramsPerPound : kg
+    }
+
+    func kilograms(fromBodyWeight value: Double) -> Double {
+        self == .imperial ? value * Self.kilogramsPerPound : value
+    }
+
+    /// Number only.
+    func formatBodyWeight(kg: Double) -> String {
+        String(format: "%.1f", bodyWeight(fromKg: kg))
+    }
+
+    func formatBodyWeightWithUnit(kg: Double) -> String {
+        "\(formatBodyWeight(kg: kg)) \(bodyWeightUnit)"
+    }
 }
 
 class SettingsManager: ObservableObject {
@@ -74,6 +102,16 @@ class SettingsManager: ObservableObject {
         return "\(formatVolume(ml)) \(measurementUnit.volumeUnit)"
     }
     
+    // Display body weight in user's preferred unit (number only)
+    func formatBodyWeight(_ kg: Double) -> String {
+        measurementUnit.formatBodyWeight(kg: kg)
+    }
+
+    // Display body weight with unit
+    func formatBodyWeightWithUnit(_ kg: Double) -> String {
+        measurementUnit.formatBodyWeightWithUnit(kg: kg)
+    }
+
     // Format nutritional weights (carbs, protein). Macros are entered and labelled in grams
     // everywhere (as on nutrition labels), so they stay in grams regardless of unit system.
     func formatNutritionalWeight(_ grams: Double) -> String {
