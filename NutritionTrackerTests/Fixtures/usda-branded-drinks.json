@@ -1,0 +1,26 @@
+{"totalHits": 7, "foods": [
+  {"fdcId": 1, "description": "EXAMPLE COLD BREW", "dataType": "Branded", "brandName": "Example Co",
+   "foodCategory": "Iced & Bottle Coffee", "servingSize": 325, "servingSizeUnit": "MLT",
+   "foodNutrients": [
+     {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 20},
+     {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 3},
+     {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 0.5}]},
+  {"fdcId": 2, "description": "EXAMPLE GRANOLA", "dataType": "Branded", "foodCategory": "Cereal",
+   "servingSize": 40, "servingSizeUnit": "g",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 450}]},
+  {"fdcId": 3, "description": "EXAMPLE MYSTERY SODA", "dataType": "Branded", "foodCategory": "Soda",
+   "servingSize": 355, "servingSizeUnit": "ml",
+   "foodNutrients": [{"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 10}]},
+  {"fdcId": 4, "description": "EXAMPLE LATTE MIX", "dataType": "Branded", "foodCategory": "Powdered Drinks",
+   "servingSize": 11, "servingSizeUnit": "GRM",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 455}]},
+  {"fdcId": 5, "description": "EXAMPLE OLIVE OIL", "dataType": "Branded", "foodCategory": "Vegetable & Cooking Oils",
+   "servingSize": 15, "servingSizeUnit": "ml",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 300}]},
+  {"fdcId": 6, "description": "EXAMPLE MAPLE SYRUP", "dataType": "Branded", "foodCategory": "Syrups & Molasses",
+   "servingSize": 15, "servingSizeUnit": "ml",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 300}]},
+  {"fdcId": 7, "description": "EXAMPLE HOT SAUCE", "dataType": "Branded", "foodCategory": "Other Cooking Sauces",
+   "servingSize": 15, "servingSizeUnit": "ml",
+   "foodNutrients": [{"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 300}]}
+]}

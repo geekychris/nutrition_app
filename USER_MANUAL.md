@@ -7,7 +7,7 @@ Nutrition Tracker is an iOS app designed to help you track your daily food and d
 ## Features
 
 - **Track Meals**: Record meals with multiple food items and drinks
-- **Nutrition Database**: Built-in database with 50+ common foods and 20+ drinks
+- **Nutrition Database**: Built-in database of common foods and several hundred drinks
 - **Smart Search**: Auto-complete suggestions as you type food or drink names
 - **Automatic Calculations**: Nutrition values auto-calculate based on weight/volume
 - **Daily & Weekly Summaries**: View your nutrition intake over time
@@ -39,7 +39,7 @@ The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is ma
 - **Sunlight**: one value per day. If Apple Health has a daylight total it is shown (after you confirm it, if it is still a suggestion). Otherwise tap **None**, **About 15 min**, **About 30 min** or **1 hour or more**. Tapping another replaces it. You can also tap the value to edit it, which replaces an imported total too, or swipe to delete it. A day with nothing chosen is "Not logged", not zero.
 - **Other days**: use the arrows at the top to go back and forward, up to today.
 - **Deleting imported entries**: an entry that came from another source is hidden rather than removed, so it is not suggested again. Entries without an external source are removed for good.
-- **Type it** (needs Apple Intelligence, see below): write or dictate with the keyboard what happened, for example "slept badly, walked 30 minutes, coke at 4", and tap **Read**. Each sleep, activity, sunlight or drink becomes a card; nothing is saved until you tap **Add** on it, and **Discard** drops it. The entries are for the day shown (words like "yesterday" are not read). Values you did not give (a time, an amount, a volume) are marked "assumed". An hour without am or pm is read as 7 to 11 in the morning, 12 as noon and 1 to 6 as the afternoon. "This morning", "at lunch", "this afternoon" and "this evening" give a rough time, also marked "assumed". Check each card before adding it. Food, stress and body measurements, and drinks the app does not know, are listed as "Not added".
+- **Type it** (needs Apple Intelligence, see below): write or dictate with the keyboard what happened, for example "slept badly, walked 30 minutes, coke at 4", and tap **Read**. Each sleep, activity, sunlight or drink becomes a card; nothing is saved until you tap **Add** on it, and **Discard** drops it. The entries are for the day shown (words like "yesterday" are not read). Values you did not give (a time, an amount, a volume) are marked "assumed". An hour without am or pm is read as 7 to 11 in the morning, 12 as noon and 1 to 6 as the afternoon. "This morning", "at lunch", "this afternoon" and "this evening" give a rough time, also marked "assumed". Check each card before adding it. Food, stress and body measurements, and drinks the app does not know, are listed as "Not added". Typed entry knows the built-in drinks by their names, plus a few short words such as "coke" or "beer"; it does not look in My Drinks or at the other names that drink search accepts.
 - **Turning kinds off**: under **Settings > Well-being** you can switch off Sleep, Activity, Sunlight, Stress or Body. Kinds that are off are hidden; your entries are kept.
 
 ### Recording a Meal
@@ -75,26 +75,25 @@ The app includes foods in these categories:
 
 ### Adding Drinks
 
-1. **Tap "Add Drink"** in the Drinks section
-2. **Start typing a drink name** - suggestions will appear automatically
-3. **Select a drink from suggestions** or continue typing your own
-4. **Enter the volume in milliliters (ml)**
-   - If you selected from suggestions, nutrition values auto-populate for 100ml
-   - Change the volume and values will recalculate automatically
-5. **Toggle "Alcoholic"** if applicable (auto-set for alcoholic drinks in database)
-6. **Review nutrition values**:
-   - Carbohydrates (g)
-   - Protein (g)
-   - Calories (kcal)
-7. **Tap "Add Drink"** to add to your meal
+1. **Tap "Add Drink"** in the Drinks section. The sheet opens on your favorite and recent drinks, then common ones. Recent drinks are the ones in your meals.
+2. **Add a recent or favorite in one tap** with its **+** button: it uses the serving you had last.
+3. Otherwise **search** (part of a name or another name works: "coke", "flat white", "IPA") or browse a category.
+4. **Tap a serving** (for example Tall, Grande, Pint or Shot), or **Custom** to type a volume in ml or fl oz.
+5. Check the one-line summary, for example "Grande Oat Latte · … kcal · … mg caffeine", and the drink's time.
+6. **Tap "Save"**.
+
+The numbers are hidden unless you tap **Edit**. Picking another serving after changing a number recalculates from the drink's values. A changed drink that you saved in a meal comes back that way under Recent. The star marks a favorite, which keeps the numbers you had when you starred it or last added it.
+
+#### Online search and your own drinks
+
+- **Search online** looks up branded and common beverages in USDA FoodData Central. It needs a network connection (the built-in list works offline), and you can add your own free API key in Settings if you hit the rate limit.
+- **Custom drink** starts with the fields open for you to fill in.
+- **Save to My Drinks** (on for online results, off for custom drinks) keeps the drink for later. Swipe to delete one.
+- Favorites and My Drinks are kept on this device only; they do not sync through iCloud. Recent drinks follow your meals.
 
 #### Drink Database Categories
 
-The app includes:
-- **Non-Alcoholic**: Water, coffee, tea, juices, milk, sodas, protein shakes
-- **Alcoholic**: Beer (regular & light), wine (red & white), spirits (vodka, whiskey, rum, gin, tequila), cocktails
-
-Alcoholic drinks are marked with a 🍺 emoji.
+The app includes several hundred drinks: coffee-shop drinks by milk, teas, sodas, energy and sports drinks, juices and smoothies, milks and plant milks, protein shakes, kombucha, water, beers, wines, spirits, cocktails and hard seltzer. Values are per 100 ml and come from USDA FoodData Central, a retailer's product listing (Celsius), the app's earlier list, or stated estimates (for example craft beer styles, matcha and cold brew).
 
 ### Saving a Meal
 
@@ -221,7 +220,7 @@ Consult a nutritionist for personalized recommendations.
 ## Troubleshooting
 
 ### Issue: Can't find a food/drink
-**Solution**: Type the full name or a close match. If still not found, enter manually.
+**Solution**: Type the full name or a close match. For drinks, try **Search online** or **Custom drink**.
 
 ### Issue: Wrong nutrition values after selecting from database
 **Solution**: Adjust the weight/volume first, then values will recalculate. Or manually edit the values.

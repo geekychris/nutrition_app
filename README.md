@@ -13,7 +13,7 @@ A native iOS app for tracking food and drink intake, monitoring macronutrients, 
 ## Features
 
 - 📊 **Track Meals**: Record meals with multiple food items and drinks
-- 🗄️ **Nutrition Database**: 50+ foods and 20+ drinks with nutritional data
+- 🗄️ **Nutrition Database**: Foods plus several hundred drinks, with serving sizes, recents, favorites and USDA online search
 - 🔍 **Smart Search**: Auto-complete suggestions as you type
 - 📈 **Analytics**: Daily and weekly summaries with interactive charts
 - 💾 **Persistent Storage**: All data saved locally on device
@@ -21,7 +21,7 @@ A native iOS app for tracking food and drink intake, monitoring macronutrients, 
 
 ## On-device AI (optional)
 
-With Apple Intelligence the app can word the Insights findings as a short **Weekly summary** and turn a typed sentence on Today ("slept badly, walked 30 minutes, coke at 4") into entries that you add or discard one by one. It uses Apple's Foundation Models on the device; nothing is sent anywhere.
+With Apple Intelligence the app can word the Insights findings as a short **Weekly summary** and turn a typed sentence on Today ("slept badly, walked 30 minutes, coke at 4") into entries that you add or discard one by one (typed drinks are matched to built-in drink names and a few short words, not to My Drinks or search synonyms). It uses Apple's Foundation Models on the device; nothing is sent anywhere.
 
 It needs iOS or iPadOS 26 or later on a device that supports Apple Intelligence, with it turned on. Without that, or with **Settings > AI features** off, the summary is plain template text, typed entry is hidden and everything else works as before.
 
@@ -165,9 +165,10 @@ The app includes a built-in nutrition database with:
 - **Dairy**: Milk, cheese, yogurt
 - **Nuts**: Almonds, peanuts, walnuts
 
-### Drinks (20+ items)
-- **Non-Alcoholic**: Water, coffee, tea, juices, sodas
-- **Alcoholic**: Beer, wine, spirits, cocktails
+### Drinks (`dataset/DRINKS.csv`)
+- Coffee, tea, sodas, energy and sports drinks, juices, milks, beer, wine, spirits, cocktails and more
+- Each row has per-100 ml values, synonyms, serving sizes and its source
+- Generated: edit `scripts/drinks_manifest.csv`, then run `python3 -I scripts/build_drinks.py surveyDownload.json` (the USDA FNDDS download; see the script's header)
 
 All values are per 100g (foods) or 100ml (drinks).
 

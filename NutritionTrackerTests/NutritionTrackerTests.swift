@@ -152,10 +152,10 @@ final class NutritionDatabaseTests: XCTestCase {
     }
 
     func testSearchDrinksFiltersByName() {
-        let db = NutritionDatabase()
+        let db = drinkDB
         XCTAssertEqual(db.searchDrinks("").count, db.drinks.count)
         let hits = db.searchDrinks("mojito")
-        XCTAssertEqual(hits.map(\.name), ["Mojito"])
+        XCTAssertEqual(hits.first?.name, "Mojito")
         XCTAssertTrue(hits[0].isAlcoholic)
         XCTAssertTrue(db.searchDrinks("zzzz-no-such-drink-zzzz").isEmpty)
     }
@@ -167,8 +167,10 @@ private func drink(_ name: String = "d", at time: Date = Date(), caffeine: Doubl
     Drink(name: name, volume: 100, nutrition: .zero, isAlcoholic: false, timestamp: time, caffeineMg: caffeine)
 }
 
+private let drinkDB = NutritionDatabase()
+
 private func template(_ name: String) throws -> DrinkTemplate {
-    try XCTUnwrap(NutritionDatabase.shared.drinks.first { $0.name == name }, name)
+    try XCTUnwrap(drinkDB.drinks.first { $0.name == name }, name)
 }
 
 final class CaffeineTests: XCTestCase {
@@ -187,9 +189,9 @@ final class CaffeineTests: XCTestCase {
         for (name, mg) in expected {
             XCTAssertEqual(try template(name).caffeineMgPer100ml, mg, name)
         }
-        let none = ["Water", "Orange Juice", "Apple Juice", "Milk (Whole)", "Milk (Skim)",
+        let none = ["Beer (Regular)", "Beer (Light)", "Wine (Red)", "Wine (White)", "Vodka", "Whiskey",
+                    "Rum", "Gin", "Tequila", "Margarita", "Mojito", "Water", "Orange Juice", "Apple Juice", "Milk (Whole)", "Milk (Skim)",
                     "Almond Milk (Unsweetened)", "Sprite"]
-            + NutritionDatabase.shared.drinks.filter(\.isAlcoholic).map(\.name)
         for name in none {
             XCTAssertEqual(try template(name).caffeineMgPer100ml, 0, name)
         }

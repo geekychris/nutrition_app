@@ -18,6 +18,9 @@ This directory contains helper scripts for building, deploying, and extending th
 debug-only Scenario Lab (`NutritionTracker/ScenarioLab/`) or its `*.scenario.json` files are in
 the Release app. A new built-in scenario means updating the file count in the script.
 
+The UI tests are opt-in: `XCODE_TESTS=ui bash scripts/ci-xcode.sh` runs only them and
+`XCODE_TESTS=all` runs everything. By default (`unit`) they are skipped.
+
 ## Usage
 
 ### 1. Archive for Distribution
