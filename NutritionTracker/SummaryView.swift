@@ -9,6 +9,8 @@ struct SummaryView: View {
     @ObservedObject var settings = SettingsManager.shared
     @ObservedObject private var wellbeingSettings = WellbeingSettings.shared
     
+    @ObservedObject private var checkIns = CheckInSettings.shared
+
     private var dataManager: DataManager {
         DataManager(modelContext: modelContext)
     }
@@ -21,6 +23,7 @@ struct SummaryView: View {
         case activity = "Activity"
         case sunlight = "Sunlight"
         case stress = "Stress"
+        case body = "Body"
 
         /// The well-being kind the view shows; nil for the meal views.
         var kind: WellbeingKind? {
@@ -30,6 +33,7 @@ struct SummaryView: View {
             case .activity: return .activity
             case .sunlight: return .sunlight
             case .stress: return .stress
+            case .body: return .body
             }
         }
     }
@@ -41,13 +45,8 @@ struct SummaryView: View {
                 EmptyView().id(syncMonitor.refreshTrigger)
                 
                 VStack(spacing: 20) {
-                    Picker("Timeframe", selection: $selectedTimeframe) {
-                        ForEach(timeframes, id: \.self) { timeframe in
-                            Text(timeframe.rawValue).tag(timeframe)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding()
+                    timeframePicker
+                        .padding()
                     
                     ScrollView {
                         switch selectedTimeframe {
@@ -63,6 +62,8 @@ struct SummaryView: View {
                             SunlightHistoryView()
                         case .stress:
                             StressHistoryView()
+                        case .body:
+                            BodyHistoryView()
                         }
                     }
                 }
@@ -77,7 +78,24 @@ struct SummaryView: View {
     
     private var timeframes: [Timeframe] {
         Timeframe.allCases.filter { timeframe in
-            timeframe.kind.map(wellbeingSettings.isEnabled) ?? true
+            // Body is only offered to those who turned a check-in on.
+            if timeframe == .body && !checkIns.anyEnabled { return false }
+            return timeframe.kind.map(wellbeingSettings.isEnabled) ?? true
+        }
+    }
+
+    /// More than six segments are cut short on an iPhone.
+    @ViewBuilder
+    private var timeframePicker: some View {
+        let picker = Picker("Timeframe", selection: $selectedTimeframe) {
+            ForEach(timeframes, id: \.self) { timeframe in
+                Text(timeframe.rawValue).tag(timeframe)
+            }
+        }
+        if timeframes.count > 6 {
+            picker.pickerStyle(.menu)
+        } else {
+            picker.pickerStyle(.segmented)
         }
     }
 

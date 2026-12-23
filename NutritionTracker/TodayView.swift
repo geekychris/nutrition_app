@@ -13,7 +13,8 @@ struct TodayView: View {
         registeredKinds: WellbeingRegistry.standard.registeredKinds,
         offers: WellbeingRegistry.standard.offers,
         dayCards: WellbeingRegistry.standard.dayCards,
-        withoutQuickAdd: WellbeingRegistry.standard.withoutQuickAdd)
+        withoutQuickAdd: WellbeingRegistry.standard.withoutQuickAdd,
+        withoutEditor: WellbeingRegistry.standard.withoutEditor)
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
     @StateObject private var quickEntry = QuickEntryModel()
@@ -99,7 +100,7 @@ struct TodayView: View {
             }
         }
         .sheet(item: $editor, onDismiss: reload) { sheet in
-            registry[sheet.kind]?.editor(sheet.request)
+            registry[sheet.kind]?.editor?(sheet.request)
         }
         .sheet(item: $comparison) { request in
             DayDifferenceView(request: request)

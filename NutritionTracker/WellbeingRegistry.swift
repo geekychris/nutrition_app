@@ -32,7 +32,8 @@ struct WellbeingDayCardContext {
 ///
 /// To plug in a kind, append one `WellbeingPlugin` to `WellbeingRegistry.standard`;
 /// `TodayView` needs no change. That gives the kind a quick-add button (unless
-/// `quickAdd` is false) and lets its entries be edited.
+/// `quickAdd` is false) and, if it has an editor, lets its entries be edited. A
+/// plugin without an editor shows no Edit button and must set `quickAdd` to false.
 ///
 /// The `editor` is shown in a sheet and must:
 /// - use the environment `modelContext`;
@@ -60,13 +61,13 @@ struct WellbeingPlugin {
     var dayCardData: WellbeingDayCardProvider? = nil
     var dayCard: ((WellbeingDayCardContext) -> AnyView)? = nil
     var quickAdd = true
-    let editor: (WellbeingEditorRequest) -> AnyView
+    var editor: ((WellbeingEditorRequest) -> AnyView)? = nil
 }
 
 struct WellbeingRegistry {
     let plugins: [WellbeingPlugin]
 
-    static let standard = WellbeingRegistry(plugins: [.sleep, .activity, .sunlight, .stress])
+    static let standard = WellbeingRegistry(plugins: [.sleep, .activity, .sunlight, .stress, .body])
 
     subscript(kind: WellbeingKind) -> WellbeingPlugin? {
         plugins.first { $0.kind == kind }
@@ -89,6 +90,10 @@ struct WellbeingRegistry {
 
     var withoutQuickAdd: Set<WellbeingKind> {
         Set(plugins.filter { !$0.quickAdd }.map(\.kind))
+    }
+
+    var withoutEditor: Set<WellbeingKind> {
+        Set(plugins.filter { $0.editor == nil }.map(\.kind))
     }
 
     var registeredKinds: Set<WellbeingKind> {

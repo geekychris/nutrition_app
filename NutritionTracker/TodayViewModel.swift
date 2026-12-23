@@ -28,6 +28,7 @@ enum WellbeingDayCard: Equatable {
     case entries
     case usualActivities([UsualActivity])
     case stress(StressPrompt?)
+    case checkIns([CheckInPrompt])
 }
 
 typealias WellbeingDayCardProvider =
@@ -50,6 +51,7 @@ final class TodayViewModel: ObservableObject {
     private let settings: WellbeingSettings
     private let registeredKinds: Set<WellbeingKind>
     private let withoutQuickAdd: Set<WellbeingKind>
+    private let withoutEditor: Set<WellbeingKind>
     private let offerProviders: [WellbeingKind: WellbeingOfferProvider]
     private let dayCardProviders: [WellbeingKind: WellbeingDayCardProvider]
     private let calendar: Calendar
@@ -75,6 +77,7 @@ final class TodayViewModel: ObservableObject {
          offers: [WellbeingKind: WellbeingOfferProvider] = [:],
          dayCards: [WellbeingKind: WellbeingDayCardProvider] = [:],
          withoutQuickAdd: Set<WellbeingKind> = [],
+         withoutEditor: Set<WellbeingKind> = [],
          calendar: Calendar = .current,
          now: @escaping () -> Date = Date.init,
          save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
@@ -83,6 +86,7 @@ final class TodayViewModel: ObservableObject {
         self.offerProviders = offers
         self.dayCardProviders = dayCards
         self.withoutQuickAdd = withoutQuickAdd
+        self.withoutEditor = withoutEditor
         self.calendar = calendar
         self.now = now
         self.save = save
@@ -160,7 +164,7 @@ final class TodayViewModel: ObservableObject {
     }
 
     func canEdit(_ kind: WellbeingKind) -> Bool {
-        registeredKinds.contains(kind)
+        registeredKinds.contains(kind) && !withoutEditor.contains(kind)
     }
 
     var isEmpty: Bool {
