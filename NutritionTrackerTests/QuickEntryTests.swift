@@ -106,9 +106,26 @@ final class QuickEntryMapperTests: XCTestCase {
         XCTAssertFalse(typedVolume?.assumed ?? true)
         XCTAssertTrue(typedVolume?.detail.hasPrefix("500 ml ·") ?? false)
 
-        let unknown = map([drink("kombucha"), ParsedItem(kind: .other, text: "a sandwich")])
+        let unknown = map([drink("moon nectar"), ParsedItem(kind: .other, text: "a sandwich")])
         XCTAssertEqual(unknown.drafts, [])
-        XCTAssertEqual(unknown.notAdded, ["kombucha", "a sandwich"])
+        XCTAssertEqual(unknown.notAdded, ["moon nectar", "a sandwich"])
+
+        // In the drinks file, so no longer unknown.
+        XCTAssertEqual(map([drink("kombucha")]).drafts.map(\.title), ["Kombucha"])
+    }
+
+    func testSmallCoffeesDefaultToSmallServings() {
+        let expected: [(String, Double)] = [
+            ("doppio", 60), ("decaf espresso", 30), ("macchiato", 45), ("sweetened macchiato", 45),
+            ("cuban coffee", 60), ("cortado", 120), ("latte", 240), ("espresso", 30)
+        ]
+        for (typed, ml) in expected {
+            guard case let .drink(_, _, volume, _)? = map([drink(typed)]).drafts.first?.payload else {
+                XCTFail(typed)
+                continue
+            }
+            XCTAssertEqual(volume, ml, typed)
+        }
     }
 
     func testDisabledKindsAndClamping() {
@@ -331,7 +348,7 @@ final class QuickEntryModelTests: XCTestCase {
         }
         let cola = try XCTUnwrap(try stored(Drink.self).first)
         XCTAssertEqual(cola.volume, 330)
-        XCTAssertEqual(cola.calories, 42 * 3.3, accuracy: 0.001)
+        XCTAssertEqual(cola.calories, 44 * 3.3, accuracy: 0.001)
         XCTAssertEqual(cola.caffeineMg ?? 0, 33, accuracy: 0.001)
         XCTAssertEqual(cola.timestamp, date(10, 16))
         XCTAssertEqual(cola.meal?.drinks?.count, 2)

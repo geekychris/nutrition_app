@@ -28,6 +28,17 @@ final class DrinkCatalogTests: XCTestCase {
         }
     }
 
+    /// The first serving is preselected, so it must be one a person would actually drink.
+    func testPreselectedServingIsPlausible() throws {
+        for drink in database.drinks {
+            let serving = try XCTUnwrap(drink.servings.first, drink.name)
+            XCTAssertLessThanOrEqual(drink.caffeineMg(forVolumeMl: serving.ml) ?? 0, 300, drink.name)
+        }
+        for name in ["Doppio", "Decaf Espresso", "Macchiato", "Cuban Coffee"] {
+            XCTAssertLessThanOrEqual(try XCTUnwrap(bundled(name).servings.first).ml, 75, name)
+        }
+    }
+
     func testParserRejectsBadRows() {
         let csv = [header,
                    "Good,Coffee,\"a|b, c\",1,0,,0,,,,,x",

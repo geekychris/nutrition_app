@@ -204,6 +204,7 @@ struct USDADrinkHit: Decodable {
 
     let fdcId: Int
     let description: String
+    let dataType: String?
     let foodNutrients: [Nutrient]?
     let foodCategory: String?
     let brandOwner: String?
@@ -224,6 +225,8 @@ struct USDADrinkHit: Decodable {
 
     private var isBeverage: Bool {
         if let unit = servingSizeUnit?.lowercased(), unit == "ml" || unit == "mlt" { return true }
+        // A branded product measured by weight is a mix or a food, whatever its category says.
+        if dataType == "Branded" { return false }
         return !categoryWords.isDisjoint(with: Self.beverageWords)
     }
 

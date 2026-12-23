@@ -285,6 +285,15 @@ enum QuickEntryMapper {
     }
 
     private static func defaultVolume(of template: DrinkTemplate) -> Double {
+        let usual = categoryVolume(of: template)
+        // A small drink (doppio, macchiato) never comes by the cup.
+        if let first = template.servings.first, template.servings.allSatisfy({ $0.ml < usual }) {
+            return first.ml
+        }
+        return usual
+    }
+
+    private static func categoryVolume(of template: DrinkTemplate) -> Double {
         switch template.name {
         case "Espresso": return 30
         case "Coca-Cola", "Diet Cola", "Sprite", "Protein Shake": return 330
