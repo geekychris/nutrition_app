@@ -38,6 +38,7 @@ The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is ma
 - **Adding or changing an activity**: tap **Activity** under Quick add, or tap an activity under Day so far. Choose the kind (walk, run, cycle, strength, swim, yoga or other), start, duration, an optional intensity from 1 to 3, and a note.
 - **Sunlight**: one value per day. If Apple Health has a daylight total it is shown (after you confirm it, if it is still a suggestion). Otherwise tap **None**, **About 15 min**, **About 30 min** or **1 hour or more**. Tapping another replaces it. You can also tap the value to edit it, which replaces an imported total too, or swipe to delete it. A day with nothing chosen is "Not logged", not zero.
 - **Stress**: from 5 pm a card asks "How stressful was today?". Tap a level from 1 (calm) to 5 (very stressful) and it is saved; tap another to change it. You can then tap any of the tags (work, family, health, money, travel, other) and add a short note, or skip both. A day left unanswered can be filled in until noon the next day, on a card marked "Yesterday"; after that the card is gone and the day stays blank. If Apple Health gave a suggestion for that day, the card highlights the suggested level and shows what it rests on: tap it to confirm, or tap another. To change or remove a recorded day, tap it under **Day so far**, or swipe to delete it. There are no notifications.
+- **Weight and blood pressure check-ins** (off until you turn them on under **Settings > Check-ins**): when a reading is due, a **Check-in** card appears on today's page. It starts from your last reading; type a value or use the stepper, then tap **Save**. The first time, the fields are empty. **Not now** hides the card for 3 days. A reading imported from Apple Health counts as the check-in, and the interval starts again from when it was measured. Weight follows your unit setting (kg or lb); blood pressure is systolic over diastolic in mmHg. Only values that look like typing mistakes are refused (weight 20 to 500 kg, systolic 60 to 260, diastolic 30 to 160, systolic above diastolic). There are no notifications.
 - **Apple Health**: connect it under **Settings > Apple Health**. The app reads sleep, workouts, steps, time in daylight, weight, blood pressure, State of Mind, heart rate variability (HRV) and resting heart rate. It only reads; it never writes to Apple Health, and what it reads stays on the device. If you connected before stress suggestions existed, tap **Allow stress data from Apple Health** there to add the last three.
 - **Stress suggestions**: for today and yesterday, the app may suggest a stress level, with its evidence. It is never recorded until you confirm it, and **Confirm all** leaves it alone. A State of Mind log gives the level from how pleasant it was (stressed, anxious, overwhelmed or worried means at least 4). Without a log, a day's average HRV at or below 75% of your usual gives "Possibly stressed" (level 4). Your usual is the middle value of the previous 30 days, and needs at least 7 days of data. A resting heart rate at least 5 bpm above usual is shown alongside, never on its own. A suggestion stays even if your HRV recovers later in the day or you delete the log: tap **Dismiss**.
 - **Other days**: use the arrows at the top to go back and forward, up to today.
@@ -116,7 +117,7 @@ In the **Meals tab**, you'll see:
 
 ### Viewing Summaries
 
-The **Summary tab** has two views of your meals, **Daily** and **Weekly**, plus **Sleep**, **Activity**, **Sunlight** and **Stress** (each shown while that kind is turned on):
+The **Summary tab** has two views of your meals, **Daily** and **Weekly**, plus **Sleep**, **Activity**, **Sunlight** and **Stress** (each shown while that kind is turned on), and **Body** once a check-in is turned on:
 
 #### Daily View
 
@@ -153,7 +154,11 @@ Daily time in daylight over 7 or 30 days, with the average of the days that have
 
 The stress level of each day over **7 days** or **30 days**, with the average of the recorded days, how many days that is, a chart and a list with any tags. A day with nothing recorded is shown as "—" and left out of the average; it is not counted as calm.
 
-Switch between views using the segmented control at the top.
+#### Body View
+
+Weight and blood pressure over the last 12 months, each with its latest reading and date. It shows the numbers only. It appears once a weight or blood pressure check-in is turned on, while Body is on under **Settings > Well-being**.
+
+Switch between views using the control at the top (a menu when there are more than six views).
 
 ### Insights
 

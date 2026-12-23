@@ -395,6 +395,34 @@ final class HealthImporterTests: XCTestCase {
         XCTAssertEqual(try rows(SunlightEntry.self).map(\.minutes), [15])
     }
 
+    /// NUTRA-7: an imported reading counts as the check-in, from when it was measured.
+    func testImportedReadingResetsInterval() async throws {
+        let settings = CheckInSettings(defaults: defaults)
+        settings.setEnabled(true, for: .weight)
+        settings.setEnabled(true, for: .bloodPressure)
+        func due() -> [BodyMeasurementKind] {
+            let model = TodayViewModel(settings: WellbeingSettings(defaults: defaults), registeredKinds: [.body],
+                                       dayCards: [.body: CheckInRules.dayCard(settings: settings)],
+                                       calendar: utc, now: { [unowned self] in self.now })
+            model.reload(context: container.mainContext)
+            guard case .checkIns(let prompts)? = model.dayCards.first?.card else { return [] }
+            return prompts.map(\.kind)
+        }
+        XCTAssertEqual(due(), [.weight, .bloodPressure])
+
+        fake.data = HealthSamples(
+            weights: [WeightSample(uuid: UUID(), date: at(9, 7), kg: 70, sourceName: "Scale")],
+            pressures: [pressure(at(9, 8), 120, systolic: true), pressure(at(9, 8), 80, systolic: false)])
+        _ = await connected()
+        XCTAssertEqual(try rows(BodyMeasurement.self).map(\.status), [.suggested, .suggested])
+        XCTAssertEqual(due(), [])
+
+        now = at(22, 23)
+        XCTAssertEqual(due(), [])
+        now = at(23)
+        XCTAssertEqual(due(), [.weight, .bloodPressure])
+    }
+
     /// NUTRA-22: the measured night must be offered as a replacement, not dropped.
     func testImportAfterOneTapNightSuggestsReplacement() async throws {
         let context = container.mainContext
