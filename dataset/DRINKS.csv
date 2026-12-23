@@ -10,7 +10,7 @@ Americano,Coffee,caffe americano,1.8,0.3,0,0,0,43,0,Tall=355|Grande=473|Short=23
 Bottled Coffee Drink,Coffee,canned coffee,74.4,13.2,11.2,2.1,1.4,29.4,0,,"USDA FNDDS 2021-2023, FDC 2710478"
 Bottled Coffee Drink (Light),Coffee,,35.5,6,6,1.3,0.7,24.3,0,,"USDA FNDDS 2021-2023, FDC 2710479"
 Cafe con Leche,Coffee,cafe au lait|coffee with milk,41.9,5.9,5.1,1.8,1.2,109,0,,"USDA FNDDS 2021-2023, FDC 2710384"
-Cappuccino,Coffee,,27.4,2.8,2.5,1.7,1,36.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710472"
+Cappuccino,Coffee,starbucks cappuccino,27.4,2.8,2.5,1.7,1,36.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710472"
 Chicory Coffee,Coffee,,1,0,0,0.1,0,40.6,0,,"USDA FNDDS 2021-2023, FDC 2710470"
 Coffee (Black),Coffee,black coffee|drip coffee|filter coffee|americano,1,0,0,0.1,0,40,0,,"USDA FNDDS 2021-2023, FDC 2710375; caffeine 40 mg/100 ml kept from app v1.0"
 Coffee with Cream,Coffee,white coffee|coffee with milk,14.2,1.9,0.2,0.2,0.7,26.4,0,,"USDA FNDDS 2021-2023, FDC 2710464"
@@ -18,7 +18,7 @@ Coffee with Cream and Sugar,Coffee,regular coffee|double double,28.3,5.4,3.6,0.2
 Coffee with Cream and Sweetener,Coffee,,16.2,2.4,0.6,0.2,0.7,26.4,0,,"USDA FNDDS 2021-2023, FDC 2710462"
 Coffee with Sugar,Coffee,sweet coffee,16.8,4.2,3.5,0.1,0,26.2,0,,"USDA FNDDS 2021-2023, FDC 2710466"
 Coffee with Sweetener,Coffee,,5.1,1.1,0.5,0.1,0,26.4,0,,"USDA FNDDS 2021-2023, FDC 2710468"
-Cold Brew,Coffee,cold brew coffee|cold pressed coffee,1,0,0,0.1,0,58,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Estimate: FDC 2710428 iced coffee with caffeine set to 58 mg/100 ml for cold brew strength
+Cold Brew,Coffee,cold brew coffee|cold pressed coffee|starbucks cold brew,1,0,0,0.1,0,58,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Estimate: FDC 2710428 iced coffee with caffeine set to 58 mg/100 ml for cold brew strength
 Cortado,Coffee,gibraltar,36,3.2,2.5,1.7,1.7,107.5,0,Cup=120|Double=180,"Recipe: espresso and whole milk 1:1, FDC 2710378 + 2705385"
 Cuban Coffee,Coffee,cafecito|cortadito,35.6,8.2,6.6,0.1,0.2,208.6,0,Cafecito=60|Single shot=30,"USDA FNDDS 2021-2023, FDC 2710381"
 Decaf Cafe con Leche,Coffee,,41.9,6,5.1,1.8,1.2,0,0,,"USDA FNDDS 2021-2023, FDC 2710385"
@@ -32,7 +32,7 @@ Decaf Mocha,Coffee,,67.1,10.7,9.7,2.7,1.5,2.1,0,Tall=355|Grande=473|Short=237|Ve
 Decaf Skim Latte,Coffee,,30.4,4.5,4.3,2.9,0.1,0,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710393"
 Doppio,Coffee,double espresso,9.1,1.7,0,0.1,0.2,215.1,0,Double=60,"USDA FNDDS 2021-2023, FDC 2710378"
 Espresso,Coffee,espresso shot|shot of espresso,9.1,1.7,0,0.1,0.2,210,0,Single shot=30|Double shot=60|Large shot=44,"USDA FNDDS 2021-2023, FDC 2710378; caffeine 210 mg/100 ml kept from app v1.0"
-Flat White,Coffee,,46.8,3.9,3.5,2.4,2.4,64.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Recipe: 30% FDC 2710378 + 70% FDC 2705385
+Flat White,Coffee,starbucks flat white,46.8,3.9,3.5,2.4,2.4,64.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Recipe: 30% FDC 2710378 + 70% FDC 2705385
 Flavored Coffee,Coffee,,1,0,0,0.1,0,40.6,0,,"USDA FNDDS 2021-2023, FDC 2710380"
 Flavored Latte,Coffee,vanilla latte|caramel latte|hazelnut latte,57.7,7.9,7.6,2.9,1.6,36.7,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710389"
 Frappe with Whipped Cream,Coffee,frappuccino,87,13.5,13.2,1.7,2.9,32.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710401"
@@ -46,9 +46,9 @@ Iced Latte,Coffee,,27.4,2.9,2.5,1.8,1,37.5,0,Tall=355|Grande=473|Short=237|Venti
 Iced Mocha,Coffee,,52.4,9.4,8.4,1.7,1,36.7,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710443"
 Instant Coffee,Coffee,nescafe,3,0.6,0,0.1,0,26.4,0,,"USDA FNDDS 2021-2023, FDC 2710449"
 Instant Coffee with Creamer and Sugar,Coffee,3 in 1,28.3,5.4,3.6,0.2,0.7,26.2,0,,"USDA FNDDS 2021-2023, FDC 2710454"
-Latte,Coffee,caffe latte|cafe latte|whole milk latte,43.6,4.4,4.1,2.9,1.6,36,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710386; caffeine 36 mg/100 ml kept from app v1.0"
+Latte,Coffee,caffe latte|cafe latte|whole milk latte|starbucks latte,43.6,4.4,4.1,2.9,1.6,36,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710386; caffeine 36 mg/100 ml kept from app v1.0"
 Macchiato,Coffee,espresso macchiato,23.3,2.7,1.6,1.2,0.8,144,0,Single=45|Double=75,"USDA FNDDS 2021-2023, FDC 2710382"
-Mocha,Coffee,cafe mocha|mochaccino,67.1,10.7,9.7,2.7,1.5,34.6,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710410"
+Mocha,Coffee,cafe mocha|mochaccino|starbucks mocha,67.1,10.7,9.7,2.7,1.5,34.6,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710410"
 Mocha Frappe with Whipped Cream,Coffee,,84.9,13.2,12.3,1.6,2.8,33.5,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,"USDA FNDDS 2021-2023, FDC 2710419"
 Nitro Cold Brew,Coffee,nitro coffee,1,0,0,0.1,0,68,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Estimate: FDC 2710428 iced coffee with caffeine set to 68 mg/100 ml
 Oat Cappuccino,Coffee,cappuccino with oat milk|oat milk cappuccino,34.1,4.3,1.4,0.5,1.7,71,0,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,Recipe: 33% FDC 2710378 + 67% FDC 2705412
@@ -150,6 +150,7 @@ Diet Soda,Soda,diet soft drink|diet pop,2,0.3,0,0.1,0,12.2,0,,"USDA FNDDS 2021-2
 Fruit Soda,Soda,orange soda|fanta|grape soda|lemon lime soda,41.9,10.6,9.4,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710551"
 Ginger Ale,Soda,canada dry,35.6,9.2,9.3,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710555"
 Pepper Soda,Soda,dr pepper|mr pibb,44,10.9,10.4,0,0.3,9.4,0,,"USDA FNDDS 2021-2023, FDC 2710545"
+Pepsi,Soda,pepsi cola|pop,44,10.9,10.4,0,0.3,10,0,,"USDA FNDDS 2021-2023, FDC 2710541 (generic cola); caffeine 10 mg/100 ml as for Coca-Cola"
 Root Beer,Soda,a and w,43,11.1,11.1,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710557"
 Soda,Soda,soft drink|pop|fizzy drink,44,10.9,10.4,0,0.3,9.4,0,,"USDA FNDDS 2021-2023, FDC 2710536"
 Sprite,Soda,lemon lime soda|7up|pop,41.9,10.6,9.4,0.1,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710551"
@@ -334,7 +335,7 @@ Water,Water,tap water|still water,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710
 Zero Sugar Vitamin Water,Water,,0,0,0,0,0,0,0,,"USDA FNDDS 2021-2023, FDC 2710712"
 Amber Ale,Beer,red ale,44.3,4,0,0.4,0,0,5.2,,Estimate: kcal = 5.2% ABV x 0.789 x 6.9 + 4.0 g carbs x 4
 Beer (Light),Beer,light beer|lite beer|bud light|miller lite|coors light,29.4,1.7,0.1,0.2,0,0,4,,"USDA FNDDS 2021-2023, FDC 2710617"
-Beer (Regular),Beer,lager|pilsner|budweiser,43.6,3.6,0,0.5,0,0,5,,"USDA FNDDS 2021-2023, FDC 2710616"
+Beer (Regular),Beer,lager|pilsner|budweiser|coors banquet|miller genuine draft,43.6,3.6,0,0.5,0,0,5,,"USDA FNDDS 2021-2023, FDC 2710616"
 Belgian Tripel,Beer,abbey ale,66.3,5,0,0.4,0,0,8.5,,Estimate: kcal = 8.5% ABV x 0.789 x 6.9 + 5.0 g carbs x 4
 Bock,Beer,doppelbock,54.6,4.8,0,0.4,0,0,6.5,,Estimate: kcal = 6.5% ABV x 0.789 x 6.9 + 4.8 g carbs x 4
 Brown Ale,Beer,,42.4,3.8,0,0.4,0,0,5,,Estimate: kcal = 5.0% ABV x 0.789 x 6.9 + 3.8 g carbs x 4

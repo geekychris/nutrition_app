@@ -93,6 +93,14 @@ final class DrinkSearchTests: XCTestCase {
         XCTAssertEqual(first("gin"), "Gin")
         XCTAssertEqual(first("coca cola"), "Coca-Cola")
         XCTAssertEqual(first("coca"), "Coca-Cola")
+        // A brand must not lead only to its diet version.
+        XCTAssertEqual(first("pepsi"), "Pepsi")
+        XCTAssertEqual(first("diet pepsi"), "Diet Cola")
+        for brand in ["coors", "miller"] {
+            XCTAssertTrue(database.searchDrinks(brand).map(\.name).contains("Beer (Regular)"), brand)
+        }
+        XCTAssertEqual(first("short latte"), "Latte")
+        XCTAssertTrue(database.searchDrinks("starbucks").map(\.name).contains("Latte"))
         XCTAssertTrue(database.searchDrinks("zzzz-no-such-drink").isEmpty)
         XCTAssertTrue(database.searchDrinks("!!").isEmpty)
         XCTAssertEqual(database.searchDrinks("").count, database.drinks.count)
@@ -102,6 +110,28 @@ final class DrinkSearchTests: XCTestCase {
 }
 
 final class DrinkDraftTests: XCTestCase {
+    func testSavedCustomDrinkKeepsItsVolumeAsFirstServing() throws {
+        var custom = DrinkDraft(customNamed: "House Brew", time: Date())
+        custom.setVolumeText("320", unit: .metric)
+        custom.set(.calories, "64")
+        let saved = try XCTUnwrap(custom.templateToSave())
+        XCTAssertEqual(saved.servings.first, Serving(label: "My serving", ml: 320))
+        XCTAssertEqual(DrinkDraft(template: saved, time: Date()).volumeMl, 320)
+
+        custom.setVolumeText("240", unit: .metric)
+        let cup = try XCTUnwrap(custom.templateToSave())
+        XCTAssertEqual(cup.servings.first, Serving(label: "Cup", ml: 240))
+        XCTAssertEqual(cup.servings.count, 1)
+    }
+
+    func testCoffeeAndTeaOfferShortAndVenti() {
+        for category in ["Coffee", "Tea"] {
+            let labels = DrinkCategory.defaultServings(category).map(\.label)
+            XCTAssertEqual(labels.first, "Cup")
+            XCTAssertTrue(labels.contains("Short") && labels.contains("Venti"), category)
+        }
+    }
+
     private let settings = SettingsManager.shared
     private var unit = MeasurementUnit.metric
 

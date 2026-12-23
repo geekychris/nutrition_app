@@ -39,7 +39,8 @@ enum DrinkCategory {
     static func defaultServings(_ category: String) -> [Serving] {
         let list: [(String, Double)]
         switch category {
-        case "Coffee", "Tea": list = [("Cup", 240), ("Mug", 300), ("Tall", 355), ("Grande", 473)]
+        case "Coffee", "Tea":
+            list = [("Cup", 240), ("Mug", 300), ("Short", 237), ("Tall", 355), ("Grande", 473), ("Venti", 591)]
         case "Soda": list = [("Can", 355), ("Bottle", 500), ("Glass", 240)]
         case "Energy": list = [("Small can", 250), ("Can", 355), ("Large can", 473)]
         case "Sports": list = [("Bottle", 591), ("Small bottle", 500), ("Cup", 240)]
@@ -137,6 +138,8 @@ enum DrinkCatalog {
 
     // MARK: - Search
 
+    private static let sizeWords: Set<String> = ["short", "tall", "grande", "venti"]
+
     /// Lowercased words, without accents or punctuation.
     private static func words(_ text: String) -> [String] {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US"))
@@ -180,6 +183,11 @@ enum DrinkCatalog {
             if a.rank != b.rank { return a.rank < b.rank }
             if a.drink.name.count != b.drink.name.count { return a.drink.name.count < b.drink.name.count }
             return a.drink.name.localizedCaseInsensitiveCompare(b.drink.name) == .orderedAscending
+        }
+        // "short latte" is a latte: drop the size if nothing matches with it.
+        let unsized = tokens.filter { !sizeWords.contains($0) }
+        if hits.isEmpty, !unsized.isEmpty, unsized.count < tokens.count {
+            return search(unsized.joined(separator: " "), in: drinks)
         }
         return hits.map(\.drink)
     }

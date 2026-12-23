@@ -213,6 +213,10 @@ struct USDADrinkHit: Decodable {
     let servingSizeUnit: String?
     let foodMeasures: [Measure]?
 
+    private static let nonBeverageWords: Set<String> = [
+        "oil", "oils", "syrup", "syrups", "molasses", "sauce", "sauces", "dressing", "vinegar",
+        "marinades", "dips", "soup", "soups", "gravy", "toppings", "ice"
+    ]
     private static let beverageWords: Set<String> = [
         "drink", "drinks", "beverage", "beverages", "coffee", "tea", "juice", "juices", "milk", "water",
         "soda", "beer", "wine", "liquor", "cocktail", "cocktails", "smoothie", "smoothies", "shake",
@@ -224,7 +228,10 @@ struct USDADrinkHit: Decodable {
     }
 
     private var isBeverage: Bool {
-        if let unit = servingSizeUnit?.lowercased(), unit == "ml" || unit == "mlt" { return true }
+        // Oils, syrups and sauces are measured in ml too, but are not drinks.
+        if let unit = servingSizeUnit?.lowercased(), unit == "ml" || unit == "mlt" {
+            return categoryWords.isDisjoint(with: Self.nonBeverageWords)
+        }
         // A branded product measured by weight is a mix or a food, whatever its category says.
         if dataType == "Branded" { return false }
         return !categoryWords.isDisjoint(with: Self.beverageWords)

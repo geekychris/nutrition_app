@@ -90,4 +90,25 @@ final class DrinkFlowUITests: XCTestCase {
         let rows = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "473 ml |"))
         XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 5), "quick add did not add a second beer")
     }
+
+    /// Tapping a number that is already filled in and typing must replace it, not prefix it.
+    func testEditingAFilledNumber() {
+        openNewMeal()
+        openDrinkSheet()
+        tap(element("drinkRow.Latte"))
+        app.swipeUp()
+        tap(element("drinkEdit"))
+        let calories = element("drinkCalories")
+        for _ in 0..<4 where !(calories.exists && calories.isHittable) {
+            app.swipeUp()
+        }
+        tap(calories)
+        calories.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3) + "300")
+        XCTAssertEqual(calories.value as? String, "300")
+
+        // A second tap, in the empty part of an already focused field, must not move to the start.
+        calories.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        calories.typeText("5")
+        XCTAssertEqual(calories.value as? String, "3005")
+    }
 }

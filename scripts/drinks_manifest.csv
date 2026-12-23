@@ -8,15 +8,16 @@ Milk (Whole),Milk,whole milk|full fat milk,,fdc,2705385,,,,,,,,"USDA FNDDS 2021-
 Milk (Skim),Milk,skim milk|nonfat milk|fat free milk|skimmed,,fdc,2705388,,,,,,,,"USDA FNDDS 2021-2023, FDC 2705388"
 Almond Milk (Unsweetened),Plant Milk,unsweetened almond milk,,fdc,2705409,,,,,,,,"USDA FNDDS 2021-2023, FDC 2705409"
 Coca-Cola,Soda,coke|coca cola classic|pop,,fdc,2710541,,,,,,10,,"USDA FNDDS 2021-2023, FDC 2710541; caffeine 10 mg/100 ml kept from app v1.0"
+Pepsi,Soda,pepsi cola|pop,,fdc,2710541,,,,,,10,,"USDA FNDDS 2021-2023, FDC 2710541 (generic cola); caffeine 10 mg/100 ml as for Coca-Cola"
 Sprite,Soda,lemon lime soda|7up|pop,,fdc,2710551,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710551"
 Protein Shake,Protein,protein drink,,fdc,2710726,,,,,,unknown,,"USDA FNDDS 2021-2023, FDC 2710726; caffeine left unknown (varies by shake)"
 Espresso,Coffee,espresso shot|shot of espresso,Single shot=30|Double shot=60|Large shot=44,fdc,2710378,,,,,,210,,"USDA FNDDS 2021-2023, FDC 2710378; caffeine 210 mg/100 ml kept from app v1.0"
-Latte,Coffee,caffe latte|cafe latte|whole milk latte,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710386,,,,,,36,,"USDA FNDDS 2021-2023, FDC 2710386; caffeine 36 mg/100 ml kept from app v1.0"
+Latte,Coffee,caffe latte|cafe latte|whole milk latte|starbucks latte,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710386,,,,,,36,,"USDA FNDDS 2021-2023, FDC 2710386; caffeine 36 mg/100 ml kept from app v1.0"
 Decaf Coffee,Coffee,decaffeinated coffee|decaf americano,,fdc,2710452,,,,,,1,,"USDA FNDDS 2021-2023, FDC 2710452; caffeine 1 mg/100 ml kept from app v1.0"
 Green Tea,Tea,sencha,,fdc,2710490,,,,,,12,,"USDA FNDDS 2021-2023, FDC 2710490; caffeine 12 mg/100 ml kept from app v1.0"
 Diet Cola,Soda,diet coke|coke zero|diet pepsi|diet pop,,fdc,2710542,,,,,,13,,"USDA FNDDS 2021-2023, FDC 2710542; caffeine 13 mg/100 ml kept from app v1.0"
 Energy Drink,Energy,,,fdc,2710756,,,,,,32,,"USDA FNDDS 2021-2023, FDC 2710756; caffeine 32 mg/100 ml kept from app v1.0"
-Beer (Regular),Beer,lager|pilsner|budweiser,,fdc,2710616,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710616"
+Beer (Regular),Beer,lager|pilsner|budweiser|coors banquet|miller genuine draft,,fdc,2710616,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710616"
 Beer (Light),Beer,light beer|lite beer|bud light|miller lite|coors light,,fdc,2710617,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710617"
 Wine (Red),Wine,red wine|cabernet|merlot|pinot noir|shiraz|malbec,,fdc,2710688,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710688"
 Wine (White),Wine,white wine|chardonnay|sauvignon blanc|pinot grigio|riesling,,fdc,2710689,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710689"
@@ -414,7 +415,7 @@ Aperol Spritz,Cocktail,spritz,,manual,,80,9,8,0,0,0,9.2,"Estimate: 3 parts prose
 Negroni,Cocktail,,,manual,,195,12,11,0,0,0,26,"Estimate: equal parts gin, Campari and sweet vermouth"
 Espresso Martini,Cocktail,,,manual,,210,14,13,0.1,0,56,21,"Estimate: vodka 50 ml, coffee liqueur 25 ml, espresso 25 ml"
 Cosmopolitan,Cocktail,cosmo,,manual,,160,10,9,0,0,0,20,"Estimate: vodka, triple sec, cranberry and lime 4:2:2:1"
-Cold Brew,Coffee,cold brew coffee|cold pressed coffee,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710428:1.0,,,,,,58,,Estimate: FDC 2710428 iced coffee with caffeine set to 58 mg/100 ml for cold brew strength
+Cold Brew,Coffee,cold brew coffee|cold pressed coffee|starbucks cold brew,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710428:1.0,,,,,,58,,Estimate: FDC 2710428 iced coffee with caffeine set to 58 mg/100 ml for cold brew strength
 Nitro Cold Brew,Coffee,nitro coffee,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710428:1.0,,,,,,68,,Estimate: FDC 2710428 iced coffee with caffeine set to 68 mg/100 ml
 Americano,Coffee,caffe americano,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.2+2710707:0.8,,,,,,,,"Recipe: espresso and water 1:4, FDC 2710378 + 2710707"
 Iced Americano,Coffee,,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.2+2710707:0.8,,,,,,,,"Recipe: espresso and water 1:4 over ice, FDC 2710378 + 2710707"
@@ -428,17 +429,17 @@ Skim Iced Latte,Coffee,iced latte with skim milk|skim milk iced latte|skinny ice
 Oat Iced Latte,Coffee,iced latte with oat milk|oat milk iced latte,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.16+2705412:0.84,,,,,,,,Recipe: 16% FDC 2710378 + 84% FDC 2705412
 Almond Iced Latte,Coffee,iced latte with almond milk|almond milk iced latte,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.16+2705409:0.84,,,,,,,,Recipe: 16% FDC 2710378 + 84% FDC 2705409
 Soy Iced Latte,Coffee,iced latte with soy milk|soy milk iced latte,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.16+2705404:0.84,,,,,,,,Recipe: 16% FDC 2710378 + 84% FDC 2705404
-Cappuccino,Coffee,,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710472,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710472"
+Cappuccino,Coffee,starbucks cappuccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710472,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710472"
 Skim Cappuccino,Coffee,cappuccino with skim milk|skim milk cappuccino|skinny cappuccino|nonfat cappuccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710473,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710473"
 Oat Cappuccino,Coffee,cappuccino with oat milk|oat milk cappuccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.33+2705412:0.67,,,,,,,,Recipe: 33% FDC 2710378 + 67% FDC 2705412
 Almond Cappuccino,Coffee,cappuccino with almond milk|almond milk cappuccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.33+2705409:0.67,,,,,,,,Recipe: 33% FDC 2710378 + 67% FDC 2705409
 Soy Cappuccino,Coffee,cappuccino with soy milk|soy milk cappuccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.33+2705404:0.67,,,,,,,,Recipe: 33% FDC 2710378 + 67% FDC 2705404
-Flat White,Coffee,,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705385:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705385
+Flat White,Coffee,starbucks flat white,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705385:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705385
 Skim Flat White,Coffee,flat white with skim milk|skim milk flat white|skinny flat white|nonfat flat white,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705388:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705388
 Oat Flat White,Coffee,flat white with oat milk|oat milk flat white,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705412:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705412
 Almond Flat White,Coffee,flat white with almond milk|almond milk flat white,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705409:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705409
 Soy Flat White,Coffee,flat white with soy milk|soy milk flat white,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.3+2705404:0.7,,,,,,,,Recipe: 30% FDC 2710378 + 70% FDC 2705404
-Mocha,Coffee,cafe mocha|mochaccino,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710410,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710410"
+Mocha,Coffee,cafe mocha|mochaccino|starbucks mocha,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710410,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710410"
 Skim Mocha,Coffee,mocha with skim milk|skim milk mocha|skinny mocha|nonfat mocha,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,fdc,2710411,,,,,,,,"USDA FNDDS 2021-2023, FDC 2710411"
 Oat Mocha,Coffee,mocha with oat milk|oat milk mocha,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.16+2705412:0.72+2710276:0.12,,,,,,,,Recipe: 16% FDC 2710378 + 72% FDC 2705412 + 12% FDC 2710276
 Almond Mocha,Coffee,mocha with almond milk|almond milk mocha,Tall=355|Grande=473|Short=237|Venti=591|Cup=240|Mug=300,recipe,2710378:0.16+2705409:0.72+2710276:0.12,,,,,,,,Recipe: 16% FDC 2710378 + 72% FDC 2705409 + 12% FDC 2710276

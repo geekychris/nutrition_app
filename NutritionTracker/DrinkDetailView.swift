@@ -68,9 +68,12 @@ struct DrinkDetailView: View {
             }
 
             Section {
-                Text(draft.summary(settings))
-                    .font(.headline)
-                    .accessibilityIdentifier("drinkSummary")
+                // A custom drink has nothing to sum up until something is typed.
+                if !draft.summary(settings).isEmpty {
+                    Text(draft.summary(settings))
+                        .font(.headline)
+                        .accessibilityIdentifier("drinkSummary")
+                }
                 DatePicker("Time", selection: $draft.time, displayedComponents: [.date, .hourAndMinute])
                 if !draft.isCustom {
                     Button(showingFields ? "Hide Numbers" : "Edit") { showingFields.toggle() }
@@ -95,6 +98,12 @@ struct DrinkDetailView: View {
                 }
             }
         }
+        // Typing into a filled number replaces it.
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) {
+            guard let field = $0.object as? UITextField, field.keyboardType == .decimalPad else { return }
+            // Later, or the tap that started editing moves the cursor again.
+            DispatchQueue.main.async { field.selectAll(nil) }
+        }
         .navigationTitle(draft.isCustom ? "Custom Drink" : draft.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -113,7 +122,7 @@ struct DrinkDetailView: View {
         // Not a toolbar item: a side toolbar (wide iPhones) can leave it out.
         .safeAreaInset(edge: .bottom) {
             Button {
-                if saveToMine, let template = draft.snapshot() {
+                if saveToMine, let template = draft.templateToSave() {
                     library.save(template, catalog: NutritionDatabase.shared.drinks)
                 }
                 onAdd(draft)
@@ -155,7 +164,6 @@ struct DrinkDetailView: View {
             Text(title)
             TextField(title, text: Binding(get: { value }, set: { if $0 != value { draft.set(field, $0) } }))
                 .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
                 .accessibilityIdentifier(id)
         }
     }

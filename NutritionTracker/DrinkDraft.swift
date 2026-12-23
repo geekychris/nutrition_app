@@ -120,9 +120,26 @@ struct DrinkDraft {
         return DrinkTemplate.per100ml(of: drink, like: template)
     }
 
+    static let ownServingLabel = "My serving"
+
+    /// The snapshot for My Drinks, with the volume being added as the preselected serving.
+    func templateToSave() -> DrinkTemplate? {
+        guard var template = snapshot() else { return nil }
+        guard let ml = volumeMl, ml > 0 else { return template }
+        if let index = template.servings.firstIndex(where: { abs($0.ml - ml) < 0.5 }) {
+            template.servings.insert(template.servings.remove(at: index), at: 0)
+        } else {
+            template.servings.removeAll { $0.label == Self.ownServingLabel }
+            template.servings.insert(Serving(label: Self.ownServingLabel, ml: ml), at: 0)
+        }
+        return template
+    }
+
     /// One line, e.g. "Grande Oat Latte · 190 kcal · 150 mg caffeine".
     func summary(_ settings: SettingsManager) -> String {
-        let amount = servingLabel ?? volumeMl.map { settings.formatVolumeWithUnit($0) }
+        // "My serving" says nothing about how much, so the volume is shown instead.
+        let named = servingLabel == Self.ownServingLabel ? nil : servingLabel
+        let amount = named ?? volumeMl.map { settings.formatVolumeWithUnit($0) }
         var parts = [[amount, name].compactMap { $0 }.joined(separator: " ")]
         if let kcal = Self.parse(calories) { parts.append("\(String(format: "%.0f", kcal)) kcal") }
         if let mg = Drink.parseCaffeine(caffeine).mg {
