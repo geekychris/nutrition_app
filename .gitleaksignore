@@ -1,0 +1,2 @@
+# DrinkLibrary.favoritesKey is a UserDefaults key name ("drinks.favorites.v1"), not a credential.
+NutritionTracker/DrinkLibrary.swift:generic-api-key:58
