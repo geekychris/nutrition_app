@@ -48,6 +48,11 @@ struct WellbeingDayCardItem: Identifiable {
 /// State and actions of the Today screen. Meals are only ever read.
 @MainActor
 final class TodayViewModel: ObservableObject {
+    /// A night the morning check-in is showing, so it is not shown twice.
+    enum ClaimedNight: Equatable {
+        case offer, stored(PersistentIdentifier)
+    }
+
     private let settings: WellbeingSettings
     private let registeredKinds: Set<WellbeingKind>
     private let withoutQuickAdd: Set<WellbeingKind>
@@ -71,6 +76,9 @@ final class TodayViewModel: ObservableObject {
     @Published private(set) var mealTotal: NutritionInfo?
     @Published private(set) var mealCount = 0
     @Published var errorMessage: String?
+    @Published var claimedNight: ClaimedNight?
+    /// Goes up with every reload, whatever caused it.
+    @Published private(set) var revision = 0
 
     init(settings: WellbeingSettings = .shared,
          registeredKinds: Set<WellbeingKind>,
@@ -118,7 +126,7 @@ final class TodayViewModel: ObservableObject {
     }
 
     var suggestions: [WellbeingItem] {
-        visible.filter { $0.entry.status == .suggested }
+        visible.filter { $0.entry.status == .suggested && !isClaimed($0) }
     }
 
     var confirmed: [WellbeingItem] {
@@ -127,7 +135,14 @@ final class TodayViewModel: ObservableObject {
 
     /// Drafts shown as cards; "Confirm all" leaves them alone.
     var offers: [WellbeingItem] {
-        offered.filter { settings.isEnabled($0.kind) }
+        offered.filter {
+            settings.isEnabled($0.kind)
+                && !($0.kind == .sleep && claimedNight == .offer && day == today)
+        }
+    }
+
+    private func isClaimed(_ item: WellbeingItem) -> Bool {
+        day == today && claimedNight == .stored(item.id)
     }
 
     var dayCards: [WellbeingDayCardItem] {
@@ -180,6 +195,7 @@ final class TodayViewModel: ObservableObject {
 
     private func reload() {
         guard let context else { return }
+        defer { revision += 1 }
         let store = WellbeingStore(context: context, calendar: calendar)
         let from = day
         let to = calendar.date(byAdding: .day, value: 1, to: from)!

@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings = SettingsManager.shared
     @ObservedObject private var wellbeing = WellbeingSettings.shared
+    @ObservedObject private var morningCheckIn = MorningCheckInSettings.shared
     
     var body: some View {
         NavigationView {
@@ -53,6 +54,18 @@ struct SettingsView: View {
                     Text("Well-being")
                 } footer: {
                     Text("Kinds you turn off are hidden. Your entries are kept.")
+                        .font(.caption)
+                }
+
+                Section {
+                    Toggle("Morning check-in", isOn: Binding(
+                        get: { morningCheckIn.isEnabled },
+                        set: { morningCheckIn.setEnabled($0) }
+                    ))
+                } header: {
+                    Text("Morning")
+                } footer: {
+                    Text("A card at the top of Today until noon: last night and anything missing from yesterday. No notification.")
                         .font(.caption)
                 }
 

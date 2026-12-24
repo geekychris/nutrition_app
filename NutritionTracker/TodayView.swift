@@ -18,6 +18,8 @@ struct TodayView: View {
     @State private var editor: EditorSheet?
     @State private var comparison: DayDifferenceView.Request?
     @StateObject private var quickEntry = QuickEntryModel()
+    @StateObject private var morning = MorningCheckInViewModel()
+    @ObservedObject private var morningSettings = MorningCheckInSettings.shared
 
     private let registry = WellbeingRegistry.standard
 
@@ -30,6 +32,10 @@ struct TodayView: View {
     var body: some View {
         NavigationStack {
             List {
+                if showsMorning {
+                    MorningCheckInCard(model: morning, finished: reload)
+                }
+
                 Section {
                     dayHeader
                     comparisonButtons
@@ -88,7 +94,7 @@ struct TodayView: View {
                     }
                 }
 
-                if model.isEmpty {
+                if model.isEmpty && !showsMorning {
                     Text("Nothing here yet, and that's fine.")
                         .foregroundStyle(.secondary)
                 }
@@ -108,10 +114,12 @@ struct TodayView: View {
         .alert("Something went wrong", isPresented: errorShown) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(model.errorMessage ?? "")
+            Text(model.errorMessage ?? morning.errorMessage ?? "")
         }
         .onAppear(perform: reload)
         .onChange(of: model.day) { quickEntry.reset() }
+        .onChange(of: model.revision) { reloadMorning() }
+        .onChange(of: morningSettings.isEnabled) { reload() }
         .onChange(of: syncMonitor.refreshTrigger) { reload() }
         .onChange(of: health.completedImports) { reload() }
         .onChange(of: scenePhase) {
@@ -125,9 +133,24 @@ struct TodayView: View {
         model.reload(context: modelContext)
     }
 
+    private var isToday: Bool { Calendar.current.isDateInToday(model.day) }
+
+    private var showsMorning: Bool { isToday && morning.isShown }
+
+    /// Runs after every reload of the screen, so the card follows changes made on it.
+    private func reloadMorning() {
+        morning.reload(context: modelContext)
+        model.claimedNight = isToday ? morning.claimedNight : nil
+    }
+
     private var errorShown: Binding<Bool> {
-        Binding(get: { model.errorMessage != nil },
-                set: { if !$0 { model.errorMessage = nil } })
+        Binding(get: { model.errorMessage != nil || morning.errorMessage != nil },
+                set: {
+                    if !$0 {
+                        model.errorMessage = nil
+                        morning.errorMessage = nil
+                    }
+                })
     }
 
     // MARK: - Day header

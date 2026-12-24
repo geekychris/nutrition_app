@@ -46,6 +46,18 @@ The **Today** tab (calendar icon) shows one day at a glance. Nothing on it is ma
 - **Type it** (needs Apple Intelligence, see below): write or dictate with the keyboard what happened, for example "slept badly, walked 30 minutes, coke at 4", and tap **Read**. Each sleep, activity, sunlight or drink becomes a card; nothing is saved until you tap **Add** on it, and **Discard** drops it. The entries are for the day shown (words like "yesterday" are not read). Values you did not give (a time, an amount, a volume) are marked "assumed". An hour without am or pm is read as 7 to 11 in the morning, 12 as noon and 1 to 6 as the afternoon. "This morning", "at lunch", "this afternoon" and "this evening" give a rough time, also marked "assumed". Check each card before adding it. Food, stress and body measurements, and drinks the app does not know, are listed as "Not added". Typed entry knows the built-in drinks by their names, plus a few short words such as "coke" or "beer"; it does not look in My Drinks or at the other names that drink search accepts.
 - **Turning kinds off**: under **Settings > Well-being** you can switch off Sleep, Activity, Sunlight, Stress or Body. Kinds that are off are hidden; your entries are kept.
 
+#### Morning check-in
+
+A card at the top of Today that covers last night and yesterday. It shows from your wake time (the end of the recorded night, or your usual wake time, 7:00 until five nights are known) until noon.
+
+- **Last night**: the imported or usual sleep. Tap one of the five faces to rate it.
+- **Yesterday, anything missing?**: up to five chips for things you usually log (on at least 4 days of the 28 before yesterday) but did not log yesterday: late caffeine (from 3 pm), alcohol, late meal (from 9 pm), exercise and stressful day (stress 4 or 5). A day runs from 5 am to 5 am.
+- Tapping a chip adds your usual values and time, which you can adjust.
+- **Done** saves the night and the tapped chips. Nothing is saved before that, and a chip you don't tap records nothing: not logged is not the same as "no".
+- **Skip** hides the card until tomorrow and saves nothing.
+
+Turn it off under Settings > Morning. There is no notification.
+
 ### Recording a Meal
 
 1. **Open the Meals tab**

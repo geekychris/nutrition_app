@@ -189,6 +189,14 @@
 		D23B00000000000000000012 /* usda-survey-latte.json in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000012 /* usda-survey-latte.json */; };
 		D23B00000000000000000013 /* usda-branded-drinks.json in Resources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000013 /* usda-branded-drinks.json */; };
 		D23A00000000000000000020 /* DrinkFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23C00000000000000000020 /* DrinkFlowUITests.swift */; };
+		3C18A0000000000000000001 /* MorningCheckInRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000001 /* MorningCheckInRules.swift */; };
+		3C18B0000000000000000001 /* MorningCheckInRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000001 /* MorningCheckInRules.swift */; };
+		3C18A0000000000000000002 /* MorningCheckInSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000002 /* MorningCheckInSettings.swift */; };
+		3C18B0000000000000000002 /* MorningCheckInSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000002 /* MorningCheckInSettings.swift */; };
+		3C18A0000000000000000003 /* MorningCheckInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000003 /* MorningCheckInViewModel.swift */; };
+		3C18B0000000000000000003 /* MorningCheckInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000003 /* MorningCheckInViewModel.swift */; };
+		3C18A0000000000000000004 /* MorningCheckInCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000004 /* MorningCheckInCard.swift */; };
+		3C18B0000000000000000005 /* MorningCheckInTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C18C0000000000000000005 /* MorningCheckInTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -332,6 +340,11 @@
 		D23C00000000000000000013 /* usda-branded-drinks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "usda-branded-drinks.json"; path = "Fixtures/usda-branded-drinks.json"; sourceTree = "<group>"; };
 		D23C00000000000000000020 /* DrinkFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrinkFlowUITests.swift"; sourceTree = "<group>"; };
 		D23C00000000000000000030 /* NutritionTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NutritionTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C18C0000000000000000001 /* MorningCheckInRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningCheckInRules.swift; sourceTree = "<group>"; };
+		3C18C0000000000000000002 /* MorningCheckInSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningCheckInSettings.swift; sourceTree = "<group>"; };
+		3C18C0000000000000000003 /* MorningCheckInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningCheckInViewModel.swift; sourceTree = "<group>"; };
+		3C18C0000000000000000004 /* MorningCheckInCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningCheckInCard.swift; sourceTree = "<group>"; };
+		3C18C0000000000000000005 /* MorningCheckInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningCheckInTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -414,6 +427,7 @@
 				9C0000000000000000000100 /* Activity */,
 				9C0000000000000000000200 /* Sunlight */,
 				C4C000000000000000000100 /* CheckIns */,
+				3C18D0000000000000000001 /* MorningCheckIn */,
 				57C000000000000000000100 /* Stress */,
 				BB0000010000000000000010 /* WellbeingRegistry.swift */,
 				BB0000010000000000000011 /* TodayView.swift */,
@@ -450,6 +464,7 @@
 				TT0000020000000000000001 /* NutritionTrackerTests.swift */,
 				TT0000020000000000000003 /* WellbeingTests.swift */,
 				TT0000020000000000000004 /* TodayTests.swift */,
+				3C18C0000000000000000005 /* MorningCheckInTests.swift */,
 				5C0000000000000000000007 /* ScenarioTests.swift */,
 				6C0000000000000000000006 /* HealthImportTests.swift */,
 				8C0000000000000000000009 /* InsightTests.swift */,
@@ -561,6 +576,17 @@
 				9C0000000000000000000010 /* SunlightHistoryView.swift */,
 			);
 			path = Sunlight;
+			sourceTree = "<group>";
+		};
+		3C18D0000000000000000001 /* MorningCheckIn */ = {
+			isa = PBXGroup;
+			children = (
+				3C18C0000000000000000001 /* MorningCheckInRules.swift */,
+				3C18C0000000000000000002 /* MorningCheckInSettings.swift */,
+				3C18C0000000000000000003 /* MorningCheckInViewModel.swift */,
+				3C18C0000000000000000004 /* MorningCheckInCard.swift */,
+			);
+			path = MorningCheckIn;
 			sourceTree = "<group>";
 		};
 		C4C000000000000000000100 /* CheckIns */ = {
@@ -819,6 +845,10 @@
 				9A0000000000000000000009 /* SunlightEditorView.swift in Sources */,
 				9A0000000000000000000010 /* SunlightHistoryView.swift in Sources */,
 				C4A000000000000000000001 /* CheckInRules.swift in Sources */,
+				3C18A0000000000000000001 /* MorningCheckInRules.swift in Sources */,
+				3C18A0000000000000000002 /* MorningCheckInSettings.swift in Sources */,
+				3C18A0000000000000000003 /* MorningCheckInViewModel.swift in Sources */,
+				3C18A0000000000000000004 /* MorningCheckInCard.swift in Sources */,
 				C4A000000000000000000002 /* CheckInSettings.swift in Sources */,
 				C4A000000000000000000003 /* CheckInCard.swift in Sources */,
 				C4A000000000000000000004 /* CheckInPlugin.swift in Sources */,
@@ -890,6 +920,10 @@
 				9B0000000000000000000011 /* ActivityTests.swift in Sources */,
 				9B0000000000000000000012 /* SunlightTests.swift in Sources */,
 				C4B000000000000000000001 /* CheckInRules.swift in Sources */,
+				3C18B0000000000000000001 /* MorningCheckInRules.swift in Sources */,
+				3C18B0000000000000000002 /* MorningCheckInSettings.swift in Sources */,
+				3C18B0000000000000000003 /* MorningCheckInViewModel.swift in Sources */,
+				3C18B0000000000000000005 /* MorningCheckInTests.swift in Sources */,
 				C4B000000000000000000002 /* CheckInSettings.swift in Sources */,
 				C4B000000000000000000003 /* BodyHistory.swift in Sources */,
 				C4B000000000000000000004 /* CheckInTests.swift in Sources */,

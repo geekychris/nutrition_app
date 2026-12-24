@@ -40,7 +40,7 @@ struct DayRecord: Codable, Equatable, Sendable {
 /// belong to that day; anything else belongs to the date it was 5 hours earlier.
 enum InsightDays {
     static let minimumMainSleep = 180
-    private static let lateCaffeineMinute = 15 * 60
+    static let lateCaffeineMinute = 15 * 60
 
     static func factorDay(ofSleepStart start: Date, calendar: Calendar) -> Date {
         calendar.startOfDay(for: start.addingTimeInterval(-12 * 3600))
