@@ -1,0 +1,45 @@
+{
+  "info": {
+    "arguments": [
+      "devicectl",
+      "device",
+      "info",
+      "apps",
+      "--device",
+      "CE58EDDB-3644-44C7-8BE3-135D1B589D8F",
+      "--bundle-id",
+      "com.hitorro.NutritionTracker",
+      "--json-output",
+      "apps.json"
+    ],
+    "commandType": "devicectl.device.info.apps",
+    "environment": {},
+    "jsonVersion": 6,
+    "outcome": "success",
+    "version": "699.4"
+  },
+  "result": {
+    "apps": [
+      {
+        "appClip": false,
+        "builtByDeveloper": true,
+        "bundleIdentifier": "com.hitorro.NutritionTracker",
+        "bundleVersion": "BUILD_NUMBER",
+        "containerAccessible": true,
+        "defaultApp": false,
+        "hidden": false,
+        "internalApp": false,
+        "name": "NutritionTracker",
+        "removable": true,
+        "url": "file:///private/var/containers/Bundle/Application/EXAMPLE/NutritionTracker.app/",
+        "version": "1.0"
+      }
+    ],
+    "defaultAppsIncluded": false,
+    "deviceIdentifier": "CE58EDDB-3644-44C7-8BE3-135D1B589D8F",
+    "hiddenAppsIncluded": false,
+    "internalAppsIncluded": false,
+    "matchingBundleIdentifier": "com.hitorro.NutritionTracker",
+    "removableAppsIncluded": true
+  }
+}

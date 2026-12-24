@@ -4,3 +4,4 @@ build/*.xcresult
 xcuserdata/
 *.xcuserstate
 build/*.log
+build/device-install/

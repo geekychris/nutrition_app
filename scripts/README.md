@@ -8,7 +8,7 @@ This directory contains helper scripts for building, deploying, and extending th
 |--------|---------|-------------|
 | `archive_and_export.sh` | Archive app for distribution | Before uploading to App Store/TestFlight |
 | `export_adhoc.sh` | Export IPA for ad hoc distribution | Sharing with specific devices |
-| `install_device.sh` | Build and install to connected device | Quick testing on your device |
+| `install_device.sh` | Build, install on your iPhone and check the installed version | Putting the app on your phone, by Wi-Fi or cable |
 | `increment_build.sh` | Increment build number | Before each new release |
 | `add_nutrition_data.py` | Add nutrition data from CSV | Extending the food/drink database |
 
@@ -20,6 +20,10 @@ the Release app. A new built-in scenario means updating the file count in the sc
 
 The UI tests are opt-in: `XCODE_TESTS=ui bash scripts/ci-xcode.sh` runs only them and
 `XCODE_TESTS=all` runs everything. By default (`unit`) they are skipped.
+
+Before that it checks the syntax of the shell scripts and runs the tests of `install_device.sh`
+(`python3 -m unittest discover -s scripts/tests`), which need no phone. The Xcode lock that both
+scripts use is in `xcode-lock.sh`.
 
 ## Usage
 
@@ -62,18 +66,61 @@ Exports an IPA file for installing on specific devices (requires registered UDID
 - Share IPA file with testers
 - Install via Finder (Mac) or Apple Configurator
 
-### 3. Install to Connected Device
+### 3. Install on Your iPhone
 
-Quick build and install to a USB-connected iPhone/iPad.
+Builds the app signed for your phone, installs it over the existing app (Wi-Fi or cable) and
+reads the version and build number back from the phone. It prints `SUCCESS` only if they match
+the build it just made.
 
 ```bash
-./scripts/install_device.sh
+./scripts/install_device.sh                      # the only available paired iPhone
+./scripts/install_device.sh "My iPhone"          # by name or udid
+DEVICE_ID="My iPhone" ./scripts/install_device.sh
+CONFIGURATION=Debug ./scripts/install_device.sh  # default: Release
 ```
 
-**Prerequisites**:
-- Device connected via USB
-- Device trusted (Settings → General → Device Management)
-- Developer Mode enabled (Settings → Privacy & Security → Developer Mode)
+`xcrun devicectl list devices` shows the names. With several iPhones available and none named,
+the script lists them and stops. An iPad is used only when named.
+
+**One-time setup** (on the Mac that installs, `m1`):
+1. Connect the phone by cable and tap **Trust** on it
+2. Turn on Settings → Privacy & Security → **Developer Mode**
+3. In Xcode → Window → Devices and Simulators, select the phone and tick **Connect via network**
+4. In Xcode → Settings → Accounts, sign in with an account of the project's team and create an
+   **Apple Development** certificate, for the user that runs the script (for Jenkins, the agent
+   user, whose keychain must let `codesign` use the key without a prompt)
+5. In the Apple Developer account, enable **HealthKit** for `com.hitorro.NutritionTracker`
+
+**Your data**: the script installs over the app and never removes it. Do not delete the app
+from the phone to fix a signing error: that erases the meals and everything else it stored.
+
+Each install gets the current time as its build number (the project file is not changed).
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Installed, and the phone reports this version and build |
+| 1 | Another failure (the device list failed, or the Xcode lock stayed held) |
+| 2 | Wrong usage |
+| 10 | No paired phone, or no device with that name |
+| 11 | Several devices: name one |
+| 12 | Phone locked or away |
+| 13 | Developer Mode off |
+| 14 | Keychain locked, or `codesign` may not use the key |
+| 15 | No signing identity or Xcode account |
+| 16 | The provisioning profile does not allow HealthKit |
+| 17 | Another provisioning error |
+| 18 | Build failed |
+| 19 | Install failed |
+| 20 | The phone does not report this version and build |
+
+Logs are in `build/device-install/`.
+
+**From Jenkins**: `Jenkinsfile.install` installs `main` from the `macos` agent, with an optional
+`DEVICE_ID` parameter. Create a "Pipeline script from SCM" job with that script path and no
+triggers; start it by hand or through the API. It is never run for a pull request.
+
+**Not yet run on a phone**: the script is tested with recorded and derived `devicectl` output
+only. The first real install is still to be done.
 
 **Note**: Development builds expire:
 - 7 days (free Apple ID)
@@ -148,8 +195,9 @@ IPA Beer,5.0,0.7,60,Beer,true
 
 ### First-Time Device Testing
 
+Do the one-time setup under [Install on Your iPhone](#3-install-on-your-iphone), then:
+
 ```bash
-# Connect your device via USB
 ./scripts/install_device.sh
 ```
 
@@ -220,21 +268,19 @@ python3 scripts/add_nutrition_data.py new_foods.csv --type food
 
 ### Install Device Fails
 
-**Issue**: "Device not found"
+The script says what is wrong and exits with a code from the table in
+[Install on Your iPhone](#3-install-on-your-iphone).
 
-**Solution**:
-1. Connect device via USB
-2. Unlock device
-3. Trust this computer (prompt on device)
-4. Enable Developer Mode: Settings → Privacy & Security → Developer Mode
+- **No paired phone** (10): pair it by cable and allow network connection
+- **Locked or away** (12): unlock it and keep it on the same network as the Mac
+- **Developer Mode** (13): Settings → Privacy & Security → Developer Mode
+- **Keychain** (14): unlock the login keychain of the user that runs the script, and allow
+  `codesign` to use the signing key
+- **Signing** (15, 17): check the account and certificate in Xcode → Settings → Accounts
+- **HealthKit** (16): enable HealthKit for `com.hitorro.NutritionTracker` in the Apple
+  Developer account
 
-**Issue**: "Code signing failed"
-
-**Solution**:
-1. Open project in Xcode
-2. Select project → Signing & Capabilities
-3. Select your team
-4. Let Xcode manage signing automatically
+Never remove the app from the phone to get an install through: its data goes with it.
 
 ### Python Script Errors
 
