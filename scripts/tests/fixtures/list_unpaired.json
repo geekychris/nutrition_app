@@ -1,0 +1,84 @@
+{
+  "info": {
+    "arguments": [
+      "devicectl",
+      "list",
+      "devices",
+      "--json-output",
+      "list.json"
+    ],
+    "commandType": "devicectl.list.devices",
+    "environment": {},
+    "jsonVersion": 6,
+    "outcome": "success",
+    "version": "699.4"
+  },
+  "result": {
+    "devices": [
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-23T18:42:37.000Z",
+          "pairingState": "unpaired",
+          "potentialHostnames": [],
+          "transportType": "localNetwork",
+          "tunnelState": "disconnected"
+        },
+        "deviceProperties": {
+          "bootState": "booted",
+          "ddiServicesAvailable": true,
+          "developerModeStatus": "enabled",
+          "hasInternalOSBuild": false,
+          "name": "Example iPhone",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPhone",
+          "marketingName": "iPhone",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPhone",
+          "productType": "iPhone0,0",
+          "reality": "physical",
+          "udid": "00008000-000100000000001E"
+        },
+        "identifier": "11111111-0000-0000-0000-000000000001",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819744157,
+            "pairingState": "unpaired",
+            "state": "disconnected",
+            "transportType": "localNetwork"
+          },
+          "hardware": {
+            "deviceType": "iPhone",
+            "fidelity": "physical",
+            "marketingName": "iPhone",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPhone",
+            "productType": "iPhone0,0",
+            "reality": "physical",
+            "supportedBiometrics": [
+              "faceID"
+            ],
+            "supportsSiri": true,
+            "udid": "00008000-000100000000001E"
+          },
+          "state": {
+            "bootState": "booted",
+            "developerModeStatus": "enabled",
+            "name": "Example iPhone",
+            "preparednessState": 15
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "default"
+      }
+    ]
+  }
+}

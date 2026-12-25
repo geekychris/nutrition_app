@@ -1,0 +1,344 @@
+{
+  "info": {
+    "arguments": [
+      "devicectl",
+      "list",
+      "devices",
+      "--json-output",
+      "list.json"
+    ],
+    "commandType": "devicectl.list.devices",
+    "environment": {},
+    "jsonVersion": 6,
+    "outcome": "success",
+    "version": "699.4"
+  },
+  "result": {
+    "devices": [
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-23T18:42:37.000Z",
+          "pairingState": "paired",
+          "potentialHostnames": [],
+          "transportType": "localNetwork",
+          "tunnelState": "disconnected"
+        },
+        "deviceProperties": {
+          "bootState": "booted",
+          "ddiServicesAvailable": true,
+          "developerModeStatus": "enabled",
+          "hasInternalOSBuild": false,
+          "name": "Example iPhone",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPhone",
+          "marketingName": "iPhone",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPhone",
+          "productType": "iPhone0,0",
+          "reality": "physical",
+          "udid": "00008000-000100000000001E"
+        },
+        "identifier": "11111111-0000-0000-0000-000000000001",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819744157,
+            "pairingState": "paired",
+            "state": "disconnected",
+            "transportType": "localNetwork"
+          },
+          "hardware": {
+            "deviceType": "iPhone",
+            "fidelity": "physical",
+            "marketingName": "iPhone",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPhone",
+            "productType": "iPhone0,0",
+            "reality": "physical",
+            "supportedBiometrics": [
+              "faceID"
+            ],
+            "supportsSiri": true,
+            "udid": "00008000-000100000000001E"
+          },
+          "state": {
+            "bootState": "booted",
+            "developerModeStatus": "enabled",
+            "name": "Example iPhone",
+            "preparednessState": 15
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "default"
+      },
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-22T03:55:59.000Z",
+          "pairingState": "paired",
+          "potentialHostnames": [],
+          "transportType": "sameMachine",
+          "tunnelState": "disconnected"
+        },
+        "deviceProperties": {
+          "bootState": "shutdown",
+          "ddiServicesAvailable": false,
+          "hasInternalOSBuild": false,
+          "name": "iPad Air 11-inch (M4)",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2",
+          "provider": "com.apple.CoreSimulator.SimulatorCoreDevicePlugin"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPad",
+          "hardwareModel": "J708",
+          "marketingName": "iPad Air 11-inch (M4)",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPad",
+          "productType": "iPad16,9",
+          "reality": "simulated",
+          "udid": "5632CFC2-5247-4199-BC99-44A5BB76FE3A"
+        },
+        "identifier": "5632CFC2-5247-4199-BC99-44A5BB76FE3A",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819604559,
+            "pairingState": "paired",
+            "state": "disconnected",
+            "transportType": "sameMachine"
+          },
+          "hardware": {
+            "deviceType": "iPad",
+            "fidelity": "simulated",
+            "hasActionButton": false,
+            "marketingName": "iPad Air 11-inch (M4)",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPad",
+            "productType": "iPad16,9",
+            "reality": "simulated",
+            "supportedBiometrics": [
+              "touchID"
+            ],
+            "supportsSiri": true,
+            "udid": "5632CFC2-5247-4199-BC99-44A5BB76FE3A"
+          },
+          "state": {
+            "bootState": "shutdown",
+            "name": "iPad Air 11-inch (M4)",
+            "preparednessState": 0
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "simulators"
+      },
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-24T21:03:26.000Z",
+          "pairingState": "paired",
+          "potentialHostnames": [],
+          "transportType": "sameMachine",
+          "tunnelState": "disconnected"
+        },
+        "deviceProperties": {
+          "bootState": "shutdown",
+          "ddiServicesAvailable": false,
+          "hasInternalOSBuild": false,
+          "name": "iPhone 17",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2",
+          "provider": "com.apple.CoreSimulator.SimulatorCoreDevicePlugin"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPhone",
+          "hardwareModel": "V57",
+          "marketingName": "iPhone 17",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPhone",
+          "productType": "iPhone18,3",
+          "reality": "simulated",
+          "udid": "4C9FB726-F9F0-450B-9CC1-5B5D5FC9EF27"
+        },
+        "identifier": "4C9FB726-F9F0-450B-9CC1-5B5D5FC9EF27",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819839006,
+            "pairingState": "paired",
+            "state": "disconnected",
+            "transportType": "sameMachine"
+          },
+          "hardware": {
+            "deviceType": "iPhone",
+            "fidelity": "simulated",
+            "hasActionButton": true,
+            "marketingName": "iPhone 17",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPhone",
+            "productType": "iPhone18,3",
+            "reality": "simulated",
+            "supportedBiometrics": [
+              "faceID"
+            ],
+            "supportsSiri": true,
+            "udid": "4C9FB726-F9F0-450B-9CC1-5B5D5FC9EF27"
+          },
+          "state": {
+            "bootState": "shutdown",
+            "name": "iPhone 17",
+            "preparednessState": 0
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "simulators"
+      },
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-24T23:35:48.000Z",
+          "pairingState": "paired",
+          "potentialHostnames": [],
+          "transportType": "sameMachine",
+          "tunnelState": "connected"
+        },
+        "deviceProperties": {
+          "bootState": "booted",
+          "ddiServicesAvailable": true,
+          "hasInternalOSBuild": false,
+          "name": "iPhone 18 Pro",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2",
+          "provider": "com.apple.CoreSimulator.SimulatorCoreDevicePlugin"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPhone",
+          "hardwareModel": "V63",
+          "marketingName": "iPhone 18 Pro",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPhone",
+          "productType": "iPhone19,2",
+          "reality": "simulated",
+          "udid": "B64DD06B-B881-400D-884E-C3C5CDE0EF68"
+        },
+        "identifier": "B64DD06B-B881-400D-884E-C3C5CDE0EF68",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819848148,
+            "pairingState": "paired",
+            "state": "connected",
+            "transportType": "sameMachine"
+          },
+          "hardware": {
+            "deviceType": "iPhone",
+            "fidelity": "simulated",
+            "hasActionButton": true,
+            "marketingName": "iPhone 18 Pro",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPhone",
+            "productType": "iPhone19,2",
+            "reality": "simulated",
+            "supportedBiometrics": [
+              "faceID"
+            ],
+            "supportsSiri": true,
+            "udid": "B64DD06B-B881-400D-884E-C3C5CDE0EF68"
+          },
+          "state": {
+            "bootState": "booted",
+            "name": "iPhone 18 Pro",
+            "preparednessState": 15
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "simulators"
+      },
+      {
+        "capabilities": [],
+        "connectionProperties": {
+          "authenticationType": "implicit",
+          "isMobileDeviceOnly": false,
+          "lastConnectionDate": "2026-12-23T18:42:37.000Z",
+          "pairingState": "paired",
+          "potentialHostnames": [],
+          "transportType": "sameMachine",
+          "tunnelState": "connected"
+        },
+        "deviceProperties": {
+          "bootState": "booted",
+          "ddiServicesAvailable": true,
+          "hasInternalOSBuild": false,
+          "name": "iPhone 18 Pro Max",
+          "osBuildUpdate": "24B8117",
+          "osVersionNumber": "27.2",
+          "provider": "com.apple.CoreSimulator.SimulatorCoreDevicePlugin"
+        },
+        "hardwareProperties": {
+          "deviceType": "iPhone",
+          "hardwareModel": "V64",
+          "marketingName": "iPhone 18 Pro Max",
+          "osPlatform": "iOS",
+          "platform": "iOS",
+          "productFamily": "iPhone",
+          "productType": "iPhone19,3",
+          "reality": "simulated",
+          "udid": "CE58EDDB-3644-44C7-8BE3-135D1B589D8F"
+        },
+        "identifier": "CE58EDDB-3644-44C7-8BE3-135D1B589D8F",
+        "properties": {
+          "connection": {
+            "authenticationType": "implicit",
+            "lastConnectionDate": 819744157,
+            "pairingState": "paired",
+            "state": "connected",
+            "transportType": "sameMachine"
+          },
+          "hardware": {
+            "deviceType": "iPhone",
+            "fidelity": "simulated",
+            "hasActionButton": true,
+            "marketingName": "iPhone 18 Pro Max",
+            "osPlatform": "iOS",
+            "platform": "iOS",
+            "productFamily": "iPhone",
+            "productType": "iPhone19,3",
+            "reality": "simulated",
+            "supportedBiometrics": [
+              "faceID"
+            ],
+            "supportsSiri": true,
+            "udid": "CE58EDDB-3644-44C7-8BE3-135D1B589D8F"
+          },
+          "state": {
+            "bootState": "booted",
+            "name": "iPhone 18 Pro Max",
+            "preparednessState": 15
+          }
+        },
+        "propertyDisplayNames": null,
+        "visibilityClass": "simulators"
+      }
+    ]
+  }
+}

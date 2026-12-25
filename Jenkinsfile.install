@@ -1,0 +1,41 @@
+// Install main on the iPhone paired with m1. Started by hand or through the API only.
+// Create it as a "Pipeline script from SCM" job with script path Jenkinsfile.install: no SCM
+// polling, webhooks or upstream triggers, and never a multibranch or pull request job.
+pipeline {
+    agent { label 'macos' }
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+        timestamps()
+        disableConcurrentBuilds()
+        skipDefaultCheckout()
+    }
+    parameters {
+        string(name: 'DEVICE_ID', defaultValue: '',
+               description: 'Device name or udid. Empty: the only available paired iPhone.')
+    }
+    stages {
+        stage('Checkout main') {
+            steps {
+                script {
+                    if (env.CHANGE_ID) {
+                        error('Install is never run for a pull request')
+                    }
+                }
+                // main, whatever branch the job names; repository and credentials come from the job
+                checkout([$class: 'GitSCM', branches: [[name: '*/main']],
+                          userRemoteConfigs: scm.userRemoteConfigs])
+            }
+        }
+        stage('Install') {
+            steps {
+                // single quotes: DEVICE_ID reaches the script as an environment variable
+                sh 'bash scripts/install_device.sh'
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: 'build/device-install/*.log', allowEmptyArchive: true
+        }
+    }
+}
