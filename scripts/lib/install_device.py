@@ -80,6 +80,11 @@ def listing(devices):
                    for d in devices) or "\n  (none)"
 
 
+def plain(name):
+    """iOS puts a typographic apostrophe in "Name's iPhone"; people type the plain one."""
+    return name.replace("\u2019", "'")
+
+
 def pick(path, want):
     records = load(path, OTHER).get("devices") or []
     devices = [device(r) for r in records]
@@ -91,7 +96,8 @@ def pick(path, want):
             "then run this again.")
     if want:
         matches = [d for d in devices
-                   if want.lower() in (d["udid"].lower(), d["id"].lower()) or want == d["name"]]
+                   if want.lower() in (d["udid"].lower(), d["id"].lower()) 
+                   or plain(want) == plain(d["name"])]
         if not matches:
             fail(NO_PHONE, "no device matches '%s'. Devices seen:%s" % (want, listing(devices)))
         if len(matches) > 1:
@@ -151,8 +157,9 @@ RULES = (
     (DEVELOPER_MODE, r"Developer Mode (is )?disabled|enable Developer Mode",
      "Developer Mode is off: turn it on in Settings > Privacy & Security > Developer Mode."),
     (LOCKED_OR_AWAY, r"device is locked|device was locked|Unlock .* to (continue|proceed)|DeviceLocked"
-                     r"|Unable to find a destination|specified device was not found",
-     "the phone is locked or away: unlock it, keep it on the same network and run this again."),
+                     r"|Unable to find a (destination|device) matching|specified device was not found",
+     "the phone is locked or away: unlock it, keep it on the same network and run this again. "
+     "If Xcode gives another reason above (such as an iOS version it cannot build for), fix that."),
     (SIGNING, r"No signing certificate|No Accounts|No Account for Team|no signing identity",
      "no usable signing identity or Xcode account for the project's team: add the account in "
      "Xcode > Settings > Accounts and create an Apple Development certificate."),

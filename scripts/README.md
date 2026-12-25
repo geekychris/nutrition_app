@@ -272,7 +272,8 @@ The script says what is wrong and exits with a code from the table in
 [Install on Your iPhone](#3-install-on-your-iphone).
 
 - **No paired phone** (10): pair it by cable and allow network connection
-- **Locked or away** (12): unlock it and keep it on the same network as the Mac
+- **Locked or away** (12): unlock it and keep it on the same network as the Mac. Xcode also
+  refuses a phone it cannot build for (such as a too-new iOS version): read its reason above
 - **Developer Mode** (13): Settings → Privacy & Security → Developer Mode
 - **Keychain** (14): unlock the login keychain of the user that runs the script, and allow
   `codesign` to use the signing key

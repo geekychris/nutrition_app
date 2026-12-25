@@ -236,6 +236,15 @@ class InstallDeviceTest(unittest.TestCase):
         self.assertEqual(result.code, 0, result.out)
         self.assertFailed(self.run_script("Nobody's iPhone", list_json=two), 10)
 
+    def test_name_with_typographic_apostrophe(self):
+        # iOS names a phone with U+2019; a keyboard or a Jenkins parameter gives U+0027.
+        listing = fixture("list_one_phone").replace("Example iPhone", "Example\u2019s iPhone")
+        for want in ("Example's iPhone", "Example\u2019s iPhone"):
+            with self.subTest(want):
+                result = self.run_script(want, list_json=listing)
+                self.assertEqual(result.code, 0, result.out)
+                self.assertEqual(self.destination(result), "id=" + PHONE_UDID)
+
     def test_old_json_keys_still_read(self):
         data = json.loads(fixture("list_one_phone"))
         for device in data["result"]["devices"]:
@@ -275,7 +284,14 @@ class InstallDeviceTest(unittest.TestCase):
 
     def test_build_failures(self):
         profile = 'error: Provisioning profile "iOS Team Provisioning Profile: %s" ' % BUNDLE_ID
+        # As Xcode prints it for a destination it cannot reach (exit 70).
+        no_device = ("xcodebuild: error: Unable to find a device matching the provided destination "
+                     "specifier:\n\t\t{ id:%s }\n\n\tThe requested device could not be found because "
+                     "no available devices matched the request.\n" % PHONE_UDID)
         cases = [
+            ("away", 12, no_device),
+            ("away, developer mode", 13,
+             no_device + "\t\t{ platform:iOS, name:Example iPhone, error:Developer Mode disabled }\n"),
             ("keychain", 14, "App.app: errSecInternalComponent\nCommand CodeSign failed\n"),
             ("healthkit capability", 16, profile + "doesn't include the HealthKit capability.\n"),
             ("personal team", 16,
